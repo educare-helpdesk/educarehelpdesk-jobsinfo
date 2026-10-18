@@ -41,7 +41,9 @@ import {
   Pause,
   ExternalLink,
   ShieldCheck,
-  UserCheck
+  UserCheck,
+  Search,
+  X
 } from 'lucide-react';
 
 interface SpokenEnglishPortalProps {
@@ -62,10 +64,12 @@ export const SpokenEnglishPortal: React.FC<SpokenEnglishPortalProps> = ({
   // Notes State
   const [selectedNoteId, setSelectedNoteId] = useState<string>(INSTRUCTOR_STUDY_NOTES[0].id);
   const [copiedSentenceIndex, setCopiedSentenceIndex] = useState<number | null>(null);
+  const [handoutSearch, setHandoutSearch] = useState<string>('');
 
   // Grammar Rules State
   const [selectedGrammarId, setSelectedGrammarId] = useState<string>(GRAMMAR_RULES[0].id);
   const [grammarCategory, setGrammarCategory] = useState<string>('All');
+  const [grammarSearch, setGrammarSearch] = useState<string>('');
 
   // Interactive Dialogue State
   const [selectedScenarioId, setSelectedScenarioId] = useState<string>(DIALOGUE_SCENARIOS[0].id);
@@ -232,11 +236,40 @@ export const SpokenEnglishPortal: React.FC<SpokenEnglishPortalProps> = ({
     }
   };
 
-  // Handle Copy
+  // Windows 7 and legacy browser safe copy helper
   const handleCopyText = (text: string, index: number) => {
-    navigator.clipboard.writeText(text);
-    setCopiedSentenceIndex(index);
-    setTimeout(() => setCopiedSentenceIndex(null), 2000);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text)
+        .then(() => {
+          setCopiedSentenceIndex(index);
+          setTimeout(() => setCopiedSentenceIndex(null), 2000);
+        })
+        .catch(() => {
+          fallbackCopy(text, index);
+        });
+    } else {
+      fallbackCopy(text, index);
+    }
+  };
+
+  const fallbackCopy = (text: string, index: number) => {
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      textarea.style.top = '-9999px';
+      textarea.setAttribute('readonly', '');
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      setCopiedSentenceIndex(index);
+      setTimeout(() => setCopiedSentenceIndex(null), 2000);
+    } catch (e) {
+      console.warn('Fallback copy error:', e);
+    }
   };
 
   // WhatsApp Url
@@ -255,11 +288,31 @@ export const SpokenEnglishPortal: React.FC<SpokenEnglishPortalProps> = ({
   const currentScenario = DIALOGUE_SCENARIOS.find((s) => s.id === selectedScenarioId) || DIALOGUE_SCENARIOS[0];
   const currentQuiz = SPOKEN_ENGLISH_QUIZ[currentQuizIndex];
 
+  // Filtered Study Note Items
+  const filteredNoteItems = currentNote.items.filter((item) => {
+    if (!handoutSearch.trim()) return true;
+    const q = handoutSearch.toLowerCase();
+    return (
+      item.english.toLowerCase().includes(q) ||
+      item.urdu.toLowerCase().includes(q) ||
+      (item.contextOrPronunciation && item.contextOrPronunciation.toLowerCase().includes(q))
+    );
+  });
+
   // Grammar Categories
   const grammarCategories = ['All', 'Tenses', 'Modal Verbs', 'Sentence Structure', 'Prepositions', 'Articles'];
-  const filteredGrammarRules = GRAMMAR_RULES.filter(
-    (g) => grammarCategory === 'All' || g.category === grammarCategory
-  );
+  const filteredGrammarRules = GRAMMAR_RULES.filter((g) => {
+    const matchesCategory = grammarCategory === 'All' || g.category === grammarCategory;
+    if (!matchesCategory) return false;
+    if (!grammarSearch.trim()) return true;
+    const q = grammarSearch.toLowerCase();
+    return (
+      g.title.toLowerCase().includes(q) ||
+      g.urduExplanation.toLowerCase().includes(q) ||
+      g.ruleFormula.toLowerCase().includes(q) ||
+      g.coreExplanation.toLowerCase().includes(q)
+    );
+  });
 
   return (
     <div className="space-y-8 pb-16 max-w-7xl mx-auto">
@@ -846,52 +899,98 @@ export const SpokenEnglishPortal: React.FC<SpokenEnglishPortalProps> = ({
                 </p>
               </div>
 
+              {/* Interactive Search Bar for Handout Sentences */}
+              <div className="relative">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={handoutSearch}
+                  onChange={(e) => setHandoutSearch(e.target.value)}
+                  placeholder={`Search among ${currentNote.items.length} sentences, phrases or Urdu meanings...`}
+                  className="w-full bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 focus:border-emerald-500 rounded-xl pl-9 pr-9 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-colors"
+                />
+                {handoutSearch && (
+                  <button
+                    onClick={() => setHandoutSearch('')}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+                    title="Clear search"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
               {/* Items List */}
               <div className="space-y-3">
-                {currentNote.items.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-emerald-400 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                  >
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <span className="font-extrabold text-xs sm:text-sm text-slate-900">
-                          {item.english}
-                        </span>
-                      </div>
-                      <p className="text-xs text-emerald-800 font-bold">
-                        اردو: {item.urdu}
-                      </p>
-                      {item.contextOrPronunciation && (
-                        <p className="text-[11px] text-slate-500 italic">
-                          Note: {item.contextOrPronunciation}
-                        </p>
-                      )}
-                    </div>
+                <div className="flex items-center justify-between text-xs text-slate-500">
+                  <span>Showing {filteredNoteItems.length} of {currentNote.items.length} sentences</span>
+                  {handoutSearch && (
+                    <button
+                      onClick={() => setHandoutSearch('')}
+                      className="text-emerald-700 font-bold hover:underline"
+                    >
+                      Reset Filter
+                    </button>
+                  )}
+                </div>
 
-                    <div className="flex items-center gap-1.5 self-start sm:self-auto">
-                      <button
-                        onClick={() => handleSpeak(item.english)}
-                        className="p-2 rounded-lg bg-white border border-slate-200 text-emerald-800 hover:bg-emerald-50 text-xs transition-colors"
-                        title="Listen"
-                      >
-                        <Volume2 className="w-4 h-4" />
-                      </button>
-
-                      <button
-                        onClick={() => handleCopyText(item.english, idx)}
-                        className="p-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 text-xs transition-colors"
-                        title="Copy text"
-                      >
-                        {copiedSentenceIndex === idx ? (
-                          <Check className="w-4 h-4 text-emerald-600" />
-                        ) : (
-                          <Copy className="w-4 h-4" />
-                        )}
-                      </button>
-                    </div>
+                {filteredNoteItems.length === 0 ? (
+                  <div className="bg-slate-50 rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+                    <p className="text-sm font-bold text-slate-700">No sentences match "{handoutSearch}"</p>
+                    <p className="text-xs text-slate-500">Try searching for keywords like "apologize", "interview", "morning", "call", etc.</p>
+                    <button
+                      onClick={() => setHandoutSearch('')}
+                      className="mt-2 text-xs font-bold text-emerald-700 bg-white border border-emerald-300 px-3 py-1.5 rounded-lg hover:bg-emerald-50"
+                    >
+                      Clear Search
+                    </button>
                   </div>
-                ))}
+                ) : (
+                  filteredNoteItems.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-emerald-400 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    >
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2">
+                          <span className="font-extrabold text-xs sm:text-sm text-slate-900">
+                            {item.english}
+                          </span>
+                        </div>
+                        <p className="text-xs text-emerald-800 font-bold">
+                          اردو: {item.urdu}
+                        </p>
+                        {item.contextOrPronunciation && (
+                          <p className="text-[11px] text-slate-500 italic">
+                            Note: {item.contextOrPronunciation}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="flex items-center gap-1.5 self-start sm:self-auto">
+                        <button
+                          onClick={() => handleSpeak(item.english)}
+                          className="p-2 rounded-lg bg-white border border-slate-200 text-emerald-800 hover:bg-emerald-50 text-xs transition-colors"
+                          title="Listen"
+                        >
+                          <Volume2 className="w-4 h-4" />
+                        </button>
+
+                        <button
+                          onClick={() => handleCopyText(item.english, idx)}
+                          className="p-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 text-xs transition-colors"
+                          title="Copy text"
+                        >
+                          {copiedSentenceIndex === idx ? (
+                            <Check className="w-4 h-4 text-emerald-600" />
+                          ) : (
+                            <Copy className="w-4 h-4" />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                )}
               </div>
             </div>
           </div>
@@ -901,34 +1000,67 @@ export const SpokenEnglishPortal: React.FC<SpokenEnglishPortalProps> = ({
       {/* ================= TAB 3: GRAMMAR RULES ================= */}
       {activeTab === 'grammar' && (
         <div className="space-y-6">
-          {/* Category Filter */}
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-700">
-              <span>Category:</span>
-              {grammarCategories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setGrammarCategory(cat)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
-                    grammarCategory === cat
-                      ? 'bg-emerald-800 text-white'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+          {/* Category Filter & Search Bar */}
+          <div className="bg-white p-4 rounded-2xl border border-slate-200 space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-700">
+                <span className="text-slate-500 mr-1">Topic:</span>
+                {grammarCategories.map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => setGrammarCategory(cat)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                      grammarCategory === cat
+                        ? 'bg-emerald-800 text-white'
+                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              <span className="text-xs text-slate-500 self-end sm:self-auto">
+                {filteredGrammarRules.length} Rules Available
+              </span>
             </div>
 
-            <span className="text-xs text-slate-500">
-              Showing {filteredGrammarRules.length} Core Rules
-            </span>
+            <div className="relative">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={grammarSearch}
+                onChange={(e) => setGrammarSearch(e.target.value)}
+                placeholder="Search grammar rules, formulas, Urdu explanations (e.g., 'did', 'past', 'prepositions')..."
+                className="w-full bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 focus:border-emerald-500 rounded-xl pl-9 pr-9 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-colors"
+              />
+              {grammarSearch && (
+                <button
+                  onClick={() => setGrammarSearch('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+                  title="Clear search"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Rule Selector Sidebar */}
             <div className="lg:col-span-4 space-y-2.5 max-h-[700px] overflow-y-auto pr-1">
-              {filteredGrammarRules.map((rule) => {
+              {filteredGrammarRules.length === 0 ? (
+                <div className="bg-white p-6 rounded-2xl border border-slate-200 text-center space-y-2">
+                  <p className="text-xs font-bold text-slate-700">No rules found matching query</p>
+                  <button
+                    onClick={() => { setGrammarSearch(''); setGrammarCategory('All'); }}
+                    className="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 hover:bg-emerald-100"
+                  >
+                    Reset Filter
+                  </button>
+                </div>
+              ) : (
+                filteredGrammarRules.map((rule) => {
                 const isSelected = rule.id === selectedGrammarId;
                 return (
                   <div
@@ -972,7 +1104,7 @@ export const SpokenEnglishPortal: React.FC<SpokenEnglishPortalProps> = ({
                     </p>
                   </div>
                 );
-              })}
+              }))}
             </div>
 
             {/* Main Grammar Rule Content Area */}

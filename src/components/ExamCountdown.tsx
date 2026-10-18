@@ -21,7 +21,7 @@ export const AIOU_EXAM_SESSIONS: ExamSession[] = [
     id: 'exam-matric-fa',
     level: 'Matric & FA / I.Com',
     sessionName: 'Autumn Semester Final Examination 2026',
-    targetDateISO: '2026-09-05T09:00:00',
+    targetDateISO: '2026-11-12T09:00:00',
     status: 'Urgent',
     rollNumberSlipStatus: 'Uploaded on CMS Portal (Check Roll No. Slips)',
     dateSheetStatus: 'Official Notification Issued',
@@ -34,12 +34,42 @@ export const AIOU_EXAM_SESSIONS: ExamSession[] = [
     ]
   },
   {
+    id: 'assignment-deadline-1',
+    level: 'Assignment #1 Deadline (Autumn 2026)',
+    sessionName: 'First Assignment Submission / LMS Cutoff Date',
+    targetDateISO: '2026-11-05T23:59:59',
+    status: 'Urgent',
+    rollNumberSlipStatus: 'N/A (Assignment Phase)',
+    dateSheetStatus: 'Official Academic Calendar',
+    description: 'Cutoff date to submit or dispatch Assignment 1 to tutors for Matric, FA, BA, B.Ed, and BS courses.',
+    keyPreparationSteps: [
+      'Download Educare PDF Solved Assignments if incomplete.',
+      'Handwrite assignments for Matric/FA/BA or format typed PDF for BS/B.Ed.',
+      'Check tutor address on CMS or upload on AAGHI LMS portal.'
+    ]
+  },
+  {
+    id: 'assignment-deadline-2',
+    level: 'Assignment #2 Deadline (Autumn 2026)',
+    sessionName: 'Second Assignment LMS / Dispatch Cutoff Date',
+    targetDateISO: '2026-12-08T23:59:59',
+    status: 'Upcoming',
+    rollNumberSlipStatus: 'N/A (LMS Upload)',
+    dateSheetStatus: 'Official Academic Calendar',
+    description: 'Final cutoff date to upload Assignment 2 on AAGHI LMS for B.Ed and BS programs, and dispatch by post for BA and Teacher Training courses.',
+    keyPreparationSteps: [
+      'Format typed assignments in single PDF (under 5MB).',
+      'Verify upload receipt on AAGHI LMS dashboard.',
+      'Contact Educare Help Desk (03451291610) for solved assignments.'
+    ]
+  },
+  {
     id: 'exam-ba-bs-bed',
     level: 'BA / BS 4-Year / B.Ed',
-    sessionName: 'Spring/Autumn Term Examinations 2026',
-    targetDateISO: '2026-10-12T09:00:00',
+    sessionName: 'Autumn Term Final Examinations 2026-2027',
+    targetDateISO: '2026-12-16T09:00:00',
     status: 'Upcoming',
-    rollNumberSlipStatus: 'Expected 2 Weeks Before Exams',
+    rollNumberSlipStatus: 'Expected Late November on CMS',
     dateSheetStatus: 'Tentative Date Sheet Available',
     description: 'Term-end written examinations for Associate Degree (BA / B.Com), B.Ed (1.5, 2.5, 4-Yr), and BS 4-Year programs.',
     keyPreparationSteps: [
@@ -53,7 +83,7 @@ export const AIOU_EXAM_SESSIONS: ExamSession[] = [
     id: 'exam-ma-mphil',
     level: 'MA / M.Sc / M.Phil / PhD',
     sessionName: 'Postgraduate Final Term & Workshop Assessments',
-    targetDateISO: '2026-11-15T09:00:00',
+    targetDateISO: '2027-01-15T09:00:00',
     status: 'Upcoming',
     rollNumberSlipStatus: 'Schedule Notification Pending',
     dateSheetStatus: 'Departmental Schedule',
@@ -62,21 +92,6 @@ export const AIOU_EXAM_SESSIONS: ExamSession[] = [
       'Confirm online LMS workshop attendance and quiz completion.',
       'Submit research proposals / assignment 2 via AAGHI LMS.',
       'Verify fee submission status on CMS account.'
-    ]
-  },
-  {
-    id: 'assignment-deadline-1',
-    level: 'Assignment #1 Deadline',
-    sessionName: 'First Assignment Submission Cutoff Date',
-    targetDateISO: '2026-08-28T23:59:59',
-    status: 'Urgent',
-    rollNumberSlipStatus: 'N/A (Assignment Phase)',
-    dateSheetStatus: 'Official Academic Calendar',
-    description: 'Final cutoff date to submit or dispatch Assignment 1 to tutors for Matric, FA, BA, B.Ed, and BS courses.',
-    keyPreparationSteps: [
-      'Download Educare PDF Solved Assignments if incomplete.',
-      'Handwrite assignments for Matric/FA/BA or format typed PDF for BS/B.Ed.',
-      'Check tutor address on CMS or upload on AAGHI LMS portal.'
     ]
   }
 ];

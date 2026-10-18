@@ -21,6 +21,48 @@ const ai = new GoogleGenAI({
   }
 });
 
+// Candidate models for graceful fallback during high demand spikes (503 / 429)
+const CANDIDATE_MODELS = [
+  "gemini-3.8-flash",
+  "gemini-3.1-flash-lite",
+  "gemini-flash-latest"
+];
+
+async function generateAiContentWithFallback(options: {
+  contents: any;
+  config?: any;
+}) {
+  let lastError: any = null;
+  for (const model of CANDIDATE_MODELS) {
+    try {
+      const response = await ai.models.generateContent({
+        model,
+        contents: options.contents,
+        config: options.config
+      });
+      return response;
+    } catch (err: any) {
+      lastError = err;
+      const isTemporaryDemand =
+        err?.status === 503 ||
+        err?.status === 429 ||
+        err?.error?.code === 503 ||
+        err?.error?.code === 429 ||
+        err?.message?.includes('503') ||
+        err?.message?.includes('high demand') ||
+        err?.message?.includes('UNAVAILABLE') ||
+        err?.message?.includes('quota');
+
+      if (isTemporaryDemand) {
+        // Try next candidate model silently
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastError;
+}
+
 // Health check route
 app.get("/api/health", (req, res) => {
   res.json({
@@ -325,8 +367,7 @@ Task Type: ${mode || 'Assignment Help'}
 Question/Prompt:
 ${prompt}`;
 
-    const response = await ai.models.generateContent({
-      model: "gemini-3.7-flash",
+    const response = await generateAiContentWithFallback({
       contents: userPrompt,
       config: {
         systemInstruction,
@@ -396,8 +437,7 @@ Formatting Guidelines:
 - Preparation Mode: ${studyPace || 'Balanced Comprehensive'}
 - Student Profile: ${studentType || 'Distance Learning Student'}`;
 
-    const response = await ai.models.generateContent({
-      model: "gemini-3.7-flash",
+    const response = await generateAiContentWithFallback({
       contents: userPrompt,
       config: {
         systemInstruction,
@@ -656,8 +696,7 @@ Tailor topics and unit references realistically to AIOU Course ${courseCode} (${
 
 Return strictly JSON.`;
 
-    const response = await ai.models.generateContent({
-      model: "gemini-3.7-flash",
+    const response = await generateAiContentWithFallback({
       contents: userPrompt,
       config: {
         systemInstruction,
@@ -756,15 +795,26 @@ Target Level: ${targetLevel}
 
 Analyze and return strictly valid JSON.`;
 
-    const response = await ai.models.generateContent({
-      model: "gemini-3.7-flash",
-      contents: prompt,
-      config: {
-        systemInstruction,
-        responseMimeType: "application/json",
-        temperature: 0.4,
-      }
-    });
+    let response: any = null;
+    try {
+      response = await generateAiContentWithFallback({
+        contents: prompt,
+        config: {
+          systemInstruction,
+          responseMimeType: "application/json",
+          temperature: 0.4,
+        }
+      });
+    } catch (modelErr: any) {
+      // If AI model is temporarily unavailable, gracefully use the rule-based coach engine without logging warnings
+      const fallbackData = generateFallbackEnglishFeedback(trimmed, currentTopic);
+      return res.json({
+        success: true,
+        data: fallbackData,
+        isFallback: true,
+        timestamp: new Date().toISOString()
+      });
+    }
 
     const jsonText = response.text || "{}";
     let analysisResult: any = null;
