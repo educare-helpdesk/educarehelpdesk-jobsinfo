@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { ProgramLevel } from '../types';
 import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
+import { safeCopyToClipboard } from '../utils/clipboard';
 
 interface PhaseInfo {
   phaseNumber: number;
@@ -305,10 +306,10 @@ export const StudySchedule30Day: React.FC<StudySchedule30DayProps> = ({
   };
 
   // Copy Full Schedule to Clipboard
-  const handleCopySchedule = () => {
+  const handleCopySchedule = async () => {
     if (!scheduleData) return;
     const textContent = generatePlainText();
-    navigator.clipboard.writeText(textContent);
+    await safeCopyToClipboard(textContent);
     setCopied(true);
     setDownloadNotification('Study Plan copied to clipboard!');
     setTimeout(() => {
@@ -689,7 +690,7 @@ export const StudySchedule30Day: React.FC<StudySchedule30DayProps> = ({
           </div>
           <div style="text-align: right;">
             Student Signature: _______________________<br>
-            Date: ____ / ____ / 2026
+            Date: ____ / ____ / 202__
           </div>
         </div>
 
@@ -750,7 +751,7 @@ export const StudySchedule30Day: React.FC<StudySchedule30DayProps> = ({
           <div className="space-y-3 max-w-3xl">
             <div className="inline-flex items-center gap-2 bg-amber-400 text-slate-950 px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider shadow-sm border border-amber-500">
               <Sparkles className="w-4 h-4 text-slate-950" />
-              <span>Gemini AI Academic Engine • AIOU 2026</span>
+              <span>Gemini AI Academic Engine • AIOU 2026-27</span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold font-serif text-white tracking-tight leading-tight">
               Personalized 30-Day AIOU Study Schedule Generator
@@ -1677,7 +1678,7 @@ export const StudySchedule30Day: React.FC<StudySchedule30DayProps> = ({
                         <strong>Educare Help Desk Pakistan</strong> • Academic Support (Call/WhatsApp: {HELPDESK_PHONE})
                       </div>
                       <div>
-                        Sign: ___________________ Date: ____/____/2026
+                        Sign: ___________________ Date: ____/____/202__
                       </div>
                     </div>
                   </div>

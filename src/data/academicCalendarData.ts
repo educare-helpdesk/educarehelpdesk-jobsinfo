@@ -403,7 +403,7 @@ export const AIOU_ACADEMIC_CALENDAR_EVENTS: AcademicCalendarEvent[] = [
     deadlineLabel: 'Roll No Slips: Early October 2026',
     status: 'Active / Open',
     urgency: 'Critical Milestone',
-    badge: 'UPCOMING EXAM CYCLE',
+    badge: 'EXAMS IN PROGRESS',
     iconName: 'exam',
     description: 'Final semester examinations for all Bachelor, Teacher Education, and Postgraduate candidates.',
     keyActionItems: [

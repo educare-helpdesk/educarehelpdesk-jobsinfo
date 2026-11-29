@@ -12,7 +12,7 @@ export const CoverPageMaker: React.FC = () => {
     courseCode: '8601',
     courseTitle: 'General Methods of Teaching',
     assignmentNumber: 'Assignment 1',
-    semester: 'Autumn 2025',
+    semester: 'Autumn 2026',
     tutorName: 'Prof. Dr. Ahmed Khan',
     tutorAddress: 'AIOU Regional Campus, Sector H-8, Islamabad',
     submissionDate: new Date().toISOString().split('T')[0],

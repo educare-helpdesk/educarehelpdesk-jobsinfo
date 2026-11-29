@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ProgramLevel } from '../types';
 import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
+import { safeCopyToClipboard } from '../utils/clipboard';
 import { Sparkles, Send, Copy, Check, Printer, RefreshCw, MessageCircle, BookOpen, AlertCircle, Phone } from 'lucide-react';
 
 interface AiAssignmentSolverProps {
@@ -94,9 +95,9 @@ export const AiAssignmentSolver: React.FC<AiAssignmentSolverProps> = ({
     }
   };
 
-  const handleCopy = () => {
+  const handleCopy = async () => {
     if (!solution) return;
-    navigator.clipboard.writeText(solution);
+    await safeCopyToClipboard(solution);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -120,7 +121,7 @@ export const AiAssignmentSolver: React.FC<AiAssignmentSolverProps> = ({
           <h1>Educare Help Desk (03451291610) - AIOU Solution</h1>
           <div class="header-info">
             Program Level: ${programLevel} | Course Code: ${courseCode}<br/>
-            Academic Session: 2025-2026 | Helpline: ${HELPDESK_PHONE}
+            Academic Session: 2026-2027 | Helpline: ${HELPDESK_PHONE}
           </div>
           <div class="content">${solution}</div>
           <div class="footer">
@@ -147,7 +148,7 @@ export const AiAssignmentSolver: React.FC<AiAssignmentSolverProps> = ({
           <div className="space-y-2">
             <div className="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 font-extrabold text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full">
               <Sparkles className="w-3.5 h-3.5" />
-              Gemini 3.6 Flash Powered
+              Gemini AI Powered
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold font-serif text-amber-200">
               AIOU AI Assignment Solver & Study Assistant
@@ -322,7 +323,7 @@ export const AiAssignmentSolver: React.FC<AiAssignmentSolverProps> = ({
               {loading ? (
                 <div className="h-64 flex flex-col items-center justify-center space-y-3 text-slate-500">
                   <RefreshCw className="w-10 h-10 animate-spin text-emerald-600" />
-                  <p className="text-sm font-semibold text-slate-700">Generating structured AIOU solution with Gemini 3.6 Flash...</p>
+                  <p className="text-sm font-semibold text-slate-700">Generating structured AIOU solution with Gemini AI...</p>
                   <p className="text-xs text-slate-500">Formulating headings, examples, and step-by-step points for Code {courseCode}</p>
                 </div>
               ) : solution ? (

@@ -183,7 +183,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
               className="inline-flex items-center gap-2 bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-md border border-amber-500"
             >
               <Building className="w-4 h-4 text-slate-950" />
-              <span>Official BISE Sargodha Facilitation Center 2026</span>
+              <span>Official BISE Sargodha Facilitation Center 2026-27</span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -268,7 +268,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
           }`}
         >
           <GraduationCap className={`w-4 h-4 ${activeSubTab === 'admissions' ? 'text-amber-300' : 'text-blue-700'}`} />
-          <span>Online Admissions 2026</span>
+          <span>Online Admissions 2027</span>
         </button>
 
         <button
@@ -583,7 +583,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                   SSC (9th/10th) & HSSC (11th/12th) Exam Admissions
                 </span>
                 <h2 className="text-2xl font-bold font-serif text-slate-900">
-                  BISE Sargodha Admission Schedule & Registration 2026
+                  BISE Sargodha Admission Schedule & Registration 2027
                 </h2>
                 <p className="text-slate-600 text-xs sm:text-sm mt-1">
                   Official fee schedule, submission dates (Single, Double, Triple Fee), and step-by-step instructions for Regular and Private candidates.
@@ -882,7 +882,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                   Official PDF Documents, Challans & Applications
                 </span>
                 <h2 className="text-2xl font-bold font-serif text-slate-900">
-                  BISE Sargodha Download Center 2026
+                  BISE Sargodha Download Center 2026-27
                 </h2>
                 <p className="text-slate-600 text-xs sm:text-sm mt-1">
                   Download official admission forms, NOC / Migration forms, duplicate certificate applications, paper rechecking performas, and SLO-based model papers.

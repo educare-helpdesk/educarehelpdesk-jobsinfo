@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { EXAM_SUCCESS_TIPS, ExamSuccessTip, TIP_CATEGORIES } from '../data/examTipsData';
 import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
+import { safeCopyToClipboard } from '../utils/clipboard';
 
 const LOCAL_STORAGE_READ_KEY = 'educare_read_exam_tips_v1';
 
@@ -88,10 +89,10 @@ export const DailyExamTips: React.FC<DailyExamTipsProps> = ({ onOpenInquiry }) =
     setReadTipIds([]);
   };
 
-  const copyTipToClipboard = (tip: ExamSuccessTip, e?: React.MouseEvent) => {
+  const copyTipToClipboard = async (tip: ExamSuccessTip, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
     const text = `🎯 *AIOU Exam Success Tip: ${tip.title}*\n\n💡 *Summary:* ${tip.summary}\n\n📋 *Action Checklist:*\n${tip.actionChecklist.map((c) => `• ${c}`).join('\n')}\n\n🌟 *Pro Tip:* ${tip.proTip}\n🏛️ *AIOU Context:* ${tip.aiouSpecificContext}\n\n📞 Educare Helpline: ${HELPDESK_PHONE}`;
-    navigator.clipboard.writeText(text);
+    await safeCopyToClipboard(text);
     setCopiedId(tip.id);
     setTimeout(() => setCopiedId(null), 2500);
   };

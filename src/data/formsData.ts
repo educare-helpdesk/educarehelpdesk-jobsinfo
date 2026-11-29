@@ -103,7 +103,7 @@ Allama Iqbal Open University, Sector H-8, Islamabad
 11. Mode of Issuance: [  ] Normal   [  ] Urgent (Fast Track)
 
 Declaration: I solemnly declare that all particulars given above are correct and authentic according to my educational records.
-Applicant Signature: ______________________ Date: ____/____/2026`,
+Applicant Signature: ______________________ Date: ____/____/202__`,
     printableTemplate: {
       authority: 'ALLAMA IQBAL OPEN UNIVERSITY, ISLAMABAD',
       subHeader: 'Controller of Examinations - Degree & Certificate Issuance Section (Block No. 3)',
@@ -117,7 +117,7 @@ Applicant Signature: ______________________ Date: ____/____/2026`,
             { label: 'AIOU Roll Number' },
             { label: 'Student ID / Registration Number' },
             { label: 'Program / Degree Completed (e.g. B.Ed 1.5, BS English, BA)' },
-            { label: 'Passing Semester & Year (e.g. Autumn 2025)' },
+            { label: 'Passing Semester & Year (e.g. Autumn 2026)' },
             { label: 'Major Subjects / Specialization' }
           ]
         },
@@ -252,7 +252,7 @@ Allama Iqbal Open University, Islamabad
 7. Delivery Address: __________________________________________________________
    Mobile No: _____________________________ Challan No: ______________________
 
-Applicant Signature: ______________________ Date: ____/____/2026`,
+Applicant Signature: ______________________ Date: ____/____/202__`,
     printableTemplate: {
       authority: 'ALLAMA IQBAL OPEN UNIVERSITY, ISLAMABAD',
       subHeader: 'Controller of Examinations - Duplicate Degree Branch',
@@ -327,7 +327,7 @@ Subject: Application for Grant of Migration Certificate (No Objection Certificat
 8. Postal Address for Dispatch: ________________________________________________
 9. Bank Challan No: ___________________ Amount: Rs. ________ Date: ____________
 
-Applicant Signature: ________________________ Date: ____/____/2026`,
+Applicant Signature: ________________________ Date: ____/____/202__`,
     printableTemplate: {
       authority: 'FACILITATION & REGISTRATION DESK',
       subHeader: 'Inter-University & Board Migration & NOC Verification Branch',
@@ -400,7 +400,7 @@ We wish him/her every success in his/her future endeavors.
 
 Authorized Signature: _______________________
 Name & Designation: ________________________
-Official Stamp / Seal: ______________________ Date: ____/____/2026`,
+Official Stamp / Seal: ______________________ Date: ____/____/202__`,
     printableTemplate: {
       authority: 'INSTITUTIONAL STUDENT AFFAIRS & CONDUCT DESK',
       subHeader: 'Student Verification & Bonafide Certificate Branch',
@@ -412,7 +412,7 @@ Official Stamp / Seal: ______________________ Date: ____/____/2026`,
             { label: "Father's Full Name" },
             { label: 'CNIC / B-Form Number' },
             { label: 'Academic Program / Course' },
-            { label: 'Session Period (e.g. 2023 - 2025)' },
+            { label: 'Session Period (e.g. 2024 - 2026)' },
             { label: 'Institutional Roll / Reg Number' }
           ]
         }
@@ -478,7 +478,7 @@ Advertisement Reference / Dept: ____________________ Date: ___________________
    |              |             |           |         |              |
 
 Declaration: I certify that all information submitted is true, complete, and correct.
-Applicant Signature: ________________________ Date: ____/____/2026`,
+Applicant Signature: ________________________ Date: ____/____/202__`,
     printableTemplate: {
       authority: 'APPLICATION FOR EMPLOYMENT & RECRUITMENT',
       subHeader: 'Public & Private Sector Job Application Proforma',
@@ -548,7 +548,7 @@ Applicant Signature: ________________________ Date: ____/____/2026`,
     sampleContent: `EXPERIENCE & SERVICE CERTIFICATE
 (On Official Institutional Letterhead)
 
-Date: ____/____/2026
+Date: ____/____/202__
 Ref No: ______________________
 
 TO WHOM IT MAY CONCERN
@@ -647,7 +647,7 @@ No disciplinary proceedings or inquiry is pending against him/her.
 
 Signature of Appointing Authority: ______________________
 Designation: __________________________________________
-Office Stamp: _________________________________________ Date: ____/____/2026`,
+Office Stamp: _________________________________________ Date: ____/____/202__`,
     printableTemplate: {
       authority: 'GOVERNMENT OF THE PUNJAB / FEDERAL DEPARTMENT',
       subHeader: 'Competent Authority - Departmental Permission & NOC Section',
@@ -710,7 +710,7 @@ Office Stamp: _________________________________________ Date: ____/____/2026`,
     sampleContent: `ALLAMA IQBAL OPEN UNIVERSITY, ISLAMABAD
 ADMISSION APPLICATION FORM (FRESH / CONTINUING)
 
-Semester: [  ] Autumn   [  ] Spring   Year: 2026   Program: ____________________
+Semester: [  ] Autumn   [  ] Spring   Year: 202__   Program: ____________________
 
 1. Applicant Name: ___________________________________________________________
 2. Father's Name: ____________________________________________________________
@@ -727,7 +727,7 @@ Semester: [  ] Autumn   [  ] Spring   Year: 2026   Program: ____________________
    |  4  |             |              |              |
 10. Bank Challan No: _________________ Amount: Rs. ____________ Date: _________
 
-Applicant Signature: _________________________ Date: ____/____/2026`,
+Applicant Signature: _________________________ Date: ____/____/202__`,
     printableTemplate: {
       authority: 'ALLAMA IQBAL OPEN UNIVERSITY, ISLAMABAD',
       subHeader: 'Directorate of Admissions & Mailing (Admission Form)',
@@ -803,13 +803,13 @@ Subject: Request for Change of Examination Center
 
 1. Student Name: ________________________________ 2. Father Name: ___________________________
 3. Roll Number: __________________ 4. Reg / Student ID: ________________ 5. Program: _________
-6. Semester: [  ] Autumn   [  ] Spring   Year: 2026
+6. Semester: [  ] Autumn   [  ] Spring   Year: 202__
 7. Currently Allocated Exam Center: ___________________________________________________________
 8. Desired / Proposed Exam Center (City & District): __________________________________________
 9. Solid Reason for Change: __________________________________________________________________
 10. Contact Mobile No: ________________________ 11. Bank Challan No: _________ Date: _________
 
-Applicant Signature: _________________________ Date: ____/____/2026`,
+Applicant Signature: _________________________ Date: ____/____/202__`,
     printableTemplate: {
       authority: 'ALLAMA IQBAL OPEN UNIVERSITY, ISLAMABAD',
       subHeader: 'Controller of Examinations - Examination Conduct & Center Allotment Branch',
@@ -881,7 +881,7 @@ To: The Controller of Examinations, AIOU, Sector H-8, Islamabad.
 9. Postal Address for Result Dispatch: ________________________________________
    Mobile No: _____________________________
 
-Applicant Signature: _________________________ Date: ____/____/2026`,
+Applicant Signature: _________________________ Date: ____/____/202__`,
     printableTemplate: {
       authority: 'ALLAMA IQBAL OPEN UNIVERSITY, ISLAMABAD',
       subHeader: 'Controller of Examinations - Secrecy & Answer Script Scrutiny Branch',
@@ -950,7 +950,7 @@ Allama Iqbal Open University, Islamabad
 7. Mobile No: ___________________________ Email: _____________________________
 8. Bank Challan No: _____________________ Amount: Rs. ________ Date: _________
 
-Applicant Signature: _________________________ Date: ____/____/2026`,
+Applicant Signature: _________________________ Date: ____/____/202__`,
     printableTemplate: {
       authority: 'ALLAMA IQBAL OPEN UNIVERSITY, ISLAMABAD',
       subHeader: 'Directorate of Student Admissions - Registration & Records Correction Branch',
@@ -1020,7 +1020,7 @@ Fee Head / Purpose: [  ] Admission Fee   [  ] Degree Fee   [  ] Re-checking   [ 
 Total Amount (in Figures): PKR ____________/-
 Total Amount (in Words): Rupees _______________________________________________
 
-Bank Cashier Signature & Stamp: ______________________ Date: ____/____/2026`,
+Bank Cashier Signature & Stamp: ______________________ Date: ____/____/202__`,
     printableTemplate: {
       authority: 'ALLAMA IQBAL OPEN UNIVERSITY, ISLAMABAD',
       subHeader: 'Official 4-Copy Bank Deposit Challan Voucher (Treasurer Office)',
@@ -1085,7 +1085,7 @@ Subject: Request for Refund of University Fee
    Bank Name: ___________________________ IBAN: PK__________________________________________
    Mobile Number: _______________________
 
-Applicant Signature: _________________________ Date: ____/____/2026`,
+Applicant Signature: _________________________ Date: ____/____/202__`,
     printableTemplate: {
       authority: 'ALLAMA IQBAL OPEN UNIVERSITY, ISLAMABAD',
       subHeader: 'Office of the Treasurer - Fee Refund & Audit Branch (Block 2)',
@@ -1162,7 +1162,7 @@ APPLICATION PROFORMA FOR COMPUTERIZED BIRTH CERTIFICATE
 9. Present Mailing Address: __________________________________________________
    Mobile No: _________________________
 
-Applicant / Parent Signature: __________________ Date: ____/____/2026`,
+Applicant / Parent Signature: __________________ Date: ____/____/202__`,
     printableTemplate: {
       authority: 'LOCAL GOVERNMENT & COMMUNITY DEVELOPMENT DEPARTMENT',
       subHeader: 'Union Council / Cantonment Board - Vital Statistics & Birth Registration Branch',
@@ -1235,10 +1235,10 @@ do hereby solemnly affirm and declare on oath as under:
 5. That if any statement made herein is found false, I shall be liable for legal action under the relevant laws.
 
 DEPONENT: __________________________________
-CNIC No: ___________________________________ Date: ____/____/2026
+CNIC No: ___________________________________ Date: ____/____/202__
 
 VERIFICATION:
-Verified on Oath at ______________ on this ____ day of ____________ 2026, that the contents of this affidavit are true and correct to the best of my knowledge and belief and nothing has been concealed.
+Verified on Oath at ______________ on this ____ day of ____________ 202__, that the contents of this affidavit are true and correct to the best of my knowledge and belief and nothing has been concealed.
 
 DEPONENT SIGNATURE: _______________________
 ATTESTED BY OATH COMMISSIONER: _____________`,

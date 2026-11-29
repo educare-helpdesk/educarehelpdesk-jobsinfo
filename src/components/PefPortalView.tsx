@@ -34,12 +34,12 @@ export const PefPortalView: React.FC = () => {
 
   const filterTabs = [
     { code: 'All', label: 'All PEF Initiatives' },
-    { code: 'QAT', label: 'QAT 2026 Exam' },
+    { code: 'QAT', label: 'QAT 2026-27 Exam' },
     { code: 'FAS', label: 'FAS (Partner Schools)' },
     { code: 'EVS', label: 'EVS (Vouchers)' },
     { code: 'NSP', label: 'NSP (New Schools)' },
     { code: 'CPD', label: 'Teacher Training (CPD)' },
-    { code: 'EXPANSION', label: 'School Expansion 2026' },
+    { code: 'EXPANSION', label: 'School Expansion 2026-27' },
     { code: 'CAREERS', label: 'PEF Jobs (QAO/MEO)' }
   ];
 
@@ -93,14 +93,14 @@ export const PefPortalView: React.FC = () => {
               Punjab Education Foundation (PEF) Updates & Portals
             </h2>
             <p className="text-emerald-100 text-xs sm:text-sm max-w-3xl leading-relaxed">
-              Complete updates for 2.6+ million students, 4,000+ partner private schools, teachers, and job applicants across Punjab. Get authentic guidelines on Quality Assurance Test (QAT 2026), FAS per-child subsidies, Education Voucher Scheme (EVS), New School Program (NSP), CPD Teacher Training, and PEF Officer recruitments.
+              Complete updates for 2.6+ million students, 4,000+ partner private schools, teachers, and job applicants across Punjab. Get authentic guidelines on Quality Assurance Test (QAT 2026-27), FAS per-child subsidies, Education Voucher Scheme (EVS), New School Program (NSP), CPD Teacher Training, and PEF Officer recruitments.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0">
             <ShareButton variant="amber" />
             <a
-              href={`https://wa.me/${HELPDESK_WHATSAPP}?text=${encodeURIComponent('Hello Educare Help Desk (03451291610), I need guidance regarding PEF programs, QAT 2026, or partner school registration.')}`}
+              href={`https://wa.me/${HELPDESK_WHATSAPP}?text=${encodeURIComponent('Hello Educare Help Desk (03451291610), I need guidance regarding PEF programs, QAT 2026-27, or partner school registration.')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all"
@@ -143,10 +143,10 @@ export const PefPortalView: React.FC = () => {
               <span className="text-xs font-black uppercase tracking-wider text-amber-900 bg-amber-200/80 px-2 py-0.5 rounded-md">
                 Critical Directive for All Partner Schools
               </span>
-              <span className="text-xs font-bold text-amber-950">Active Academic Session 2026</span>
+              <span className="text-xs font-bold text-amber-950">Active Academic Session 2026-27</span>
             </div>
             <h3 className="text-base sm:text-lg font-extrabold text-slate-950">
-              Quality Assurance Test (QAT 2026) Passing Benchmark & Exam Conduct
+              Quality Assurance Test (QAT 2026-27) Passing Benchmark & Exam Conduct
             </h3>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               All Foundation Assisted Schools (FAS), EVS, and NSP partners must prepare students according to the Single National Curriculum (SNC). Partner institutions that fail to secure at least <strong>67% passing rate</strong> face a 10% penalty warning, and de-affiliation upon a second failure.

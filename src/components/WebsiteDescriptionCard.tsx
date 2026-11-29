@@ -38,7 +38,7 @@ export const WebsiteDescriptionCard: React.FC<WebsiteDescriptionCardProps> = ({
       desc: "Step-by-step guidance for AIOU, BISE Sargodha, colleges, and top universities across Pakistan.",
       icon: GraduationCap,
       color: "bg-blue-600 text-white",
-      badge: "Admissions 2026",
+      badge: "Admissions 2026-27",
       tab: "programs"
     },
     {

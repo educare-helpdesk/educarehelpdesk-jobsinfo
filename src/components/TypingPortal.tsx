@@ -10,6 +10,7 @@ import {
   clearTypingScores
 } from '../data/typingTestData';
 import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
+import { safeCopyToClipboard } from '../utils/clipboard';
 import { ShareButton } from './ShareButton';
 import {
   Keyboard,
@@ -253,10 +254,10 @@ export const TypingPortal: React.FC<TypingPortalProps> = ({ onNavigateTab }) => 
   }, [userInput, currentPassage.text, testDuration, timeLeft]);
 
   // Copy result card
-  const handleCopyScoreCard = () => {
+  const handleCopyScoreCard = async () => {
     if (!currentScore) return;
     const text = `🎯 Educare Help Desk - Official Typing Test Result\nCandidate: Student / Job Applicant\nPassage: ${currentScore.passageTitle}\nNet Speed: ${currentScore.netWpm} WPM\nGross Speed: ${currentScore.grossWpm} WPM\nAccuracy: ${currentScore.accuracy}%\nErrors: ${currentScore.errorCount}\nDuration: ${currentScore.durationSeconds}s\nStatus: ${currentScore.qualificationStatus}\nOfficial Portal: Educare Help Desk (03451291610)`;
-    navigator.clipboard.writeText(text);
+    await safeCopyToClipboard(text);
     setCopiedResult(true);
     setTimeout(() => setCopiedResult(false), 2500);
   };
@@ -290,7 +291,7 @@ export const TypingPortal: React.FC<TypingPortalProps> = ({ onNavigateTab }) => 
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 bg-amber-400 text-slate-950 px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider shadow-sm">
               <Keyboard className="w-4 h-4 text-slate-950" />
-              <span>PPSC, DEO & Fast Typing Speed Portal (2026)</span>
+              <span>PPSC, DEO & Fast Typing Speed Portal (2026-27)</span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold font-serif text-white tracking-tight">
               Typing Speed Test, Notes & Professional Fast-Typing Tips
@@ -827,7 +828,7 @@ export const TypingPortal: React.FC<TypingPortalProps> = ({ onNavigateTab }) => 
               <span>Official Recruitment Standards</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-bold font-serif text-slate-900">
-              Punjab & Federal Government Typing Speed Criteria (2026)
+              Punjab & Federal Government Typing Speed Criteria (2026-27)
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
               Review official speed requirements set by Punjab Public Service Commission (PPSC), Federal Public Service Commission (FPSC), Punjab Police, and District Judiciary for computer clerical posts.

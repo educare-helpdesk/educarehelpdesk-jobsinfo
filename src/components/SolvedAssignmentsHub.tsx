@@ -218,7 +218,7 @@ export const SolvedAssignmentsHub: React.FC<SolvedAssignmentsHubProps> = ({
               Solved Assignments Hub & Student Checklist
             </h2>
             <p className="text-emerald-100/90 text-xs sm:text-sm max-w-2xl leading-relaxed">
-              Browse solved assignments for Autumn 2025 & Spring 2026. Track your completion progress by marking assignments as <strong>Downloaded</strong>, <strong>In-Progress</strong>, or <strong>Submitted</strong>.
+              Browse solved assignments for Autumn 2026 & Spring 2027. Track your completion progress by marking assignments as <strong>Downloaded</strong>, <strong>In-Progress</strong>, or <strong>Submitted</strong>.
             </p>
           </div>
 

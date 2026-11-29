@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import { ProgramLevel } from '../types';
 import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
+import { safeCopyToClipboard } from '../utils/clipboard';
 import { StudySchedule30Day } from './StudySchedule30Day';
 import {
   AIOU_EXAM_TIPS,
@@ -180,9 +181,9 @@ export const StudyResources: React.FC<StudyResourcesProps> = ({
     }
   };
 
-  const copyPlanToClipboard = () => {
+  const copyPlanToClipboard = async () => {
     if (!generatedPlan) return;
-    navigator.clipboard.writeText(generatedPlan);
+    await safeCopyToClipboard(generatedPlan);
     setPlanCopied(true);
     setTimeout(() => setPlanCopied(false), 2000);
   };
@@ -221,7 +222,7 @@ export const StudyResources: React.FC<StudyResourcesProps> = ({
           <div className="space-y-3 max-w-3xl">
             <div className="inline-flex items-center gap-2 bg-amber-400 text-slate-950 px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider shadow-sm border border-amber-500">
               <Sparkles className="w-4 h-4 text-slate-950" />
-              <span>AI-Curated Academic Study Resources 2026</span>
+              <span>AI-Curated Academic Study Resources 2026-27</span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold font-serif text-white tracking-tight leading-tight">
               AIOU Exam Preparation & Time Management Hub

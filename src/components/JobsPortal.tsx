@@ -3,6 +3,7 @@ import { PAKISTAN_JOB_UPDATES, PUNJAB_GOV_NOTIFICATIONS, JobItem, PunjabGovNotif
 import { CM_PUNJAB_SCHEMES, STUDENT_SCHOLARSHIPS } from '../data/schemesAndScholarshipsData';
 import { PEF_PROGRAMS } from '../data/pefData';
 import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
+import { safeCopyToClipboard } from '../utils/clipboard';
 import { ShareButton } from './ShareButton';
 import { CmPunjabSchemesView } from './CmPunjabSchemesView';
 import { StudentScholarshipsView } from './StudentScholarshipsView';
@@ -180,10 +181,10 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
     });
   }, [selectedNotifCategory, notifSearchQuery]);
 
-  const handleCopyNotification = (notif: PunjabGovNotification) => {
+  const handleCopyNotification = async (notif: PunjabGovNotification) => {
     const textToCopy = `📌 GOVT OF PUNJAB OFFICIAL NOTIFICATION\nRef: ${notif.notificationNumber}\nDepartment: ${notif.department}\nDate: ${notif.dateIssued}\n\nTitle: ${notif.title}\n\nSummary:\n${notif.summary}\n\nKey Directives:\n${notif.keyDirectives.map((d, i) => `${i + 1}. ${d}`).join('\n')}\n\nApplicable To: ${notif.applicableTo}\n\nShared via Educare Student Help Desk (03451291610)`;
     
-    navigator.clipboard.writeText(textToCopy);
+    await safeCopyToClipboard(textToCopy);
     setCopiedNotifId(notif.id);
     setTimeout(() => setCopiedNotifId(null), 2500);
   };
@@ -221,7 +222,7 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
           <div className="space-y-2">
             <div className="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider px-3.5 py-1 rounded-full shadow-xs">
               <Briefcase className="w-4 h-4 text-slate-950" />
-              <span>Current Jobs & Punjab Government Official Notifications (2026)</span>
+              <span>Current Jobs & Punjab Government Official Notifications (2026-27)</span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold font-serif text-white tracking-tight">
               Punjab Jobs, PPSC, Educators & Official Govt Notifications
@@ -450,7 +451,7 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
           <div className="flex items-center justify-between text-xs font-bold text-slate-600 px-1">
             <span>Showing {filteredJobs.length} of {PAKISTAN_JOB_UPDATES.length} Active Job Openings in Punjab & Pakistan</span>
             <span className="text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200">
-              Verified 2026 Job Advertisements
+              Verified 2026-27 Job Advertisements
             </span>
           </div>
 

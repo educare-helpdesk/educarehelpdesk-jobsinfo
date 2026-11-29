@@ -12,6 +12,7 @@ import {
   DialogueScenario
 } from '../data/spokenEnglishData';
 import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
+import { safeCopyToClipboard } from '../utils/clipboard';
 import { ShareButton } from './ShareButton';
 import {
   Volume2,
@@ -259,38 +260,11 @@ export const SpokenEnglishPortal: React.FC<SpokenEnglishPortalProps> = ({
   };
 
   // Windows 7 and legacy browser safe copy helper
-  const handleCopyText = (text: string, index: number) => {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text)
-        .then(() => {
-          setCopiedSentenceIndex(index);
-          setTimeout(() => setCopiedSentenceIndex(null), 2000);
-        })
-        .catch(() => {
-          fallbackCopy(text, index);
-        });
-    } else {
-      fallbackCopy(text, index);
-    }
-  };
-
-  const fallbackCopy = (text: string, index: number) => {
-    try {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.left = '-9999px';
-      textarea.style.top = '-9999px';
-      textarea.setAttribute('readonly', '');
-      document.body.appendChild(textarea);
-      textarea.focus();
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
+  const handleCopyText = async (text: string, index: number) => {
+    const ok = await safeCopyToClipboard(text);
+    if (ok) {
       setCopiedSentenceIndex(index);
       setTimeout(() => setCopiedSentenceIndex(null), 2000);
-    } catch (e) {
-      console.warn('Fallback copy error:', e);
     }
   };
 

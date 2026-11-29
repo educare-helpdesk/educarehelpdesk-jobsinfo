@@ -58,7 +58,7 @@ export const PEF_PROGRAMS: PefProgram[] = [
     urduTitle: 'ایجوکیشن واؤچر اسکیم (ای وی ایس)',
     category: 'Voucher Program',
     beneficiaries: '500,000+ Out-of-School Children, Slum Dwellers, Orphanages, and Brick Kiln Workers',
-    status: 'Active Expansion Phase 2026',
+    status: 'Active Expansion Phase 2026-27',
     monthlySubsidyRate: 'PKR 1,000 - 1,500 monthly voucher value per child + free textbooks and stationery',
     summary: 'Targeted voucher system enabling destitute children living in urban slums, squatter settlements (katchi abadis), brick kilns, and backward rural hamlets to enroll in accredited partner private schools of their parents choice free of cost.',
     keyFeatures: [
@@ -115,11 +115,11 @@ export const PEF_PROGRAMS: PefProgram[] = [
   {
     id: 'pef-qat',
     code: 'QAT',
-    title: 'PEF Quality Assurance Test (QAT 2026) Schedule & Exam Guidelines',
+    title: 'PEF Quality Assurance Test (QAT 2026-27) Schedule & Exam Guidelines',
     urduTitle: 'پیف کوالٹی اشورینس ٹیسٹ (کیو اے ٹی) شیڈول و گائیڈ لائنز',
     category: 'Annual Quality Exam',
     beneficiaries: 'Over 2 Million Students in 4,000+ FAS, EVS & NSP Partner Schools',
-    status: 'Annual Schedule Announced 2026',
+    status: 'Annual Schedule Announced 2026-27',
     summary: 'The Quality Assurance Test (QAT) is the mandatory annual standardized examination conducted by PEF across all partner schools to evaluate student learning outcomes in core subjects: English, Urdu, Mathematics, and General Science. The results determine school subsidy continuation or termination.',
     keyFeatures: [
       'Independent external invigilation teams deployed directly by PEF Quality Assurance Directorate.',
@@ -142,7 +142,7 @@ export const PEF_PROGRAMS: PefProgram[] = [
     officialPortal: 'pef.punjab.gov.pk/qat',
     portalUrl: 'https://pef.punjab.gov.pk',
     helpline: 'PEF QA Directorate: 042-99232791 | Educare: 03451291610',
-    tags: ['QAT 2026', '67% Passing Threshold', 'SNC Syllabus', 'OMR Sheets', 'PEF Inspection']
+    tags: ['QAT 2026-27', '67% Passing Threshold', 'SNC Syllabus', 'OMR Sheets', 'PEF Inspection']
   },
   {
     id: 'pef-cpd',
@@ -175,11 +175,11 @@ export const PEF_PROGRAMS: PefProgram[] = [
   {
     id: 'pef-expansion',
     code: 'EXPANSION',
-    title: 'PEF Partner School Expansion & New Partnership Phase 2026',
-    urduTitle: 'پیف پارٹنر اسکول ایکسپینشن و نئی رجسٹریشن 2026',
+    title: 'PEF Partner School Expansion & New Partnership Phase 2026-27',
+    urduTitle: 'پیف پارٹنر اسکول ایکسپینشن و نئی رجسٹریشن 2026-27',
     category: 'Public Private Partnership',
     beneficiaries: 'Private School Owners & Educational Institutions across Punjab',
-    status: 'Applications Open for Phase 2026',
+    status: 'Applications Open for Phase 2026-27',
     summary: 'Punjab Education Foundation invites online applications from registered private elementary and high schools across Punjab to join the FAS & EVS programs. Selected schools receive guaranteed monthly government subsidies and free student textbooks.',
     keyFeatures: [
       'Guaranteed financial cashflow for private schools with monthly direct bank credits.',
@@ -204,11 +204,11 @@ export const PEF_PROGRAMS: PefProgram[] = [
   {
     id: 'pef-careers',
     code: 'CAREERS',
-    title: 'PEF Jobs & Field Staff Recruitment 2026 (QAO, MEO & Officers)',
-    urduTitle: 'پنجاب ایجوکیشن فاؤنڈیشن بھرتیاں و جابز 2026',
+    title: 'PEF Jobs & Field Staff Recruitment 2026-27 (QAO, MEO & Officers)',
+    urduTitle: 'پنجاب ایجوکیشن فاؤنڈیشن بھرتیاں و جابز 2026-27',
     category: 'Field Jobs',
     beneficiaries: 'Educated Graduates & Education Professionals across Punjab',
-    status: 'Active Recruitment Phase 2026',
+    status: 'Active Recruitment Phase 2026-27',
     summary: 'PEF recruits qualified and dynamic professionals on contract basis for field monitoring, quality testing, and program coordination across divisional and district regional offices.',
     keyFeatures: [
       'Quality Assurance Officers (QAO - BS-17 Equivalent): PKR 75,000 - 90,000/month salary package.',

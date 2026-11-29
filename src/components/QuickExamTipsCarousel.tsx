@@ -26,6 +26,7 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import { EXAM_SUCCESS_TIPS, ExamSuccessTip, TIP_CATEGORIES } from '../data/examTipsData';
 import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
+import { safeCopyToClipboard } from '../utils/clipboard';
 
 interface QuickExamTipsCarouselProps {
   onNavigateTab?: (tab: string) => void;
@@ -147,10 +148,10 @@ export const QuickExamTipsCarousel: React.FC<QuickExamTipsCarouselProps> = ({
   const currentTip: ExamSuccessTip = filteredTips[currentIndex] || filteredTips[0] || EXAM_SUCCESS_TIPS[0];
   const isBookmarked = bookmarkedIds.includes(currentTip?.id);
 
-  const copyTipText = (tip: ExamSuccessTip, e?: React.MouseEvent) => {
+  const copyTipText = async (tip: ExamSuccessTip, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
     const text = `🎯 *AIOU Study & Exam Success Tip: ${tip.title}*\n\n📌 *Summary:* ${tip.summary}\n\n📋 *Action Steps:*\n${tip.actionChecklist.map(c => `• ${c}`).join('\n')}\n\n🌟 *Examiner Insight:* ${tip.proTip}\n🏛️ *AIOU Context:* ${tip.aiouSpecificContext}\n\n📞 Educare Helpline: ${HELPDESK_PHONE}`;
-    navigator.clipboard.writeText(text);
+    await safeCopyToClipboard(text);
     setCopiedId(tip.id);
     setTimeout(() => setCopiedId(null), 2500);
   };

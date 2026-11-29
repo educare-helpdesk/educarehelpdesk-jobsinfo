@@ -47,7 +47,7 @@ const CATEGORIES = [
 
 const POPULAR_QUERIES = [
   'Assignment 2 Deadline Dec 2026',
-  'BA/BS/B.Ed Date Sheet 2026',
+  'BA/BS/B.Ed Date Sheet 2026-27',
   'Spring 2027 Admissions',
   'CMS Roll No Slips',
   'Aaghi LMS Workshop',
@@ -300,7 +300,7 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
                 <span>Grounded with Google Search Live Citations</span>
               </span>
               <span className="text-[10px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
-                Gemini 3.7 Flash
+                Gemini AI Grounding
               </span>
             </div>
             <p className="text-slate-300 text-[11px]">
@@ -335,7 +335,7 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
           <div className="space-y-0.5">
             <p className="font-bold text-amber-950">High-Traffic Notice: Serving Verified Educare Academic Repository</p>
             <p className="text-amber-800">
-              Live Google Search quota is currently high; displaying curated, authentic AIOU & BISE 2026 notifications. All dates and instructions are verified by Educare Help Desk counselors.
+              Live Google Search quota is currently high; displaying curated, authentic AIOU & BISE 2026-27 notifications. All dates and instructions are verified by Educare Help Desk counselors.
             </p>
           </div>
         </div>
@@ -366,7 +366,7 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
               No specific updates found for "{searchQuery}"
             </h3>
             <p className="text-xs text-slate-500 max-w-md mx-auto">
-              Try searching with general terms like "AIOU Exam", "Admissions 2026", "Roll No Slip", or clear the search filter.
+              Try searching with general terms like "AIOU Exam", "Admissions 2026-27", "Roll No Slip", or clear the search filter.
             </p>
           </div>
           <button

@@ -86,7 +86,7 @@ export const CmPunjabSchemesView: React.FC = () => {
           <div className="space-y-2">
             <div className="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 font-black text-xs uppercase px-3 py-1 rounded-full shadow-sm">
               <Award className="w-3.5 h-3.5 text-slate-950" />
-              <span>Chief Minister Maryam Nawaz Sharif Youth & Student Initiatives 2026</span>
+              <span>Chief Minister Maryam Nawaz Sharif Youth & Student Initiatives 2026-27</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold font-serif text-white">
               CM Punjab Student Welfare & Youth Schemes

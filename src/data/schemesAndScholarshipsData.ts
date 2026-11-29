@@ -4,7 +4,7 @@ export interface CmPunjabScheme {
   urduTitle?: string;
   launchedBy: string;
   category: 'Higher Education' | 'Transport & Mobility' | 'Technology & Laptops' | 'Energy & Solar' | 'Employment & Internship' | 'Special Assistance' | 'Health & Nutrition';
-  status: 'Active & Open' | 'Phase-II Registration' | 'Distribution Phase' | 'Upcoming 2026 Cycle';
+  status: 'Active & Open' | 'Phase-II Registration' | 'Distribution Phase' | 'Upcoming 2026-27 Cycle';
   budget: string;
   targetAudience: string;
   benefitSummary: string;
@@ -83,7 +83,7 @@ export const CM_PUNJAB_SCHEMES: CmPunjabScheme[] = [
   },
   {
     id: 'scheme-laptop',
-    title: 'CM Punjab Free Laptop Scheme 2026 (Phase 1 & 2)',
+    title: 'CM Punjab Free Laptop Scheme 2026-27 (Phase 1 & 2)',
     urduTitle: 'وزیراعلیٰ پنجاب مفت لیپ ٹاپ اسکیم',
     launchedBy: 'Government of the Punjab / Higher Education Department',
     category: 'Technology & Laptops',
@@ -164,7 +164,7 @@ export const CM_PUNJAB_SCHEMES: CmPunjabScheme[] = [
   },
   {
     id: 'scheme-cip',
-    title: 'Chief Minister Paid Internship Program (CIP 2026)',
+    title: 'Chief Minister Paid Internship Program (CIP 2026-27)',
     urduTitle: 'وزیراعلیٰ پیڈ انٹرن شپ پروگرام',
     launchedBy: 'Youth Affairs & Sports Department, Govt of Punjab',
     category: 'Employment & Internship',
@@ -309,7 +309,7 @@ export const CM_PUNJAB_SCHEMES: CmPunjabScheme[] = [
 export const STUDENT_SCHOLARSHIPS: StudentScholarship[] = [
   {
     id: 'schol-honhaar',
-    title: 'CM Punjab Honhaar Undergraduate Scholarship 2026',
+    title: 'CM Punjab Honhaar Undergraduate Scholarship 2026-27',
     urduTitle: 'ہونہار اسکالرشپ برائے انڈرگریجویٹ طلباء',
     provider: 'Government of the Punjab / PHEC',
     category: 'Provincial Merit',
@@ -347,7 +347,7 @@ export const STUDENT_SCHOLARSHIPS: StudentScholarship[] = [
     coverage: 'Full Tuition Fee + PKR 3,000 to 5,000 Monthly Stipend',
     eligibleLevels: ['Intermediate (FA/FSc)', 'BS (4-Year)', 'Master / PGD', 'B.Ed'],
     status: 'Active Applications',
-    deadline: 'Active Phase 2026',
+    deadline: 'Active Phase 2026-27',
     description: 'PEEF provides scholarships to disadvantaged and needy categories: orphan children, children of Grade 1-4 government servants, children of civilian martyrs (Shaheed), non-Muslim minority students, and students with disabilities.',
     eligibility: [
       'Must belong to one of the 5 special quota categories (Orphan, Grade 1-4, Minority, Special Person, or Shaheed child).',
@@ -501,7 +501,7 @@ export const STUDENT_SCHOLARSHIPS: StudentScholarship[] = [
     coverage: 'Monthly Stipend + Cash Medals & Book Grants',
     eligibleLevels: ['Matric (9th & 10th)', 'Intermediate (11th & 12th)'],
     status: 'Active Applications',
-    deadline: 'Awarded Post Result Declaration 2026',
+    deadline: 'Awarded Post Result Declaration 2026-27',
     description: 'Merit-based scholarships awarded to top position holders, science high-achievers, and humanities toppers in SSC & HSSC Annual Examinations of BISE Sargodha.',
     eligibility: [
       'Passed Matric or Intermediate from BISE Sargodha with A+ Grade (80%+ marks).',

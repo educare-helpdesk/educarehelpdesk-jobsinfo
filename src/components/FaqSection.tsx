@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { AIOU_FAQS, HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
+import { safeCopyToClipboard } from '../utils/clipboard';
 import {
   HelpCircle,
   Search,
@@ -104,9 +105,9 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
     }));
   };
 
-  const handleCopyAnswer = (e: React.MouseEvent, id: string, text: string) => {
+  const handleCopyAnswer = async (e: React.MouseEvent, id: string, text: string) => {
     e.stopPropagation();
-    navigator.clipboard.writeText(text);
+    await safeCopyToClipboard(text);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2500);
   };

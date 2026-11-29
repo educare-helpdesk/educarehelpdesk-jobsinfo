@@ -32,6 +32,7 @@ import {
   FormCategory
 } from '../data/formsData';
 import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
+import { safeCopyToClipboard } from '../utils/clipboard';
 
 interface FormsDownloadHubProps {
   onNavigateTab?: (tab: string) => void;
@@ -84,8 +85,8 @@ export const FormsDownloadHub: React.FC<FormsDownloadHubProps> = ({
   }, [selectedCategory, searchQuery]);
 
   // Copy text handler
-  const handleCopyText = (id: string, text: string) => {
-    navigator.clipboard.writeText(text);
+  const handleCopyText = async (id: string, text: string) => {
+    await safeCopyToClipboard(text);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2500);
   };
@@ -348,7 +349,7 @@ export const FormsDownloadHub: React.FC<FormsDownloadHubProps> = ({
 
         <div class="signature-grid">
           <div>
-            <div style="font-size: 11px; margin-bottom: 25px;">Date: ____/____/2026</div>
+            <div style="font-size: 11px; margin-bottom: 25px;">Date: ____/____/202__</div>
             <div class="sig-line">Thumb Impression (Left/Right)</div>
           </div>
           <div>
@@ -399,7 +400,7 @@ export const FormsDownloadHub: React.FC<FormsDownloadHubProps> = ({
         <div className="relative z-10 max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold uppercase tracking-wide">
             <FileCheck className="w-4 h-4 text-emerald-400" />
-            <span>Master Forms & Applications Desk 2026</span>
+            <span>Master Forms & Applications Desk 2026-27</span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">

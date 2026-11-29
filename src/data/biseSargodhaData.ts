@@ -77,13 +77,13 @@ export const BISE_SARGODHA_INFO = {
 
 export const BISE_ADMISSION_SCHEDULES: BiseAdmissionSchedule[] = [
   {
-    id: 'matric-admission-2026',
+    id: 'matric-admission-2027',
     examLevel: 'Matric (9th & 10th)',
-    session: 'Matric 1st Annual Examination 2026',
+    session: 'Matric 1st Annual Examination 2027',
     category: 'Regular & Private',
-    singleFeeDate: 'December 15 - January 10',
-    doubleFeeDate: 'January 11 - January 22',
-    tripleFeeDate: 'January 23 - January 31',
+    singleFeeDate: 'December 15, 2026 - January 10, 2027',
+    doubleFeeDate: 'January 11, 2027 - January 22, 2027',
+    tripleFeeDate: 'January 23, 2027 - January 31, 2027',
     feeScience: 1650,
     feeArts: 1550,
     registrationFee: 1000,
@@ -97,18 +97,18 @@ export const BISE_ADMISSION_SCHEDULES: BiseAdmissionSchedule[] = [
     ]
   },
   {
-    id: 'inter-admission-2026',
+    id: 'inter-admission-2027',
     examLevel: 'Intermediate (11th & 12th)',
-    session: 'HSSC 1st Annual Examination 2026 (FA / FSc / ICS / I.Com)',
+    session: 'HSSC 1st Annual Examination 2027 (FA / FSc / ICS / I.Com)',
     category: 'Regular & Private',
-    singleFeeDate: 'January 20 - February 20',
-    doubleFeeDate: 'February 21 - March 05',
-    tripleFeeDate: 'March 06 - March 15',
+    singleFeeDate: 'January 20, 2027 - February 20, 2027',
+    doubleFeeDate: 'February 21, 2027 - March 05, 2027',
+    tripleFeeDate: 'March 06, 2027 - March 15, 2027',
     feeScience: 1950,
     feeArts: 1850,
     registrationFee: 1200,
     processingFee: 750,
-    status: 'Open',
+    status: 'Upcoming',
     guidelines: [
       'Regular college students must ensure their online registration and enrollment was processed in 1st Year.',
       'Private candidates can appear in Humanities (Arts), Commerce, and General Science combinations.',
@@ -117,13 +117,13 @@ export const BISE_ADMISSION_SCHEDULES: BiseAdmissionSchedule[] = [
     ]
   },
   {
-    id: 'matric-supplementary-2026',
+    id: 'matric-supplementary-2027',
     examLevel: 'Matric (9th & 10th)',
-    session: 'Matric 2nd Annual (Supplementary) Examination 2026',
+    session: 'Matric 2nd Annual (Supplementary) Examination 2027',
     category: 'Regular & Private',
-    singleFeeDate: 'August 01 - August 20',
-    doubleFeeDate: 'August 21 - August 30',
-    tripleFeeDate: 'August 31 - September 07',
+    singleFeeDate: 'August 01, 2027 - August 20, 2027',
+    doubleFeeDate: 'August 21, 2027 - August 30, 2027',
+    tripleFeeDate: 'August 31, 2027 - September 07, 2027',
     feeScience: 1800,
     feeArts: 1700,
     registrationFee: 0,
@@ -140,10 +140,10 @@ export const BISE_ADMISSION_SCHEDULES: BiseAdmissionSchedule[] = [
 export const BISE_DOWNLOADS_LIST: BiseDownloadItem[] = [
   {
     id: 'dl-1',
-    title: 'Matric (9th & 10th) Online Private Admission Form 2026',
+    title: 'Matric (9th & 10th) Online Private Admission Form 2027',
     category: 'Admissions',
     fileType: 'Online Form',
-    description: 'Direct portal link and printable admission form format for private candidates appearing in SSC 1st Annual.',
+    description: 'Direct portal link and printable admission form format for private candidates appearing in SSC 1st Annual 2027.',
     officialUrl: 'https://bisesargodha.edu.pk/forms/admission-matric',
     popular: true
   },
@@ -205,7 +205,7 @@ export const BISE_DOWNLOADS_LIST: BiseDownloadItem[] = [
   },
   {
     id: 'dl-8',
-    title: 'Matric & Inter Model Papers, Pairing Scheme & SLOs 2026',
+    title: 'Matric & Inter Model Papers, Pairing Scheme & SLOs 2026-27',
     category: 'Model Papers & Syllabus',
     fileType: 'PDF',
     fileSize: '2.4 MB',
