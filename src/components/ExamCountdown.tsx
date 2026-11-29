@@ -18,49 +18,19 @@ export interface ExamSession {
 
 export const AIOU_EXAM_SESSIONS: ExamSession[] = [
   {
-    id: 'exam-matric-fa',
-    level: 'Matric & FA / I.Com',
-    sessionName: 'Autumn Semester Final Examination 2026',
-    targetDateISO: '2026-11-12T09:00:00',
-    status: 'Urgent',
-    rollNumberSlipStatus: 'Uploaded on CMS Portal (Check Roll No. Slips)',
-    dateSheetStatus: 'Official Notification Issued',
-    description: 'Final examinations for Matric (SSC) and FA / F.Sc / I.Com programs across all Pakistan regional centers.',
-    keyPreparationSteps: [
-      'Download Roll Number Slip from AIOU CMS Portal (cms.aiou.edu.pk).',
-      'Solve previous 5-year past papers for key subject codes.',
-      'Verify exam center address on roll number slip.',
-      'Ensure assignment marks are updated on CMS before exams.'
-    ]
-  },
-  {
-    id: 'assignment-deadline-1',
-    level: 'Assignment #1 Deadline (Autumn 2026)',
-    sessionName: 'First Assignment Submission / LMS Cutoff Date',
-    targetDateISO: '2026-11-05T23:59:59',
-    status: 'Urgent',
-    rollNumberSlipStatus: 'N/A (Assignment Phase)',
-    dateSheetStatus: 'Official Academic Calendar',
-    description: 'Cutoff date to submit or dispatch Assignment 1 to tutors for Matric, FA, BA, B.Ed, and BS courses.',
-    keyPreparationSteps: [
-      'Download Educare PDF Solved Assignments if incomplete.',
-      'Handwrite assignments for Matric/FA/BA or format typed PDF for BS/B.Ed.',
-      'Check tutor address on CMS or upload on AAGHI LMS portal.'
-    ]
-  },
-  {
     id: 'assignment-deadline-2',
     level: 'Assignment #2 Deadline (Autumn 2026)',
     sessionName: 'Second Assignment LMS / Dispatch Cutoff Date',
     targetDateISO: '2026-12-08T23:59:59',
-    status: 'Upcoming',
-    rollNumberSlipStatus: 'N/A (LMS Upload)',
+    status: 'Urgent',
+    rollNumberSlipStatus: 'N/A (LMS / Postal Cutoff)',
     dateSheetStatus: 'Official Academic Calendar',
-    description: 'Final cutoff date to upload Assignment 2 on AAGHI LMS for B.Ed and BS programs, and dispatch by post for BA and Teacher Training courses.',
+    description: 'Final cutoff date to upload Assignment 2 on AAGHI LMS for B.Ed and BS programs, and dispatch by post for Matric, FA, and BA courses.',
     keyPreparationSteps: [
-      'Format typed assignments in single PDF (under 5MB).',
-      'Verify upload receipt on AAGHI LMS dashboard.',
-      'Contact Educare Help Desk (03451291610) for solved assignments.'
+      'Format typed assignments in single PDF (under 5MB) for AAGHI LMS.',
+      'Verify upload status shows "Submitted for Grading" on LMS dashboard.',
+      'Check tutor postal address on CMS for handwritten Matric/FA/BA submissions.',
+      'Contact Educare Help Desk (03451291610) for instant solved assignments.'
     ]
   },
   {
@@ -68,15 +38,15 @@ export const AIOU_EXAM_SESSIONS: ExamSession[] = [
     level: 'BA / BS 4-Year / B.Ed',
     sessionName: 'Autumn Term Final Examinations 2026-2027',
     targetDateISO: '2026-12-16T09:00:00',
-    status: 'Upcoming',
-    rollNumberSlipStatus: 'Expected Late November on CMS',
-    dateSheetStatus: 'Tentative Date Sheet Available',
+    status: 'Urgent',
+    rollNumberSlipStatus: 'Uploaded on CMS Portal (Check Roll No. Slips)',
+    dateSheetStatus: 'Official Date Sheet Available',
     description: 'Term-end written examinations for Associate Degree (BA / B.Com), B.Ed (1.5, 2.5, 4-Yr), and BS 4-Year programs.',
     keyPreparationSteps: [
-      'Submit all pending assignments to your assigned tutors on time.',
-      'Review AIOU solved assignments and keybooks available on Educare Portal.',
-      'Attend mandatory online LMS workshops for B.Ed & BS subjects.',
-      'Keep original CNIC and Roll Number Slip printed for exam entry.'
+      'Download Roll Number Slip from AIOU CMS Portal (enrollment.aiou.edu.pk).',
+      'Review AIOU solved assignments and 5-year past papers on Educare Portal.',
+      'Confirm mandatory online LMS workshop attendance (70%+) for B.Ed & BS subjects.',
+      'Keep original CNIC and printed Roll Number Slip ready for exam center entry.'
     ]
   },
   {
@@ -85,13 +55,43 @@ export const AIOU_EXAM_SESSIONS: ExamSession[] = [
     sessionName: 'Postgraduate Final Term & Workshop Assessments',
     targetDateISO: '2027-01-15T09:00:00',
     status: 'Upcoming',
-    rollNumberSlipStatus: 'Schedule Notification Pending',
-    dateSheetStatus: 'Departmental Schedule',
-    description: 'Final term examinations, thesis defense schedules, and face-to-face workshop presentations for Master and Research scholars.',
+    rollNumberSlipStatus: 'Expected Late December on CMS',
+    dateSheetStatus: 'Departmental Schedule Issued',
+    description: 'Final term examinations, thesis defense schedules, and online workshop presentations for Master and Research scholars.',
     keyPreparationSteps: [
       'Confirm online LMS workshop attendance and quiz completion.',
       'Submit research proposals / assignment 2 via AAGHI LMS.',
       'Verify fee submission status on CMS account.'
+    ]
+  },
+  {
+    id: 'admission-spring-2027-p1',
+    level: 'Spring 2027 Admissions (Phase I)',
+    sessionName: 'Matric & FA / I.Com Spring 2027 Admission Drive',
+    targetDateISO: '2027-01-15T09:00:00',
+    status: 'Upcoming',
+    rollNumberSlipStatus: 'OAS Portal Opening Soon',
+    dateSheetStatus: 'Spring 2027 Academic Intake',
+    description: 'Fresh and continuing admissions opening for Matric (SSC), FA, and I.Com programs for Spring 2027 semester.',
+    keyPreparationSteps: [
+      'Prepare scanned CNIC/B-Form and Middle/Matric result cards.',
+      'Estimate exact semester tuition fee using the Educare Fee Calculator.',
+      'Continuing students complete CMS Course Enrollment for next semester.'
+    ]
+  },
+  {
+    id: 'exam-matric-fa-spring',
+    level: 'Matric & FA / BISE Annual 2027',
+    sessionName: 'Spring 2027 Matric / Intermediate Written Exams',
+    targetDateISO: '2027-03-02T09:00:00',
+    status: 'Upcoming',
+    rollNumberSlipStatus: 'Expected Mid February 2027',
+    dateSheetStatus: 'Tentative Annual Schedule',
+    description: 'Annual board and AIOU SSC/HSSC examinations for Matric (9th/10th) and Intermediate (FA/FSc/I.Com) students across Pakistan.',
+    keyPreparationSteps: [
+      'Solve last 5 years past papers for compulsory English, Urdu, Islamiat & Pak Studies.',
+      'Submit BISE Sargodha / AIOU exam admission forms within regular fee window.',
+      'Verify exam center and morning/evening shift timings once roll number slip issues.'
     ]
   }
 ];

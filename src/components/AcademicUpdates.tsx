@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
 import { AcademicUpdateItem, GroundingSource } from '../types';
+import { safeCopyToClipboard } from '../utils/clipboard';
 
 interface AcademicUpdatesProps {
   onNavigateTab?: (tab: string) => void;
@@ -36,7 +37,7 @@ interface AcademicUpdatesProps {
 const CATEGORIES = [
   { id: 'All', label: 'All Updates', icon: Globe },
   { id: 'Exams & Date Sheets', label: 'Exams & Date Sheets', icon: Calendar },
-  { id: 'Admissions', label: 'Admissions 2026', icon: GraduationCap },
+  { id: 'Admissions', label: 'Admissions 2026-27', icon: GraduationCap },
   { id: 'Results & Gazettes', label: 'Results & Gazettes', icon: CheckCircle2 },
   { id: 'LMS & Workshops', label: 'LMS & Workshops', icon: Laptop },
   { id: 'Tutors & Assignments', label: 'Tutors & Assignments', icon: BookOpen },
@@ -45,13 +46,13 @@ const CATEGORIES = [
 ];
 
 const POPULAR_QUERIES = [
-  'B.Ed Date Sheet 2026',
-  'Autumn 2026 Admissions',
+  'Assignment 2 Deadline Dec 2026',
+  'BA/BS/B.Ed Date Sheet 2026',
+  'Spring 2027 Admissions',
   'CMS Roll No Slips',
   'Aaghi LMS Workshop',
-  'Assignment 2 Deadline',
   'BA/AD Result Gazette',
-  'BISE Sargodha Matric Exam',
+  'BISE Sargodha Annual 2027',
   'HEC Degree Attestation'
 ];
 
@@ -112,9 +113,9 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
     fetchUpdates(selectedCategory, query, true);
   };
 
-  const handleCopyUpdate = (item: AcademicUpdateItem) => {
+  const handleCopyUpdate = async (item: AcademicUpdateItem) => {
     const text = `📢 *${item.title}*\n\n📌 Category: ${item.category}\n🗓️ Published: ${item.publishedDate}\n🏛️ Source: ${item.source}\n\n📝 Summary:\n${item.summary}\n\n🔑 Key Points:\n${item.keyHighlights.map(k => `• ${k}`).join('\n')}\n\n🔗 Official Link: ${item.actionUrl || 'https://aiou.edu.pk'}\n📞 Helpline Educare Desk: 03451291610`;
-    navigator.clipboard.writeText(text);
+    await safeCopyToClipboard(text);
     setCopiedId(item.id);
     setTimeout(() => setCopiedId(null), 2500);
   };

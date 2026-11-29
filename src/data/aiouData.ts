@@ -52,10 +52,10 @@ export const AIOU_NEWS_ALERTS: AiouNewsAlert[] = [
   {
     id: 'news-bise-1',
     category: 'Admission',
-    tagText: 'BISE SARGODHA 2026',
-    headline: 'BISE Sargodha Matric & Intermediate Admissions & Result Portal Live',
-    detail: 'BISE Sargodha online admission forms, gazette result search, degree & DMC verification for IBCC/Jobs, and downloadable NOC/migration forms are now available on the Educare portal.',
-    date: 'August 2026',
+    tagText: 'BISE SARGODHA 2026-27',
+    headline: 'BISE Sargodha Annual 2027 Admissions, Gazette Results & NOC Portal Live',
+    detail: 'BISE Sargodha online admission forms for Matric & Intermediate Annual 2027, gazette result search, degree & DMC verification for IBCC/Jobs, and downloadable NOC/migration forms are live on the Educare portal.',
+    date: 'November 2026',
     isUrgent: true,
     actionTab: 'bise-sargodha',
     linkUrl: 'https://bisesargodha.edu.pk'
@@ -63,21 +63,21 @@ export const AIOU_NEWS_ALERTS: AiouNewsAlert[] = [
   {
     id: 'news-1',
     category: 'Admission',
-    tagText: 'AUTUMN 2026-2027 ADMISSIONS',
-    headline: 'Autumn 2026 Phase II Admissions: Late Fee Extension Active (BS, B.Ed, AD & Postgrad)',
-    detail: 'Allama Iqbal Open University (AIOU) Autumn 2026 admissions late-fee window is active nationwide for BS (4-Year), B.Ed (1.5, 2.5, 4-Year), Associate Degree, M.Phil, and Certificate programs. Apply online on the official AIOU OAS portal or contact Educare Help Desk (03451291610) for instant challan generation.',
-    date: 'October - November 2026',
+    tagText: 'EXAMS & SPRING 2027 PREP',
+    headline: 'Autumn 2026 Roll No. Slips Live on CMS • Spring 2027 Admissions Open Jan 15',
+    detail: 'AIOU December 2026 Roll Number Slips for BA, BS, and B.Ed are being uploaded on CMS (enrollment.aiou.edu.pk). Meanwhile, Spring 2027 Phase I (Matric/FA) admissions begin January 15, 2027. Contact Educare Help Desk (03451291610) for guidance.',
+    date: 'November - December 2026',
     isUrgent: true,
-    actionTab: 'fee-calculator',
-    linkUrl: 'https://oas.aiou.edu.pk'
+    actionTab: 'exam-countdown',
+    linkUrl: 'https://enrollment.aiou.edu.pk'
   },
   {
     id: 'news-2',
     category: 'Deadline',
-    tagText: 'ASSIGNMENT SUBMISSION 2026',
-    headline: 'Autumn 2026 Assignment #1 & #2 Submission Cutoff Dates Announced',
-    detail: 'Assignment No. 1 deadline is November 05, 2026. Assignment No. 2 deadline is December 08, 2026. Upload typed single PDF files (under 5MB) on AAGHI LMS for BS/B.Ed or dispatch handwritten copies to designated tutors for Matric/FA/BA.',
-    date: 'October - December 2026',
+    tagText: 'ASSIGNMENT #2 CUTOFF',
+    headline: 'Autumn 2026 Assignment #2 Submission Cutoff: December 08, 2026',
+    detail: 'Final reminder for Assignment No. 2! Upload typed single PDF files (under 5MB) on AAGHI LMS before portal lock, or dispatch handwritten Matric/FA/BA assignments to your assigned tutor with tracking receipt.',
+    date: 'November - December 2026',
     isUrgent: true,
     actionTab: 'solved-assignments',
     linkUrl: 'https://aaghi.aiou.edu.pk'
@@ -88,7 +88,7 @@ export const AIOU_NEWS_ALERTS: AiouNewsAlert[] = [
     tagText: 'AAGHI LMS WORKSHOPS',
     headline: 'Mandatory Online Workshops Active on Microsoft Teams for BS & B.Ed',
     detail: 'Online interactive workshops for BS, B.Ed, Master, MPhil & PhD programs are currently running in phased batches. Minimum 70% online attendance on Microsoft Teams via AAGHI portal is compulsory to sit in final exams.',
-    date: 'October 2026',
+    date: 'November - December 2026',
     isUrgent: false,
     actionTab: 'portals',
     linkUrl: 'https://aaghi.aiou.edu.pk'
@@ -97,9 +97,9 @@ export const AIOU_NEWS_ALERTS: AiouNewsAlert[] = [
     id: 'news-4',
     category: 'HelpDesk',
     tagText: 'SOLVED ASSIGNMENTS 03451291610',
-    headline: 'Educare Help Desk: 100% Solved Assignments Autumn 2026 Ready',
-    detail: 'Get verified solved assignments (8601, 8602, 8605, 8611, 247, 386, 1423, 1424, 5401), roll number slip assistance, CMS password reset, and book dispatch tracking by contacting Educare Desk at 03451291610.',
-    date: 'October 2026',
+    headline: 'Educare Help Desk: 100% Solved Assignments & Past Papers Ready',
+    detail: 'Get verified solved assignments (8601, 8602, 8605, 8611, 247, 386, 1423, 1424, 5401), 5-year past paper guesses, roll number slip assistance, and CMS password reset by contacting Educare Desk at 03451291610.',
+    date: 'November - December 2026',
     isUrgent: true,
     actionTab: 'contact'
   },
@@ -130,7 +130,7 @@ export const AIOU_NEWS_ALERTS: AiouNewsAlert[] = [
     tagText: 'CMS & LMS PORTALS',
     headline: 'Check CMS Portal Enrollment, Tutor Addresses & Roll No. Slips',
     detail: 'Student enrollment, semester results, course registration, and assigned tutor details are available on AIOU CMS (enrollment.aiou.edu.pk) and Tutor Portal.',
-    date: 'October 2026',
+    date: 'November - December 2026',
     isUrgent: false,
     actionTab: 'portals',
     linkUrl: 'https://enrollment.aiou.edu.pk'

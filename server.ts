@@ -23,9 +23,8 @@ const ai = new GoogleGenAI({
 
 // Candidate models for graceful fallback during high demand spikes (503 / 429)
 const CANDIDATE_MODELS = [
-  "gemini-3.8-flash",
-  "gemini-3.1-flash-lite",
-  "gemini-flash-latest"
+  "gemini-4-hydrogen",
+  "gemini-3.1-flash-lite"
 ];
 
 async function generateAiContentWithFallback(options: {
@@ -43,17 +42,20 @@ async function generateAiContentWithFallback(options: {
       return response;
     } catch (err: any) {
       lastError = err;
-      const isTemporaryDemand =
+      const isTemporaryOrUnavailable =
         err?.status === 503 ||
         err?.status === 429 ||
+        err?.status === 404 ||
         err?.error?.code === 503 ||
         err?.error?.code === 429 ||
+        err?.error?.code === 404 ||
         err?.message?.includes('503') ||
         err?.message?.includes('high demand') ||
         err?.message?.includes('UNAVAILABLE') ||
+        err?.message?.includes('NOT_FOUND') ||
         err?.message?.includes('quota');
 
-      if (isTemporaryDemand) {
+      if (isTemporaryOrUnavailable) {
         // Try next candidate model silently
         continue;
       }
@@ -96,51 +98,51 @@ app.post("/api/inquiry", (req, res) => {
 const FALLBACK_AIOU_NEWS = [
   {
     id: 'aiou-fallback-1',
-    headline: 'AIOU Autumn 2026 Admissions Open for B.Ed, BS, MA & Post-Graduate Programs',
+    headline: 'AIOU Autumn 2026 Roll No. Slips & Date Sheets Live on CMS (BA, BS, B.Ed)',
     category: 'Admission',
-    tagText: 'ADMISSION 2026',
-    date: 'August 2026',
-    detail: 'Allama Iqbal Open University Islamabad has officially opened Autumn 2026 online admissions for B.Ed (1.5, 2.5 & 4 Year), BS 4-Year programs, MA, M.Sc, and Postgraduate diplomas across Pakistan. Online application forms and fee challans are available on CMS/OAS portal.',
+    tagText: 'EXAMS DEC 2026',
+    date: 'November - December 2026',
+    detail: 'Allama Iqbal Open University Islamabad has started uploading Roll Number Slips and Date Sheets for Autumn 2026 BA, Associate Degree, BS 4-Year, and B.Ed examinations on CMS. Spring 2027 Phase I admissions open in January 2027.',
     isUrgent: true,
-    linkUrl: 'https://aiou.edu.pk'
+    linkUrl: 'https://enrollment.aiou.edu.pk'
   },
   {
     id: 'aiou-fallback-2',
-    headline: 'Autumn 2026 Assignment Submission Deadlines & Tutor Allocation List Released',
+    headline: 'Autumn 2026 Assignment #2 Deadlines & AAGHI LMS Upload Alert',
     category: 'Deadline',
-    tagText: 'DEADLINE ALERT',
-    date: 'August 2026',
-    detail: 'AIOU has updated student tutor allocations on CMS Portal. Matric, FA, BA, B.Ed, and BS students are advised to check tutor details and upload soft copies of assignments on AAGHI LMS or dispatch hard copies before the official deadline.',
+    tagText: 'DEADLINE DEC 08',
+    date: 'November - December 2026',
+    detail: 'AIOU Assignment No. 2 submission cutoff is approaching (December 08, 2026 for postal/LMS batches). BS, B.Ed, and Master students must upload typed PDF files under 5MB on AAGHI LMS before portal lock.',
     isUrgent: true,
-    linkUrl: 'https://aiou.edu.pk'
+    linkUrl: 'https://aaghi.aiou.edu.pk'
   },
   {
     id: 'aiou-fallback-3',
-    headline: 'Online LMS Workshop Schedule & Microsoft Teams Credentials Issued',
+    headline: 'Online LMS Workshop Batches & Microsoft Teams Schedule Active',
     category: 'Workshop',
     tagText: 'LMS WORKSHOP',
-    date: 'August 2026',
-    detail: 'Online workshops for B.Ed, BS, and Master level courses are underway on AAGHI LMS via Microsoft Teams. Students are instructed to check their workshop date-sheets and log in daily to maintain mandatory attendance.',
+    date: 'November - December 2026',
+    detail: 'Online workshops for B.Ed, BS, and Master level courses are underway on AAGHI LMS via Microsoft Teams. Minimum 70% online attendance is compulsory to qualify for final examinations.',
     isUrgent: false,
-    linkUrl: 'https://lms.aiou.edu.pk'
+    linkUrl: 'https://aaghi.aiou.edu.pk'
   },
   {
     id: 'aiou-fallback-4',
-    headline: 'AIOU Exam Date Sheet & Roll Number Slips Released on CMS Portal',
+    headline: 'Spring 2027 Admissions Preparation: Matric, FA, BS & B.Ed Prospectuses',
     category: 'HelpDesk',
-    tagText: 'EXAM ALERT',
-    date: 'August 2026',
-    detail: 'Final examination date-sheets and roll number slips for Spring/Autumn semesters have been uploaded on student CMS portals. Contact Educare Help Desk at 03451291610 for roll number slip assistance.',
+    tagText: 'SPRING 2027 ALERT',
+    date: 'December 2026 - January 2027',
+    detail: 'Prepare scanned CNIC, B-Form, and previous academic certificates for AIOU Spring 2027 Phase I admissions opening January 15, 2027. Contact Educare Help Desk at 03451291610 for advance fee calculation.',
     isUrgent: true,
-    linkUrl: 'https://aiou.edu.pk'
+    linkUrl: 'https://oas.aiou.edu.pk'
   },
   {
     id: 'aiou-fallback-5',
-    headline: 'Part-Time Tutor & Workshop Resource Person Enrollment Drive 2026',
+    headline: 'Part-Time Tutor & Workshop Resource Person Portal Verification',
     category: 'Admission',
-    tagText: 'TUTOR JOBS',
-    date: 'August 2026',
-    detail: 'AIOU invites applications from eligible teachers and scholars across Pakistan for tutor enrollment on the Aaghi Tutor Portal (tutor.aiou.edu.pk). Minimum M.Phil / Master degree required.',
+    tagText: 'TUTOR PORTAL',
+    date: 'November 2026',
+    detail: 'AIOU tutors and resource persons across Pakistan can check active student allocations and grading deadlines on the Aaghi Tutor Portal (tutor.aiou.edu.pk).',
     isUrgent: false,
     linkUrl: 'https://tutor.aiou.edu.pk'
   }
@@ -154,9 +156,9 @@ const FALLBACK_ACADEMIC_UPDATES = [
     category: 'Exams & Date Sheets',
     badge: 'DATE SHEET 2026',
     badgeType: 'urgent',
-    publishedDate: 'August 2026',
+    publishedDate: 'November - December 2026',
     source: 'AIOU Examination Department (aiou.edu.pk)',
-    summary: 'Allama Iqbal Open University has officially notified the semester examination schedule for Matric, Intermediate (FA/F.Sc/I.Com), BA/Associate Degree, BS 4-Year, and B.Ed programs. Examination centers have been designated across all regional campuses in Punjab, Sindh, KPK, Balochistan, and AJK.',
+    summary: 'Allama Iqbal Open University has officially notified the December 2026 semester examination schedule for BA/Associate Degree, BS 4-Year, and B.Ed programs. Examination centers have been designated across all regional campuses in Punjab, Sindh, KPK, Balochistan, and AJK.',
     keyHighlights: [
       'Download roll number slips from student CMS portal under "Examinations & Grades".',
       'Original CNIC / B-Form and printed Roll Number Slip are strictly mandatory at exam centers.',
@@ -175,24 +177,24 @@ const FALLBACK_ACADEMIC_UPDATES = [
   },
   {
     id: 'acad-up-2',
-    title: 'Autumn 2026 Phase-I & Phase-II Admissions Open with Fee Payment Options',
+    title: 'Spring 2027 Admissions Pre-Schedule (Matric, FA, BS, B.Ed & Postgraduate)',
     category: 'Admissions',
-    badge: 'ADMISSION OPEN',
+    badge: 'SPRING 2027 PREP',
     badgeType: 'verified',
-    publishedDate: 'August 2026',
+    publishedDate: 'November 2026',
     source: 'AIOU Directorate of Admissions',
-    summary: 'Fresh and continuing student admissions are actively ongoing for Matric, FA, BS (4-Year Face-to-Face & Distance), B.Ed (1.5, 2.5, 4 Years), Post-Graduate Diplomas, and Master programs. Prospectuses and online forms are accessible on OAS portal.',
+    summary: 'With Autumn 2026 admissions concluded, AIOU is gearing up for Spring 2027 Phase I (Matric & FA opening January 15, 2027) and Phase II (BS, B.Ed, Associate Degree & Master opening March 01, 2027).',
     keyHighlights: [
       'Fee deposit available through 1-Link, JazzCash, EasyPaisa, U-Paisa, ABL, MCB, FWBL, and NBP.',
-      'Overseas Pakistani international students can apply directly through the International Students Portal.',
-      'Installment facility available for deserving distance students upon regional director approval.',
+      'Overseas Pakistani international students can apply year-round through the International Students Portal.',
+      'Continuing students should complete CMS course registration promptly once Spring 2027 opens.',
       'Educare Helpline (03451291610) guides admission form submission and challan verification.'
     ],
     actionLabel: 'Apply Online via OAS Portal',
     actionUrl: 'https://oas.aiou.edu.pk',
     actionTab: 'programs',
     isUrgent: false,
-    tags: ['Admissions 2026', 'Prospectus', 'OAS Portal', 'B.Ed Admissions', 'Fee Challan'],
+    tags: ['Admissions 2027', 'Prospectus', 'OAS Portal', 'B.Ed Admissions', 'Fee Challan'],
     groundingSources: [
       { title: 'AIOU Online Admission System (OAS)', uri: 'https://oas.aiou.edu.pk' },
       { title: 'AIOU Official Prospectus Download', uri: 'https://aiou.edu.pk' }
@@ -204,36 +206,36 @@ const FALLBACK_ACADEMIC_UPDATES = [
     category: 'LMS & Workshops',
     badge: 'LMS WORKSHOP',
     badgeType: 'new',
-    publishedDate: 'August 2026',
+    publishedDate: 'November - December 2026',
     source: 'AIOU Computer & ICT Directorate',
     summary: 'Online workshop batches for B.Ed, BS, MA Education, and M.Sc programs are being conducted via Aaghi LMS integrated with Microsoft Teams. Students must attend all 6 days of each course workshop to qualify for final exams.',
     keyHighlights: [
-      'A minimum of 80% to 90% attendance is strictly compulsory for course clearance.',
+      'A minimum of 70% to 80% attendance is strictly compulsory for course clearance.',
       'Workshop passwords are SMS-dispatched and synchronized with student @aiou.edu.pk Microsoft 365 accounts.',
       'Workshop date-sheets and resource person links are displayed under the LMS "Workshop Schedule" tab.',
       'Need login troubleshooting or technical support? Contact Educare Help Desk at 03451291610.'
     ],
     actionLabel: 'Open Aaghi LMS Portal',
-    actionUrl: 'https://lms.aiou.edu.pk',
+    actionUrl: 'https://aaghi.aiou.edu.pk',
     actionTab: 'portals',
     isUrgent: true,
     tags: ['Aaghi LMS', 'Microsoft Teams', 'B.Ed Workshop', 'Workshop Attendance', 'ICT Support'],
     groundingSources: [
-      { title: 'Aaghi LMS Workshop Portal', uri: 'https://lms.aiou.edu.pk' },
+      { title: 'Aaghi LMS Workshop Portal', uri: 'https://aaghi.aiou.edu.pk' },
       { title: 'AIOU Workshop Schedule Verification', uri: 'https://aiou.edu.pk' }
     ]
   },
   {
     id: 'acad-up-4',
-    title: 'Solved Assignments Submission Deadlines & Regional Tutor Directory Updated',
+    title: 'Solved Assignments #2 Deadlines & Regional Tutor Directory Updated',
     category: 'Tutors & Assignments',
     badge: 'ASSIGNMENT DEADLINE',
     badgeType: 'urgent',
-    publishedDate: 'August 2026',
+    publishedDate: 'November - December 2026',
     source: 'AIOU Assignment Section',
-    summary: 'AIOU has finalized the tutor allocation list for current semester courses on student CMS profiles. Matric and FA students must dispatch handwritten assignments to assigned tutors, while BS, B.Ed, and Master students must upload typed PDF copies on LMS.',
+    summary: 'AIOU has finalized tutor allocations on student CMS profiles for Autumn 2026. Matric and FA students must dispatch handwritten assignments to assigned tutors, while BS, B.Ed, and Master students must upload typed PDF copies on LMS by December 08, 2026.',
     keyHighlights: [
-      'Assignment #1 and Assignment #2 submission deadlines have been published by the Academic Council.',
+      'Assignment #2 submission deadlines are active through December 2026 & January 2027 depending on level.',
       'Check allocated tutor postal addresses and phone numbers under "Tutor Information" on CMS.',
       'Plagiarism checks and 20-mark evaluation rubrics apply to all postgraduate submissions.',
       'Educare Help Desk (03451291610) provides verified solved assignments, keybooks, and handwritten copies.'
@@ -254,9 +256,9 @@ const FALLBACK_ACADEMIC_UPDATES = [
     category: 'Results & Gazettes',
     badge: 'RESULT ANNOUNCED',
     badgeType: 'verified',
-    publishedDate: 'August 2026',
+    publishedDate: 'November 2026',
     source: 'Controller of Examinations AIOU',
-    summary: 'Results for Matric, FA, BA / Associate Degree, B.Ed, and Postgraduate programs have been formally compiled and uploaded on the student CMS portal with complete course-wise grade point breakdown.',
+    summary: 'Results for Matric, FA, BA / Associate Degree, B.Ed, and Postgraduate programs are updated on the student CMS portal with complete course-wise grade point breakdown.',
     keyHighlights: [
       'Access provisional result cards & Detailed Marks Certificates (DMC) by logging into CMS with Student ID.',
       'Application for rechecking of exam answer sheets is open within 30 days of result declaration.',
@@ -275,15 +277,15 @@ const FALLBACK_ACADEMIC_UPDATES = [
   },
   {
     id: 'acad-up-6',
-    title: 'BISE Sargodha & Punjab Boards 9th/10th/11th/12th Annual Examination Notifications',
+    title: 'BISE Sargodha & Punjab Boards 9th/10th/11th/12th Annual Admission Forms',
     category: 'BISE & Punjab Boards',
     badge: 'PUNJAB BOARDS',
     badgeType: 'info',
-    publishedDate: 'August 2026',
+    publishedDate: 'November 2026',
     source: 'Punjab Boards Committee of Chairmen (PBCC) / BISE Sargodha',
-    summary: 'The Board of Intermediate & Secondary Education (BISE) Sargodha along with Lahore, Rawalpindi, Faisalabad, and Multan boards have issued revised registration schedules, practical exam guidelines, and online certificate verification protocols.',
+    summary: 'The Board of Intermediate & Secondary Education (BISE) Sargodha along with Lahore, Rawalpindi, Faisalabad, and Multan boards have opened annual 2027 admission schedules and online certificate verification protocols.',
     keyHighlights: [
-      'Online admission forms for 1st & 2nd Annual Matric/Intermediate exams available on bisesargodha.edu.pk.',
+      'Online admission forms for Matric/Intermediate Annual 2027 exams available on bisesargodha.edu.pk.',
       'E-Verification and online migration / NOC system activated for inter-board transfer students.',
       'Re-checking and duplicate marks sheet issuance available through integrated E-Services counter.',
       'Educare Help Desk (03451291610) provides one-on-one assistance for Sargodha Board documentation.'
@@ -304,7 +306,7 @@ const FALLBACK_ACADEMIC_UPDATES = [
     category: 'HEC & Policies',
     badge: 'HEC GUIDELINES',
     badgeType: 'verified',
-    publishedDate: 'August 2026',
+    publishedDate: 'November 2026',
     source: 'Higher Education Commission (HEC) Pakistan',
     summary: 'HEC Pakistan has re-affirmed that all distance learning and online degrees awarded by AIOU Islamabad are fully accredited and recognized on par with regular university degrees across federal and provincial institutions.',
     keyHighlights: [
@@ -913,7 +915,7 @@ function generateFallbackEnglishFeedback(sentence: string, topic?: string) {
   }
 
   if (lower.includes("doubt")) {
-    corrected = sentence.replace(/i am having a doubt/gi, "I have a question").replace(/i have a doubt/gi, "I have a question");
+    corrected = corrected.replace(/i am having a doubt/gi, "I have a question").replace(/i have a doubt/gi, "I have a question");
     mistakes.push({
       issue: "Using 'doubt' instead of 'question'",
       explanation: "In English, 'doubt' implies suspicion or mistrust. Use 'I have a question' or 'I need clarification'.",
@@ -921,6 +923,50 @@ function generateFallbackEnglishFeedback(sentence: string, topic?: string) {
     });
     score = Math.min(score, 82);
     nativeAlts = ["I have a question regarding this assignment.", "Could you clarify this point for me?", "I'm not quite clear on this."];
+  }
+
+  if (/cousin\s+(brother|sister)/i.test(corrected)) {
+    corrected = corrected.replace(/\bcousin\s+(brother|sister)\b/gi, "cousin");
+    mistakes.push({
+      issue: "Redundant 'cousin brother/sister'",
+      explanation: "In standard English, 'cousin' is gender-neutral. Simply say 'my cousin' (or 'my male/female cousin' if gender is needed).",
+      rule: "Rule: Use 'cousin' alone, without brother or sister."
+    });
+    score = Math.min(score, 84);
+    nativeAlts = ["He is my cousin.", "I visited my cousin in Lahore.", "My cousin is also studying at AIOU."];
+  }
+
+  if (/\brevert\s+back\b/i.test(corrected)) {
+    corrected = corrected.replace(/\brevert\s+back\b/gi, "reply");
+    mistakes.push({
+      issue: "Redundant phrase 'revert back'",
+      explanation: "'Revert' already means to go back. In professional emails and conversation, use 'reply' or 'get back to you'.",
+      rule: "Rule: Use 'reply', 'respond', or 'get back to you'."
+    });
+    score = Math.min(score, 84);
+    nativeAlts = ["Please reply at your earliest convenience.", "I will get back to you tomorrow.", "Kindly respond to my message."];
+  }
+
+  if (/\bdiscuss\s+about\b/i.test(corrected)) {
+    corrected = corrected.replace(/\bdiscuss\s+about\b/gi, "discuss");
+    mistakes.push({
+      issue: "Extra preposition 'about' after 'discuss'",
+      explanation: "'Discuss' already includes the meaning of 'talk about'. Never put 'about' directly after 'discuss'.",
+      rule: "Rule: Discuss + Topic (no 'about'), or Talk about + Topic."
+    });
+    score = Math.min(score, 80);
+    nativeAlts = ["Let's discuss this assignment.", "We need to talk about our exam schedule.", "Could we discuss the admission process?"];
+  }
+
+  if (/i\s+am\s+having\s+(\d+|a|two|three|four)\s+(brother|sister|brothers|sisters|car|book|issue|problem)/i.test(corrected)) {
+    corrected = corrected.replace(/i\s+am\s+having\b/gi, "I have");
+    mistakes.push({
+      issue: "Using continuous 'am having' for possession",
+      explanation: "When talking about family, belongings, or problems, use simple present 'I have', not 'I am having'.",
+      rule: "Rule: Use 'have' (stative verb) for possession and family."
+    });
+    score = Math.min(score, 78);
+    nativeAlts = ["I have two brothers and one sister.", "I have a quick question about my course.", "I have an issue with my LMS login."];
   }
 
   return {
@@ -949,24 +995,22 @@ app.get("/api/news/latest", async (req, res) => {
   }
 
   try {
-    const prompt = `Find the latest official announcements, exam date sheets, admission deadlines, result alerts, tutor allocations, and LMS workshop schedules from Allama Iqbal Open University (AIOU) Islamabad for 2026.
+    const prompt = `Find the latest official announcements, exam date sheets, admission deadlines, result alerts, tutor allocations, and LMS workshop schedules from Allama Iqbal Open University (AIOU) Islamabad for late 2026 and Spring 2027.
 Return 5 to 6 recent, accurate, and official news items or exam alerts.
 Return ONLY a valid JSON array of objects with these exact properties:
 - "id": string (unique identifier like "aiou-news-1")
 - "headline": string (concise, clear headline under 80 characters)
 - "category": string (one of: "Admission", "Deadline", "Workshop", "LMS", "HelpDesk")
-- "tagText": string (e.g. "EXAM ALERT", "ADMISSION 2026", "LMS WORKSHOP", "TUTOR UPDATE", "DEADLINE")
-- "date": string (e.g. "August 2026" or "Latest Official")
+- "tagText": string (e.g. "EXAM ALERT", "SPRING 2027", "LMS WORKSHOP", "TUTOR UPDATE", "DEADLINE")
+- "date": string (e.g. "November 2026" or "Latest Official")
 - "detail": string (2-3 sentences explaining the announcement, requirements, or dates)
 - "isUrgent": boolean
 - "linkUrl": string (URL if available from search grounding, default to "https://aiou.edu.pk")`;
 
-    const response = await ai.models.generateContent({
-      model: "gemini-3.7-flash",
+    const response = await generateAiContentWithFallback({
       contents: prompt,
       config: {
         tools: [{ googleSearch: {} }],
-        responseMimeType: "application/json",
       }
     });
 
@@ -974,8 +1018,15 @@ Return ONLY a valid JSON array of objects with these exact properties:
     let alerts = [];
     try {
       alerts = JSON.parse(jsonText);
-    } catch (parseErr) {
-      console.warn("Failed to parse JSON from Gemini news grounding response:", parseErr);
+    } catch {
+      const match = jsonText.match(/\[[\s\S]*\]/);
+      if (match) {
+        try {
+          alerts = JSON.parse(match[0]);
+        } catch (parseErr) {
+          console.warn("Failed to parse JSON from Gemini news grounding response:", parseErr);
+        }
+      }
     }
 
     if (!Array.isArray(alerts) || alerts.length === 0) {
@@ -1042,10 +1093,10 @@ app.post("/api/academic-updates/search", async (req, res) => {
   }
 
   try {
-    const prompt = `Perform a grounded Google Search for the most up-to-date, verified official announcements and academic news from Allama Iqbal Open University (AIOU Islamabad), Higher Education Commission Pakistan (HEC), and Punjab Education Boards (BISE Sargodha / PBCC) for 2026.
+    const prompt = `Perform a grounded Google Search for the most up-to-date, verified official announcements and academic news from Allama Iqbal Open University (AIOU Islamabad), Higher Education Commission Pakistan (HEC), and Punjab Education Boards (BISE Sargodha / PBCC) for late 2026 and 2027.
 
 Category Filter Requested: "${category}"
-Specific Search Query: "${query || 'Latest AIOU 2026 Admissions, Date Sheets, Results, and LMS Workshop Updates'}"
+Specific Search Query: "${query || 'Latest AIOU November December 2026 Date Sheets, Assignment Deadlines, Spring 2027 Admissions, and LMS Workshop Updates'}"
 
 Extract 5 to 7 accurate, structured, and informative academic updates.
 Return ONLY a valid JSON array of objects adhering to this schema:
@@ -1054,9 +1105,9 @@ Return ONLY a valid JSON array of objects adhering to this schema:
     "id": "string (unique kebab-case id like aiou-exam-2026)",
     "title": "string (clear, official headline under 95 characters)",
     "category": "string (must be one of: 'Admissions', 'Exams & Date Sheets', 'Results & Gazettes', 'LMS & Workshops', 'Tutors & Assignments', 'BISE & Punjab Boards', 'HEC & Policies', 'General')",
-    "badge": "string (e.g. 'ADMISSION 2026', 'DATE SHEET', 'RESULT ALERT', 'LMS WORKSHOP', 'PUNJAB BOARDS', 'DEADLINE ALERT')",
+    "badge": "string (e.g. 'ADMISSION 2027', 'DATE SHEET', 'RESULT ALERT', 'LMS WORKSHOP', 'PUNJAB BOARDS', 'DEADLINE ALERT')",
     "badgeType": "string (one of: 'urgent', 'verified', 'new', 'info')",
-    "publishedDate": "string (e.g. 'August 2026' or 'Latest Notification')",
+    "publishedDate": "string (e.g. 'November 2026' or 'Latest Notification')",
     "source": "string (e.g. 'AIOU Official (aiou.edu.pk)', 'HEC Pakistan', 'BISE Sargodha')",
     "summary": "string (3-4 informative sentences explaining the notification, key dates, eligibility, and portal guidance)",
     "keyHighlights": [
@@ -1073,12 +1124,10 @@ Return ONLY a valid JSON array of objects adhering to this schema:
   }
 ]`;
 
-    const response = await ai.models.generateContent({
-      model: "gemini-3.7-flash",
+    const response = await generateAiContentWithFallback({
       contents: prompt,
       config: {
         tools: [{ googleSearch: {} }],
-        responseMimeType: "application/json",
       }
     });
 
@@ -1086,8 +1135,15 @@ Return ONLY a valid JSON array of objects adhering to this schema:
     let updates = [];
     try {
       updates = JSON.parse(jsonText);
-    } catch (parseErr) {
-      console.warn("Failed to parse JSON from academic updates grounding response:", parseErr);
+    } catch {
+      const match = jsonText.match(/\[[\s\S]*\]/);
+      if (match) {
+        try {
+          updates = JSON.parse(match[0]);
+        } catch (parseErr) {
+          console.warn("Failed to parse JSON from academic updates grounding response:", parseErr);
+        }
+      }
     }
 
     if (!Array.isArray(updates) || updates.length === 0) {

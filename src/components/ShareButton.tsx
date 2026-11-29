@@ -1,21 +1,26 @@
 import React, { useState } from 'react';
 import { Share2, Check } from 'lucide-react';
 import { HELPDESK_PHONE } from '../data/aiouData';
+import { safeCopyToClipboard } from '../utils/clipboard';
 
 interface ShareButtonProps {
   className?: string;
   variant?: 'primary' | 'secondary' | 'amber' | 'iconOnly' | 'compact';
+  title?: string;
+  text?: string;
 }
 
 export const ShareButton: React.FC<ShareButtonProps> = ({
   className = '',
-  variant = 'primary'
+  variant = 'primary',
+  title,
+  text
 }) => {
   const [copied, setCopied] = useState<boolean>(false);
   const [showToast, setShowToast] = useState<boolean>(false);
 
-  const shareTitle = 'Educare Help Desk - AIOU & Pakistan Jobs Portal (03451291610)';
-  const shareText = `Allama Iqbal Open University (AIOU) & Pakistan Job Portal Support.\nGet Solved Assignments, Admission Guidance, Job Apply Guides & AI Study Assistant!\nHelpline & WhatsApp: ${HELPDESK_PHONE}`;
+  const shareTitle = title || 'Educare Help Desk - AIOU & Pakistan Jobs Portal (03451291610)';
+  const shareText = text || `Allama Iqbal Open University (AIOU) & Pakistan Job Portal Support.\nGet Solved Assignments, Admission Guidance, Job Apply Guides & AI Study Assistant!\nHelpline & WhatsApp: ${HELPDESK_PHONE}`;
   const shareUrl = window.location.href;
 
   const handleShare = async () => {
@@ -30,14 +35,12 @@ export const ShareButton: React.FC<ShareButtonProps> = ({
         console.log('Share canceled or failed:', err);
       }
     } else {
-      try {
-        await navigator.clipboard.writeText(`${shareTitle}\n${shareText}\n${shareUrl}`);
+      const ok = await safeCopyToClipboard(`${shareTitle}\n${shareText}\n${shareUrl}`);
+      if (ok) {
         setCopied(true);
         setShowToast(true);
         setTimeout(() => setCopied(false), 2500);
         setTimeout(() => setShowToast(false), 3000);
-      } catch (err) {
-        console.error('Failed to copy to clipboard:', err);
       }
     }
   };

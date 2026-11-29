@@ -43,6 +43,7 @@ import {
 import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
 import { ShareButton } from './ShareButton';
 import { ProgramLevel } from '../types';
+import { safeCopyToClipboard } from '../utils/clipboard';
 
 interface AcademicCalendarProps {
   onOpenInquiry?: (level?: ProgramLevel, code?: string) => void;
@@ -118,7 +119,7 @@ export const AcademicCalendar: React.FC<AcademicCalendarProps> = ({
   const continuousCount = AIOU_ACADEMIC_CALENDAR_EVENTS.filter((e) => e.status === 'Continuous').length;
 
   // Copy Single Event Details
-  const handleCopyEvent = (event: AcademicCalendarEvent) => {
+  const handleCopyEvent = async (event: AcademicCalendarEvent) => {
     const text = `📅 AIOU Academic Deadline: ${event.title}\n` +
       `📌 Category: ${event.category} (${event.semesterCycle})\n` +
       `⏳ Deadline: ${event.deadlineLabel}\n` +
@@ -126,7 +127,7 @@ export const AcademicCalendar: React.FC<AcademicCalendarProps> = ({
       `ℹ️ Details: ${event.description}\n\n` +
       `📞 Need Assistance? Contact Educare Help Desk: ${HELPDESK_PHONE} (WhatsApp: 03451291610)`;
 
-    navigator.clipboard.writeText(text);
+    await safeCopyToClipboard(text);
     setCopiedId(event.id);
     setToastMessage(`Copied details for "${event.title}"`);
     setTimeout(() => {

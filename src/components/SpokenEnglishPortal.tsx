@@ -60,6 +60,28 @@ export const SpokenEnglishPortal: React.FC<SpokenEnglishPortalProps> = ({
   // Lesson State
   const [selectedLessonId, setSelectedLessonId] = useState<string>(SPOKEN_LESSONS[0].id);
   const [lessonFilterLevel, setLessonFilterLevel] = useState<'All' | 'Beginner' | 'Intermediate' | 'Advanced'>('All');
+  const [completedLessons, setCompletedLessons] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem('educare_completed_english_lessons');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const toggleLessonComplete = (lessonId: string) => {
+    setCompletedLessons((prev) => {
+      const updated = prev.includes(lessonId)
+        ? prev.filter((id) => id !== lessonId)
+        : [...prev, lessonId];
+      try {
+        localStorage.setItem('educare_completed_english_lessons', JSON.stringify(updated));
+      } catch {
+        // Ignore storage errors
+      }
+      return updated;
+    });
+  };
 
   // Notes State
   const [selectedNoteId, setSelectedNoteId] = useState<string>(INSTRUCTOR_STUDY_NOTES[0].id);
@@ -529,9 +551,9 @@ export const SpokenEnglishPortal: React.FC<SpokenEnglishPortalProps> = ({
       {/* ================= TAB 1: SPOKEN ENGLISH LESSONS ================= */}
       {activeTab === 'lessons' && (
         <div className="space-y-6">
-          {/* Level Filter Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
+          {/* Level Filter Bar & Progress Tracker */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-700">
               <span>Filter By Level:</span>
               {(['All', 'Beginner', 'Intermediate', 'Advanced'] as const).map((lvl) => (
                 <button
@@ -548,9 +570,15 @@ export const SpokenEnglishPortal: React.FC<SpokenEnglishPortalProps> = ({
               ))}
             </div>
 
-            <span className="text-xs text-slate-500">
-              Showing {filteredLessons.length} of {SPOKEN_LESSONS.length} Structured Modules
-            </span>
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <span>Progress: {completedLessons.length}/{SPOKEN_LESSONS.length} Lessons</span>
+              </div>
+              <span className="text-xs text-slate-500 hidden sm:inline">
+                Showing {filteredLessons.length} Modules
+              </span>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -558,6 +586,7 @@ export const SpokenEnglishPortal: React.FC<SpokenEnglishPortalProps> = ({
             <div className="lg:col-span-4 space-y-2.5 max-h-[750px] overflow-y-auto pr-1">
               {filteredLessons.map((lesson) => {
                 const isSelected = lesson.id === selectedLessonId;
+                const isDone = completedLessons.includes(lesson.id);
                 return (
                   <div
                     key={lesson.id}
@@ -578,7 +607,12 @@ export const SpokenEnglishPortal: React.FC<SpokenEnglishPortalProps> = ({
                       >
                         Lesson {lesson.lessonNumber} • {lesson.level}
                       </span>
-                      <span className="text-[11px] opacity-80">{lesson.durationMinutes} mins</span>
+                      <div className="flex items-center gap-1.5">
+                        {isDone && (
+                          <CheckCircle2 className={`w-4 h-4 ${isSelected ? 'text-emerald-400' : 'text-emerald-600'}`} />
+                        )}
+                        <span className="text-[11px] opacity-80">{lesson.durationMinutes} mins</span>
+                      </div>
                     </div>
 
                     <h4 className="text-sm font-bold font-serif leading-snug">
@@ -605,13 +639,26 @@ export const SpokenEnglishPortal: React.FC<SpokenEnglishPortalProps> = ({
                   <span className="text-xs font-extrabold text-emerald-800 uppercase tracking-wider">
                     Lesson {currentLesson.lessonNumber} • Level: {currentLesson.level} • {currentLesson.durationMinutes} Minutes
                   </span>
-                  <button
-                    onClick={() => handleSpeak(currentLesson.title + '. ' + currentLesson.subtitle)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 hover:bg-emerald-100 transition-colors"
-                  >
-                    <Volume2 className="w-4 h-4 text-emerald-700" />
-                    <span>Listen Lesson Title</span>
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      onClick={() => toggleLessonComplete(currentLesson.id)}
+                      className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg border transition-colors ${
+                        completedLessons.includes(currentLesson.id)
+                          ? 'bg-emerald-700 text-white border-emerald-800'
+                          : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100'
+                      }`}
+                    >
+                      <CheckCircle2 className="w-4 h-4" />
+                      <span>{completedLessons.includes(currentLesson.id) ? 'Lesson Completed' : 'Mark Complete'}</span>
+                    </button>
+                    <button
+                      onClick={() => handleSpeak(currentLesson.title + '. ' + currentLesson.subtitle)}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 hover:bg-emerald-100 transition-colors"
+                    >
+                      <Volume2 className="w-4 h-4 text-emerald-700" />
+                      <span>Listen Lesson Title</span>
+                    </button>
+                  </div>
                 </div>
 
                 <h2 className="text-xl sm:text-3xl font-extrabold font-serif text-slate-950">
