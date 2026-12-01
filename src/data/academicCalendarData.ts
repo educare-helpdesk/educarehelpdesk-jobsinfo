@@ -135,29 +135,29 @@ export const AIOU_ACADEMIC_CALENDAR_EVENTS: AcademicCalendarEvent[] = [
     helplineHelpTopic: 'Spring 2027 Phase II Higher Education Guidance'
   },
   {
-    id: 'cal-adm-bise-sargodha-2026',
-    title: 'BISE Sargodha Matric & Intermediate Online Admission & Registration Drive 2026',
+    id: 'cal-adm-bise-sargodha-2027',
+    title: 'BISE Sargodha SSC (Matric) 1st Annual 2027 Admissions — Press Note No. 24',
     semesterCycle: 'Continuous',
-    phase: 'Annual Board Registration',
+    phase: 'Annual Board Admission (Starts 16-03-2027)',
     category: 'Admissions',
     targetPrograms: ['Matric (9th & 10th)', 'Intermediate (11th & 12th / FA/FSc/ICS/I.Com)'],
-    startDate: 'Active Window',
-    endDate: 'Board Schedule 2026',
-    deadlineLabel: 'Regular Fee / Double Fee / Triple Fee Windows',
+    startDate: 'November 10, 2026',
+    endDate: 'January 11, 2027 (Triple Fee)',
+    deadlineLabel: 'Single: Dec 11 | Double: Dec 28 | Triple: Jan 11',
     status: 'Active / Open',
     urgency: 'Critical Milestone',
-    badge: 'BISE SARGODHA',
+    badge: 'BISE PRESS NOTE 24',
     iconName: 'admission',
-    description: 'Online admission forms and online registration returns for Regular & Private candidates under Board of Intermediate & Secondary Education (BISE) Sargodha covering Sargodha, Khushab, Mianwali, and Bhakkar districts.',
+    description: 'Official BISE Sargodha SSC (9th & 10th) 1st Annual Exam 2027 (commencing 16-03-2027) admission schedule for Regular & Private candidates across Sargodha, Khushab, Mianwali, and Bhakkar districts.',
     keyActionItems: [
-      'Private students download challan and submit online admission form on bisesargodha.edu.pk.',
-      'Affiliated schools and colleges submit computerized student registration returns.',
-      'Deposit fee at designated Habib Bank Limited (HBL) or Punjab Bank branches.',
-      'Educare Help Desk (03451291610) provides admission form submission and challan verification.'
+      'Single Fee: 10-11-2026 to 11-12-2026 | Double: 12-12-2026 to 28-12-2026 | Triple: 29-12-2026 to 11-01-2027 (+Rs. 500/day fine afterward).',
+      'Pay ONLY the linked challan downloaded with your Proofread Form at any UBL branch or via QR Scan & Pay (JazzCash, EasyPaisa, UBL Digital).',
+      'Print Finalized Form after payment, get it attested by an affiliated institution, and dispatch or submit at 49-Tail Facilitation Center.',
+      'Educare Help Desk (03451291610) provides admission form submission, proofread review, and challan verification.'
     ],
     officialPortalUrl: 'https://bisesargodha.edu.pk',
     officialPortalName: 'BISE Sargodha Portal',
-    helplineHelpTopic: 'BISE Sargodha Admission & Online Form Submission',
+    helplineHelpTopic: 'BISE Sargodha Matric 2027 Admission & QR Challan Help',
     isHighImpact: true
   },
   {

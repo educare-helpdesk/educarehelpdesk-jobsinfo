@@ -1,15 +1,31 @@
+export interface BiseFeeRow {
+  groupLabel: string;
+  part1Regular: number;
+  part1Private: number;
+  part2Regular: number;
+  part2Private: number;
+  combinedRegular: number;
+  combinedPrivate: number;
+}
+
 export interface BiseAdmissionSchedule {
   id: string;
   examLevel: 'Matric (9th & 10th)' | 'Intermediate (11th & 12th)';
   session: string;
   category: 'Regular' | 'Private' | 'Regular & Private';
+  pressNoteRef?: string;
+  examStartDate?: string;
   singleFeeDate: string;
   doubleFeeDate: string;
   tripleFeeDate: string;
+  lateTripleFeeDate?: string;
   feeScience: number;
   feeArts: number;
   registrationFee: number;
   processingFee: number;
+  govtSchoolTotalFee?: number;
+  feeTable?: BiseFeeRow[];
+  additionalFeeNotes?: string[];
   status: 'Open' | 'Upcoming' | 'Closed';
   guidelines: string[];
 }
@@ -79,21 +95,51 @@ export const BISE_ADMISSION_SCHEDULES: BiseAdmissionSchedule[] = [
   {
     id: 'matric-admission-2027',
     examLevel: 'Matric (9th & 10th)',
-    session: 'Matric 1st Annual Examination 2027',
+    session: 'SSC (9th & 10th) 1st Annual Examination 2027',
     category: 'Regular & Private',
-    singleFeeDate: 'December 15, 2026 - January 10, 2027',
-    doubleFeeDate: 'January 11, 2027 - January 22, 2027',
-    tripleFeeDate: 'January 23, 2027 - January 31, 2027',
-    feeScience: 1650,
-    feeArts: 1550,
-    registrationFee: 1000,
-    processingFee: 650,
+    pressNoteRef: 'Official Press Note No. 24 (Dated: 16-11-2026) • PBCC Ref: SO(Boards)Meeting/PBCC/2026 (10-11-2026)',
+    examStartDate: 'March 16, 2027 (16-03-2027)',
+    singleFeeDate: '10-11-2026 to 11-12-2026',
+    doubleFeeDate: '12-12-2026 to 28-12-2026',
+    tripleFeeDate: '29-12-2026 to 11-01-2027',
+    lateTripleFeeDate: 'From 12-01-2027 onward: Triple Fee + PKR 500/day fine (pay challan & submit at Board/Exam Center the same day)',
+    feeScience: 2730,
+    feeArts: 2680,
+    registrationFee: 3330,
+    processingFee: 1000,
+    govtSchoolTotalFee: 1830,
+    feeTable: [
+      {
+        groupLabel: 'Arts Group (No Practical) + Dev Fund & Scholarship Fee',
+        part1Regular: 2680,
+        part1Private: 2730,
+        part2Regular: 2680,
+        part2Private: 2730,
+        combinedRegular: 3530,
+        combinedPrivate: 3630
+      },
+      {
+        groupLabel: 'Science / Practical Group + Dev Fund & Scholarship Fee',
+        part1Regular: 2730,
+        part1Private: 2780,
+        part2Regular: 2730,
+        part2Private: 2780,
+        combinedRegular: 3630,
+        combinedPrivate: 3730
+      }
+    ],
+    additionalFeeNotes: [
+      'First-time Private candidates must pay PKR 3,330 Registration Fee in addition to exam fee.',
+      'First-time Class 10th / Combined candidates & Marks Improvement candidates must pay PKR 1,000 Sanad Fee.',
+      'Punjab Govt School regular students (up to Single Fee cutoff 11-12-2026) pay PKR 1,830 total (Dev Fund Rs. 350 + Processing Rs. 1,000 + Scholarship Rs. 180 + Sports Rs. 300).'
+    ],
     status: 'Open',
     guidelines: [
-      'Regular candidates apply through their respective registered schools portal.',
-      'Private candidates must fill the online admission form at bisesargodha.edu.pk, print the challan, and deposit fee in any HBL/MCB branch or 1Link 1Bill.',
-      'Attestation of private admission form by a Grade 16+ Gazetted Govt School Headmaster/Principal is mandatory.',
-      'Attach B-Form/CNIC copy and 2 passport-size photographs with sky-blue background.'
+      'Verify all particulars carefully on the Proofread Slip. To edit any detail, cancel the form and submit a new admission form.',
+      'Deposit ONLY the exact challan downloaded alongside your Proofread Form at any UBL branch or via QR Code Scan & Pay (JazzCash, EasyPaisa, UBL Digital, or banking apps).',
+      'Payment on an "Open" challan will NOT be accepted; Final Admission Form only unlocks after paying the linked challan.',
+      'After payment, click "Print Finalized Form", get it attested by an affiliated institution, and dispatch via post or submit at BISE Sargodha Facilitation Center (49-Tail).',
+      'Candidates must complete biometric verification at the examination center printed on their Roll No Slip before the exam starts on 16-03-2027.'
     ]
   },
   {
@@ -104,16 +150,16 @@ export const BISE_ADMISSION_SCHEDULES: BiseAdmissionSchedule[] = [
     singleFeeDate: 'January 20, 2027 - February 20, 2027',
     doubleFeeDate: 'February 21, 2027 - March 05, 2027',
     tripleFeeDate: 'March 06, 2027 - March 15, 2027',
-    feeScience: 1950,
-    feeArts: 1850,
-    registrationFee: 1200,
-    processingFee: 750,
+    feeScience: 2850,
+    feeArts: 2750,
+    registrationFee: 3330,
+    processingFee: 1000,
     status: 'Upcoming',
     guidelines: [
       'Regular college students must ensure their online registration and enrollment was processed in 1st Year.',
       'Private candidates can appear in Humanities (Arts), Commerce, and General Science combinations.',
       'Science groups with practicals (Pre-Med, Pre-Engg) are only allowed as Regular or fresh improvement after regular completion.',
-      'Submit attested printed form along with original paid bank challan to BISE Sargodha facilitation counters.'
+      'Pay linked challan via UBL or QR Scan & Pay, print finalized form, attest, and submit to BISE Sargodha facilitation counters.'
     ]
   },
   {
@@ -215,11 +261,11 @@ export const BISE_DOWNLOADS_LIST: BiseDownloadItem[] = [
   },
   {
     id: 'dl-9',
-    title: 'Bank Challan Form (General Purpose / Fees / Duplicate / NOC)',
+    title: 'BISE Sargodha Bank Challan & QR Scan & Pay Instructions (UBL / Apps)',
     category: 'Admissions',
     fileType: 'PDF',
     fileSize: '220 KB',
-    description: 'Official 4-copy bank challan format for cash deposit at Habib Bank Limited (HBL) or Muslim Commercial Bank (MCB).',
+    description: 'Official UBL challan format & QR Code Scan & Pay guide (JazzCash, EasyPaisa, UBL Digital, and banking apps) for BISE Sargodha fees.',
     officialUrl: 'https://bisesargodha.edu.pk/downloads/bank-challan.pdf'
   }
 ];
@@ -238,12 +284,12 @@ export const BISE_VERIFICATION_SERVICES: BiseVerificationService[] = [
       'Candidate CNIC / Smart Card / B-Form copy',
       'Father CNIC copy',
       '2 Passport size photographs with sky-blue background',
-      'Original Paid Bank Challan (HBL/MCB BISE Sargodha Account)',
+      'Original Paid Bank Challan (UBL / Designated Branch or QR Scan & Pay)',
       'IBCC Verification Application Performa'
     ],
     procedureSteps: [
       'Generate online verification challan from bisesargodha.edu.pk.',
-      'Deposit fee in designated HBL/MCB branch or through 1Link 1Bill PSID.',
+      'Deposit fee in designated UBL / board-authorized branch or via QR Code Scan & Pay (JazzCash, EasyPaisa, UBL Digital) / 1Bill PSID.',
       'Fill the verification form and attach all required attested document photocopies.',
       'Submit at BISE Sargodha One-Window Facilitation Center (or send via registered Pakistan Post / TCS).',
       'Board verifies against record, seals in official IBCC confidential envelope, and hands over to applicant or dispatches to IBCC.'
@@ -418,8 +464,12 @@ export const BISE_FAQS = [
     a: 'You can check your result by entering your 6-digit Roll Number in our instant Result Checker tab, or by visiting the official portal at bisesargodha.edu.pk. You can also check via SMS by sending your Roll Number to 800290.'
   },
   {
+    q: 'What are the Matric (9th & 10th) 1st Annual 2027 deadlines and payment rules under Press Note No. 24?',
+    a: 'Per Press Note No. 24 (16-11-2026), exams start on 16-03-2027. Single Fee is 10-11-2026 to 11-12-2026, Double Fee is 12-12-2026 to 28-12-2026, Triple Fee is 29-12-2026 to 11-01-2027, and Triple Fee + Rs. 500/day applies from 12-01-2027. Check your Proofread Slip carefully, pay ONLY the linked challan (never an Open challan) at any UBL branch or via QR Code Scan & Pay (JazzCash, EasyPaisa, UBL Digital), then Print Finalized Form, get it attested, and submit via post or 49-Tail Facilitation Center.'
+  },
+  {
     q: 'What is the procedure for Degree / Sanad Verification for IBCC or Job appointment?',
-    a: 'Generate the verification fee challan from the board website, deposit fee in HBL/MCB, attach original certificate copies, CNIC copy, and passport photos, then submit at the BISE Sargodha One-Window Facilitation counter. The board delivers a sealed envelope for IBCC or dispatches direct to your employer.'
+    a: 'Generate the verification fee challan from the board website, deposit fee in designated UBL / authorized branch or online banking, attach original certificate copies, CNIC copy, and passport photos, then submit at the BISE Sargodha One-Window Facilitation counter. The board delivers a sealed envelope for IBCC or dispatches direct to your employer.'
   },
   {
     q: 'Can a private student apply for Matric or Inter Science with practicals?',

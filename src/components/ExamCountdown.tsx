@@ -34,6 +34,22 @@ export const AIOU_EXAM_SESSIONS: ExamSession[] = [
     ]
   },
   {
+    id: 'bise-matric-single-fee',
+    level: 'BISE Sargodha Matric 2027 (Single Fee)',
+    sessionName: 'SSC (9th & 10th) 1st Annual 2027 Admission Deadline',
+    targetDateISO: '2026-12-11T23:59:59',
+    status: 'Urgent',
+    rollNumberSlipStatus: 'Press Note No. 24 (Dated: 16-11-2026)',
+    dateSheetStatus: 'Exam Starts: March 16, 2027',
+    description: 'Single Fee deadline for BISE Sargodha Matric (9th & 10th) 1st Annual Examination 2027. Double Fee runs Dec 12–28 and Triple Fee Dec 29–Jan 11.',
+    keyPreparationSteps: [
+      'Review Proofread Slip carefully before paying; pay linked challan at UBL or via QR Code (JazzCash / EasyPaisa / UBL Digital).',
+      'First-time private candidates include PKR 3,330 registration fee; 10th/Combined candidates include PKR 1,000 Sanad fee.',
+      'Punjab Govt school regular students pay PKR 1,830 total before Dec 11 cutoff.',
+      'Print Finalized Form after payment, attest from affiliated school, and submit at 49-Tail Sargodha Facilitation Center.'
+    ]
+  },
+  {
     id: 'exam-ba-bs-bed',
     level: 'BA / BS 4-Year / B.Ed',
     sessionName: 'Autumn Term Final Examinations 2026-2027',
@@ -82,16 +98,16 @@ export const AIOU_EXAM_SESSIONS: ExamSession[] = [
   {
     id: 'exam-matric-fa-spring',
     level: 'Matric & FA / BISE Annual 2027',
-    sessionName: 'Spring 2027 Matric / Intermediate Written Exams',
-    targetDateISO: '2027-03-02T09:00:00',
+    sessionName: 'BISE Sargodha SSC 1st Annual 2027 & Spring Written Exams',
+    targetDateISO: '2027-03-16T09:00:00',
     status: 'Upcoming',
-    rollNumberSlipStatus: 'Expected Mid February 2027',
-    dateSheetStatus: 'Tentative Annual Schedule',
-    description: 'Annual board and AIOU SSC/HSSC examinations for Matric (9th/10th) and Intermediate (FA/FSc/I.Com) students across Pakistan.',
+    rollNumberSlipStatus: 'Expected Late February 2027',
+    dateSheetStatus: 'Official PBCC Notification (16-03-2027)',
+    description: 'Annual BISE Sargodha SSC (9th & 10th) First Annual Examination 2027 starting March 16, 2027 (per Press Note No. 24), plus AIOU Spring Matric/FA written papers.',
     keyPreparationSteps: [
-      'Solve last 5 years past papers for compulsory English, Urdu, Islamiat & Pak Studies.',
-      'Submit BISE Sargodha / AIOU exam admission forms within regular fee window.',
-      'Verify exam center and morning/evening shift timings once roll number slip issues.'
+      'Complete biometric verification at your allotted examination center prior to exam commencement.',
+      'Solve last 5 years past papers for compulsory English, Urdu, Islamiat, Pak Studies & Science subjects.',
+      'Carry printed Roll Number Slip and original B-Form/CNIC to the examination hall.'
     ]
   }
 ];

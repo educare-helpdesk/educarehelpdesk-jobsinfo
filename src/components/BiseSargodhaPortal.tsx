@@ -24,7 +24,9 @@ import {
   UserCheck,
   Zap,
   Building,
-  AlertTriangle
+  AlertTriangle,
+  Maximize2,
+  X
 } from 'lucide-react';
 import {
   BISE_SARGODHA_INFO,
@@ -64,11 +66,18 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
   const [verificationUrgency, setVerificationUrgency] = useState<'normal' | 'urgent'>('normal');
   const [copiesCount, setCopiesCount] = useState<number>(1);
 
-  // Admission Fee Calculator State
+  // Admission Fee Calculator State (aligned with Press Note No. 24)
   const [calcLevel, setCalcLevel] = useState<'matric' | 'inter'>('matric');
+  const [calcPart, setCalcPart] = useState<'part1' | 'part2' | 'combined'>('part1');
   const [calcCategory, setCalcCategory] = useState<'regular' | 'private'>('private');
   const [calcGroup, setCalcGroup] = useState<'science' | 'arts'>('science');
   const [calcTiming, setCalcTiming] = useState<'single' | 'double' | 'triple'>('single');
+  const [isFirstTimePrivate, setIsFirstTimePrivate] = useState<boolean>(true);
+  const [isSanadRequired, setIsSanadRequired] = useState<boolean>(false);
+  const [isGovtSchoolRegular, setIsGovtSchoolRegular] = useState<boolean>(false);
+
+  // Official Press Note No. 24 Image Modal
+  const [showPressNoteModal, setShowPressNoteModal] = useState<boolean>(false);
 
   // Handle Result Search
   const handleSearchRoll = (roll: string) => {
@@ -151,18 +160,56 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
     return base * copiesCount;
   }, [currentVerService, verificationUrgency, copiesCount]);
 
-  // Admission Fee Calculation
-  const estimatedAdmissionFee = useMemo(() => {
-    let base = calcLevel === 'matric' ? (calcGroup === 'science' ? 1650 : 1550) : (calcGroup === 'science' ? 1950 : 1850);
-    const processing = calcLevel === 'matric' ? 650 : 750;
-    const regFee = calcCategory === 'private' ? (calcLevel === 'matric' ? 1000 : 1200) : 0;
-    
-    let multiplier = 1;
-    if (calcTiming === 'double') multiplier = 2;
-    if (calcTiming === 'triple') multiplier = 3;
+  // Admission Fee Calculation (Exact BISE Sargodha Press Note No. 24 Matrix)
+  const feeBreakdown = useMemo(() => {
+    const multiplier = calcTiming === 'triple' ? 3 : calcTiming === 'double' ? 2 : 1;
 
-    return (base * multiplier) + processing + regFee;
-  }, [calcLevel, calcCategory, calcGroup, calcTiming]);
+    if (calcLevel === 'matric' && calcCategory === 'regular' && calcTiming === 'single' && isGovtSchoolRegular) {
+      return {
+        total: 1830,
+        baseExamFee: 1830,
+        examFeeWithMultiplier: 1830,
+        regFee: 0,
+        sanadFee: 0,
+        multiplier: 1,
+        isGovtConcessionApplied: true,
+      };
+    }
+
+    let baseExamFee = 0;
+    if (calcLevel === 'matric') {
+      if (calcPart === 'combined') {
+        baseExamFee =
+          calcGroup === 'arts'
+            ? calcCategory === 'regular' ? 3530 : 3630
+            : calcCategory === 'regular' ? 3630 : 3730;
+      } else {
+        baseExamFee =
+          calcGroup === 'arts'
+            ? calcCategory === 'regular' ? 2680 : 2730
+            : calcCategory === 'regular' ? 2730 : 2780;
+      }
+    } else {
+      const interSingle = calcGroup === 'science' ? 2850 : 2750;
+      baseExamFee = calcPart === 'combined' ? interSingle + 1100 : interSingle;
+    }
+
+    const examFeeWithMultiplier = baseExamFee * multiplier;
+    const regFee = calcCategory === 'private' && isFirstTimePrivate ? 3330 : 0;
+    const sanadFee = isSanadRequired ? 1000 : 0;
+
+    return {
+      total: examFeeWithMultiplier + regFee + sanadFee,
+      baseExamFee,
+      examFeeWithMultiplier,
+      regFee,
+      sanadFee,
+      multiplier,
+      isGovtConcessionApplied: false,
+    };
+  }, [calcLevel, calcPart, calcCategory, calcGroup, calcTiming, isFirstTimePrivate, isSanadRequired, isGovtSchoolRegular]);
+
+  const estimatedAdmissionFee = feeBreakdown.total;
 
   const whatsappInquiryUrl = `https://wa.me/${BISE_SARGODHA_INFO.educareHelpDeskWhatsApp}?text=${encodeURIComponent(
     `Hello Educare Help Desk, I need assistance regarding BISE Sargodha (${activeSubTab.toUpperCase()}).`
@@ -572,9 +619,94 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
         </div>
       )}
 
-      {/* ==================== TAB 2: ONLINE ADMISSIONS 2026 ==================== */}
+      {/* ==================== TAB 2: ONLINE ADMISSIONS 2027 ==================== */}
       {activeSubTab === 'admissions' && (
         <div className="space-y-6">
+          {/* Official Press Note No. 24 Highlight + Embedded Notice Image */}
+          <div className="bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 text-white rounded-3xl p-5 sm:p-7 border-2 border-amber-400/70 shadow-lg">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div className="lg:col-span-8 space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="bg-amber-400 text-slate-950 font-black text-[11px] uppercase tracking-wider px-3 py-1 rounded-full">
+                    Press Note No. 24 • Dated 16-11-2026
+                  </span>
+                  <span className="bg-emerald-800/90 text-emerald-100 border border-emerald-600 text-[11px] font-bold px-3 py-1 rounded-full">
+                    PBCC Ref: SO(Boards)Meeting/PBCC/2026 (10-11-2026)
+                  </span>
+                </div>
+
+                <div className="space-y-1.5">
+                  <h2 className="text-2xl sm:text-3xl font-bold font-serif text-white">
+                    SSC (9th & 10th) 1st Annual Examination 2027 — Official Schedule
+                  </h2>
+                  <p className="text-emerald-100/90 text-xs sm:text-sm leading-relaxed">
+                    Exams commence on <strong className="text-amber-300">March 16, 2027 (16-03-2027)</strong>. Verify all details on your <strong>Proofread Slip</strong>, pay ONLY the linked challan at any <strong>UBL branch</strong> or via <strong>QR Code Scan & Pay</strong> (JazzCash, EasyPaisa, UBL Digital), then print & attest your Finalized Form.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                  <div className="bg-slate-900/80 p-3 rounded-xl border border-emerald-700/70">
+                    <span className="text-[10px] font-bold text-emerald-300 uppercase block">1. Single Fee</span>
+                    <span className="font-extrabold text-white">10-11-2026 to 11-12-2026</span>
+                  </div>
+                  <div className="bg-slate-900/80 p-3 rounded-xl border border-amber-500/50">
+                    <span className="text-[10px] font-bold text-amber-300 uppercase block">2. Double Fee</span>
+                    <span className="font-extrabold text-white">12-12-2026 to 28-12-2026</span>
+                  </div>
+                  <div className="bg-slate-900/80 p-3 rounded-xl border border-rose-500/50">
+                    <span className="text-[10px] font-bold text-rose-300 uppercase block">3. Triple Fee</span>
+                    <span className="font-extrabold text-white">29-12-2026 to 11-01-2027</span>
+                  </div>
+                  <div className="bg-slate-900/80 p-3 rounded-xl border border-red-500/60">
+                    <span className="text-[10px] font-bold text-red-300 uppercase block">4. After 11-01-2027</span>
+                    <span className="font-extrabold text-white">Triple + PKR 500/day</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setShowPressNoteModal(true)}
+                    className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-xs transition-all shadow-md flex items-center gap-1.5"
+                  >
+                    <Maximize2 className="w-4 h-4" />
+                    <span>View Official Press Note Image</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveSubTab('fee-calculator')}
+                    className="bg-emerald-700 hover:bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl text-xs transition-all border border-emerald-500"
+                  >
+                    Calculate Exact 2027 Fee →
+                  </button>
+                </div>
+              </div>
+
+              {/* Embedded Official Press Note Image Preview */}
+              <div className="lg:col-span-4">
+                <button
+                  type="button"
+                  onClick={() => setShowPressNoteModal(true)}
+                  className="group relative w-full bg-white rounded-2xl p-2 border-2 border-amber-400/80 shadow-xl overflow-hidden text-left transition-transform hover:scale-[1.01]"
+                  title="Click to enlarge BISE Sargodha Press Note No. 24"
+                >
+                  <img
+                    src="/assets/aistudio/NBISE_db32f838.PNG"
+                    alt="BISE Sargodha Official Press Note No. 24 Dated 16-11-2026 SSC 1st Annual Exam 2027"
+                    className="w-full h-56 object-cover object-top rounded-xl"
+                  />
+                  <div className="mt-2 px-1 flex items-center justify-between text-[11px] font-bold text-slate-800">
+                    <span>BISE Sargodha Press Note #24</span>
+                    <span className="text-emerald-800 flex items-center gap-1">
+                      <Maximize2 className="w-3.5 h-3.5" />
+                      Enlarge
+                    </span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
           {/* Admission Schedules Header */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
@@ -583,7 +715,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                   SSC (9th/10th) & HSSC (11th/12th) Exam Admissions
                 </span>
                 <h2 className="text-2xl font-bold font-serif text-slate-900">
-                  BISE Sargodha Admission Schedule & Registration 2027
+                  BISE Sargodha Admission Schedule & Fee Structure 2027
                 </h2>
                 <p className="text-slate-600 text-xs sm:text-sm mt-1">
                   Official fee schedule, submission dates (Single, Double, Triple Fee), and step-by-step instructions for Regular and Private candidates.
@@ -606,7 +738,9 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
               {BISE_ADMISSION_SCHEDULES.map((sched) => (
                 <div
                   key={sched.id}
-                  className="bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4 hover:border-emerald-300 transition-colors"
+                  className={`bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4 hover:border-emerald-300 transition-colors ${
+                    sched.feeTable ? 'md:col-span-2' : ''
+                  }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
@@ -616,14 +750,27 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                       <h3 className="text-lg font-bold font-serif text-slate-900 mt-1">
                         {sched.session}
                       </h3>
+                      {sched.pressNoteRef && (
+                        <p className="text-[11px] font-bold text-emerald-800 mt-0.5">{sched.pressNoteRef}</p>
+                      )}
                     </div>
 
-                    <span className={`px-2.5 py-1 rounded-full text-xs font-extrabold ${
+                    <span className={`px-2.5 py-1 rounded-full text-xs font-extrabold shrink-0 ${
                       sched.status === 'Open' ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-900'
                     }`}>
                       {sched.status}
                     </span>
                   </div>
+
+                  {sched.examStartDate && (
+                    <div className="bg-emerald-900 text-white rounded-xl px-4 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-bold flex items-center gap-1.5">
+                        <Calendar className="w-4 h-4 text-amber-300" />
+                        Examination Commencement Date:
+                      </span>
+                      <strong className="text-amber-300 font-extrabold">{sched.examStartDate}</strong>
+                    </div>
+                  )}
 
                   {/* Fee Dates Table */}
                   <div className="bg-white rounded-xl border border-slate-200 p-3 text-xs space-y-2 font-medium">
@@ -635,28 +782,93 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                       <span className="text-slate-600">Double Fee Deadline:</span>
                       <span className="font-extrabold text-amber-700">{sched.doubleFeeDate}</span>
                     </div>
-                    <div className="flex justify-between items-center py-1">
+                    <div className={`flex justify-between items-center py-1 ${sched.lateTripleFeeDate ? 'border-b border-slate-100' : ''}`}>
                       <span className="text-slate-600">Triple Fee Deadline:</span>
                       <span className="font-extrabold text-red-700">{sched.tripleFeeDate}</span>
                     </div>
+                    {sched.lateTripleFeeDate && (
+                      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1 gap-1 text-red-800">
+                        <span className="font-bold">After Triple Fee Cutoff:</span>
+                        <span className="font-bold text-[11px]">{sched.lateTripleFeeDate}</span>
+                      </div>
+                    )}
                   </div>
 
-                  {/* Fee Rates */}
-                  <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div className="bg-emerald-50/70 p-2.5 rounded-lg border border-emerald-200">
-                      <span className="text-slate-600 block text-[10px]">Science Group (Base)</span>
-                      <span className="font-extrabold text-emerald-900 font-mono">PKR {sched.feeScience.toLocaleString()}</span>
+                  {/* Full Fee Matrix Table if available (Press Note No. 24), else quick Base Rates */}
+                  {sched.feeTable ? (
+                    <div className="space-y-3">
+                      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+                        <div className="bg-slate-900 text-white px-4 py-2 text-xs font-bold flex flex-wrap justify-between items-center gap-2">
+                          <span>Official SSC Examination Fee Schedule (PKR — Includes Dev Fund & Scholarship Fee)</span>
+                          {sched.govtSchoolTotalFee && (
+                            <span className="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-md text-[10px] font-black">
+                              Govt School Regular (up to 11-12-2026): PKR {sched.govtSchoolTotalFee.toLocaleString()}
+                            </span>
+                          )}
+                        </div>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-xs text-left border-collapse">
+                            <thead className="bg-slate-100 text-slate-800 font-extrabold border-b border-slate-200">
+                              <tr>
+                                <th rowSpan={2} className="py-2.5 px-3 border-r border-slate-200">Category / Group</th>
+                                <th colSpan={2} className="py-1.5 px-3 text-center border-r border-slate-200 border-b">Part-I (9th Class)</th>
+                                <th colSpan={2} className="py-1.5 px-3 text-center border-r border-slate-200 border-b">Part-II (10th Class)</th>
+                                <th colSpan={2} className="py-1.5 px-3 text-center border-b border-slate-200">Combined (Part I + II)</th>
+                              </tr>
+                              <tr className="bg-slate-50 text-[11px]">
+                                <th className="py-1.5 px-2.5 text-center border-r border-slate-200">Regular</th>
+                                <th className="py-1.5 px-2.5 text-center border-r border-slate-200">Private</th>
+                                <th className="py-1.5 px-2.5 text-center border-r border-slate-200">Regular</th>
+                                <th className="py-1.5 px-2.5 text-center border-r border-slate-200">Private</th>
+                                <th className="py-1.5 px-2.5 text-center border-r border-slate-200">Regular</th>
+                                <th className="py-1.5 px-2.5 text-center">Private</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-200">
+                              {sched.feeTable.map((row, idx) => (
+                                <tr key={idx} className="hover:bg-emerald-50/40">
+                                  <td className="py-2.5 px-3 font-bold text-slate-900 border-r border-slate-200">{row.groupLabel}</td>
+                                  <td className="py-2.5 px-2.5 text-center font-mono font-bold text-emerald-900 border-r border-slate-200">Rs. {row.part1Regular.toLocaleString()}</td>
+                                  <td className="py-2.5 px-2.5 text-center font-mono font-bold text-slate-800 border-r border-slate-200">Rs. {row.part1Private.toLocaleString()}</td>
+                                  <td className="py-2.5 px-2.5 text-center font-mono font-bold text-emerald-900 border-r border-slate-200">Rs. {row.part2Regular.toLocaleString()}</td>
+                                  <td className="py-2.5 px-2.5 text-center font-mono font-bold text-slate-800 border-r border-slate-200">Rs. {row.part2Private.toLocaleString()}</td>
+                                  <td className="py-2.5 px-2.5 text-center font-mono font-bold text-emerald-900 border-r border-slate-200">Rs. {row.combinedRegular.toLocaleString()}</td>
+                                  <td className="py-2.5 px-2.5 text-center font-mono font-bold text-slate-800">Rs. {row.combinedPrivate.toLocaleString()}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      {sched.additionalFeeNotes && (
+                        <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950 space-y-1">
+                          <span className="font-extrabold uppercase text-[10px] tracking-wider block text-amber-900">Additional Applicable Fees & Govt Concession Rules:</span>
+                          <ul className="space-y-1 list-disc list-inside text-[11px]">
+                            {sched.additionalFeeNotes.map((note, idx) => (
+                              <li key={idx} className="leading-snug font-medium">{note}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                     </div>
-                    <div className="bg-emerald-50/70 p-2.5 rounded-lg border border-emerald-200">
-                      <span className="text-slate-600 block text-[10px]">Arts / General Group</span>
-                      <span className="font-extrabold text-emerald-900 font-mono">PKR {sched.feeArts.toLocaleString()}</span>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-2 text-xs">
+                      <div className="bg-emerald-50/70 p-2.5 rounded-lg border border-emerald-200">
+                        <span className="text-slate-600 block text-[10px]">Science Group (Base)</span>
+                        <span className="font-extrabold text-emerald-900 font-mono">PKR {sched.feeScience.toLocaleString()}</span>
+                      </div>
+                      <div className="bg-emerald-50/70 p-2.5 rounded-lg border border-emerald-200">
+                        <span className="text-slate-600 block text-[10px]">Arts / General Group</span>
+                        <span className="font-extrabold text-emerald-900 font-mono">PKR {sched.feeArts.toLocaleString()}</span>
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   {/* Guidelines */}
                   <div className="space-y-1.5 text-xs text-slate-700">
-                    <span className="font-bold text-slate-900 block text-[11px] uppercase tracking-wider">Important Guidelines:</span>
-                    <ul className="space-y-1 text-[11px] text-slate-600 list-disc list-inside">
+                    <span className="font-bold text-slate-900 block text-[11px] uppercase tracking-wider">Important Official Rules (Press Note Guidelines):</span>
+                    <ul className="space-y-1 text-[11px] text-slate-700 list-disc list-inside">
                       {sched.guidelines.map((g, idx) => (
                         <li key={idx} className="leading-snug">{g}</li>
                       ))}
@@ -684,38 +896,38 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
             <div className="bg-slate-900 text-white rounded-2xl p-6 border border-emerald-800 space-y-4">
               <h3 className="text-lg font-bold font-serif text-amber-300 flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-amber-400" />
-                <span>How to Submit BISE Sargodha Private Admission Form (5 Steps)</span>
+                <span>How to Submit BISE Sargodha Admission Form (Press Note No. 24 Rules — 5 Steps)</span>
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs">
                 <div className="bg-slate-800/90 p-3.5 rounded-xl border border-slate-700 space-y-1">
                   <span className="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center text-xs">1</span>
-                  <span className="font-bold text-white block">Online Form</span>
-                  <p className="text-slate-300 text-[11px]">Visit bisesargodha.edu.pk and fill private candidate biodata, subjects & photo.</p>
+                  <span className="font-bold text-white block">Online & Proofread Slip</span>
+                  <p className="text-slate-300 text-[11px]">Check all details on the Proofread Slip carefully. To change any field, cancel the form and submit a new one.</p>
                 </div>
 
                 <div className="bg-slate-800/90 p-3.5 rounded-xl border border-slate-700 space-y-1">
                   <span className="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center text-xs">2</span>
-                  <span className="font-bold text-white block">Generate Challan</span>
-                  <p className="text-slate-300 text-[11px]">Download system-generated bank challan with unique barcode & PSID.</p>
+                  <span className="font-bold text-white block">Linked Challan Only</span>
+                  <p className="text-slate-300 text-[11px]">Pay ONLY the exact challan downloaded with your Proofread Form. Payment on an "Open" challan will NOT be accepted.</p>
                 </div>
 
                 <div className="bg-slate-800/90 p-3.5 rounded-xl border border-slate-700 space-y-1">
                   <span className="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center text-xs">3</span>
-                  <span className="font-bold text-white block">Pay Bank Fee</span>
-                  <p className="text-slate-300 text-[11px]">Deposit fee at HBL, MCB branch or via 1Link 1Bill mobile banking.</p>
+                  <span className="font-bold text-white block">UBL or QR Scan & Pay</span>
+                  <p className="text-slate-300 text-[11px]">Deposit fee at any UBL branch or scan the Challan QR Code via JazzCash, EasyPaisa, UBL Digital, or any banking app.</p>
                 </div>
 
                 <div className="bg-slate-800/90 p-3.5 rounded-xl border border-slate-700 space-y-1">
                   <span className="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center text-xs">4</span>
-                  <span className="font-bold text-white block">Form Attestation</span>
-                  <p className="text-slate-300 text-[11px]">Get printed admission form attested by a Grade 16+ Headmaster or Principal.</p>
+                  <span className="font-bold text-white block">Print & Attest Form</span>
+                  <p className="text-slate-300 text-[11px]">After payment, click "Print Finalized Form" to download Final Admission Form and get it attested by any affiliated institution.</p>
                 </div>
 
                 <div className="bg-slate-800/90 p-3.5 rounded-xl border border-slate-700 space-y-1">
                   <span className="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center text-xs">5</span>
-                  <span className="font-bold text-white block">Board Dispatch</span>
-                  <p className="text-slate-300 text-[11px]">Submit at BISE Sargodha facilitation counter or send via registered Pakistan Post.</p>
+                  <span className="font-bold text-white block">Submit & Biometric</span>
+                  <p className="text-slate-300 text-[11px]">Dispatch by post or submit at 49-Tail Facilitation Center. Complete mandatory biometric verification at allotted exam center before exam.</p>
                 </div>
               </div>
             </div>
@@ -966,16 +1178,26 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
       {activeSubTab === 'fee-calculator' && (
         <div className="space-y-6">
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
-            <div className="border-b border-slate-100 pb-5">
-              <span className="text-emerald-700 font-extrabold text-xs uppercase tracking-wider block">
-                Instant Fee Computation
-              </span>
-              <h2 className="text-2xl font-bold font-serif text-slate-900">
-                BISE Sargodha Official Fee Estimator
-              </h2>
-              <p className="text-slate-600 text-xs sm:text-sm mt-1">
-                Calculate total board fees including Single/Double/Triple fee slabs, registration, and processing fees for Matric and Intermediate.
-              </p>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-5">
+              <div>
+                <span className="text-emerald-700 font-extrabold text-xs uppercase tracking-wider block">
+                  Official Press Note No. 24 Computation
+                </span>
+                <h2 className="text-2xl font-bold font-serif text-slate-900">
+                  BISE Sargodha Official Fee Estimator 2027
+                </h2>
+                <p className="text-slate-600 text-xs sm:text-sm mt-1">
+                  Calculate exact BISE Sargodha 2027 fees including Part-I / Part-II / Combined slabs, First-Time Private Registration (Rs. 3,330), Sanad Fee (Rs. 1,000), and Punjab Govt School concession (Rs. 1,830).
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowPressNoteModal(true)}
+                className="bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-bold px-3.5 py-2 rounded-xl text-xs transition-colors flex items-center gap-1.5 self-start md:self-auto"
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+                <span>View Press Note #24 Table</span>
+              </button>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -994,24 +1216,65 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      Matric (9th & 10th)
+                      Matric / SSC (9th & 10th)
                     </button>
                     <button
-                      onClick={() => setCalcLevel('inter')}
+                      onClick={() => {
+                        setCalcLevel('inter');
+                        setIsGovtSchoolRegular(false);
+                      }}
                       className={`py-2.5 px-3 rounded-xl font-bold text-xs transition-colors border ${
                         calcLevel === 'inter'
                           ? 'bg-emerald-800 text-white border-emerald-900'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      Intermediate (11th & 12th)
+                      Intermediate / HSSC (11th & 12th)
                     </button>
                   </div>
                 </div>
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
-                    2. Candidate Status:
+                    2. Exam Part / Class:
+                  </label>
+                  <div className="grid grid-cols-3 gap-2">
+                    <button
+                      onClick={() => setCalcPart('part1')}
+                      className={`py-2.5 px-2 rounded-xl font-bold text-xs transition-colors border ${
+                        calcPart === 'part1'
+                          ? 'bg-emerald-800 text-white border-emerald-900'
+                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                      }`}
+                    >
+                      {calcLevel === 'matric' ? 'Part-I (9th)' : 'Part-I (11th)'}
+                    </button>
+                    <button
+                      onClick={() => setCalcPart('part2')}
+                      className={`py-2.5 px-2 rounded-xl font-bold text-xs transition-colors border ${
+                        calcPart === 'part2'
+                          ? 'bg-emerald-800 text-white border-emerald-900'
+                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                      }`}
+                    >
+                      {calcLevel === 'matric' ? 'Part-II (10th)' : 'Part-II (12th)'}
+                    </button>
+                    <button
+                      onClick={() => setCalcPart('combined')}
+                      className={`py-2.5 px-2 rounded-xl font-bold text-xs transition-colors border ${
+                        calcPart === 'combined'
+                          ? 'bg-emerald-800 text-white border-emerald-900'
+                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                      }`}
+                    >
+                      Combined (I + II)
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
+                    3. Candidate Status:
                   </label>
                   <div className="grid grid-cols-2 gap-2">
                     <button
@@ -1025,7 +1288,10 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                       Regular School / College
                     </button>
                     <button
-                      onClick={() => setCalcCategory('private')}
+                      onClick={() => {
+                        setCalcCategory('private');
+                        setIsGovtSchoolRegular(false);
+                      }}
                       className={`py-2.5 px-3 rounded-xl font-bold text-xs transition-colors border ${
                         calcCategory === 'private'
                           ? 'bg-emerald-800 text-white border-emerald-900'
@@ -1039,7 +1305,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
-                    3. Study Group:
+                    4. Study Group:
                   </label>
                   <div className="grid grid-cols-2 gap-2">
                     <button
@@ -1050,7 +1316,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      Science with Practicals (Pre-Med / Pre-Engg / Bio / CS)
+                      Science / Practical Group
                     </button>
                     <button
                       onClick={() => setCalcGroup('arts')}
@@ -1060,14 +1326,14 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      Humanities / Arts / Commerce
+                      Arts Group (No Practical)
                     </button>
                   </div>
                 </div>
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
-                    4. Fee Submission Timing:
+                    5. Fee Submission Timing:
                   </label>
                   <div className="grid grid-cols-3 gap-2">
                     <button
@@ -1078,7 +1344,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      Single Fee
+                      Single Fee (up to 11-12)
                     </button>
                     <button
                       onClick={() => setCalcTiming('double')}
@@ -1102,40 +1368,106 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                     </button>
                   </div>
                 </div>
+
+                {/* Press Note No. 24 Additional Options */}
+                <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-2.5 text-xs">
+                  <span className="font-bold text-slate-800 uppercase tracking-wider text-[11px] block">
+                    6. Press Note No. 24 Registration, Sanad & Govt School Options:
+                  </span>
+
+                  {calcCategory === 'private' && (
+                    <label className="flex items-start gap-2.5 cursor-pointer text-slate-800">
+                      <input
+                        type="checkbox"
+                        checked={isFirstTimePrivate}
+                        onChange={(e) => setIsFirstTimePrivate(e.target.checked)}
+                        className="mt-0.5 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600"
+                      />
+                      <span>
+                        <strong>First-time Private Registration Fee (+PKR 3,330)</strong>
+                        <span className="block text-[11px] text-slate-500">Mandatory for candidates appearing privately for the first time (or re-enrolling in Class 9 after failure).</span>
+                      </span>
+                    </label>
+                  )}
+
+                  <label className="flex items-start gap-2.5 cursor-pointer text-slate-800">
+                    <input
+                      type="checkbox"
+                      checked={isSanadRequired}
+                      onChange={(e) => setIsSanadRequired(e.target.checked)}
+                      className="mt-0.5 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600"
+                    />
+                    <span>
+                      <strong>Sanad / Certificate Fee (+PKR 1,000)</strong>
+                      <span className="block text-[11px] text-slate-500">Applicable for first-time Class 10th / Combined candidates and Marks Improvement candidates.</span>
+                    </span>
+                  </label>
+
+                  {calcLevel === 'matric' && calcCategory === 'regular' && (
+                    <label className="flex items-start gap-2.5 cursor-pointer text-slate-800">
+                      <input
+                        type="checkbox"
+                        checked={isGovtSchoolRegular}
+                        onChange={(e) => setIsGovtSchoolRegular(e.target.checked)}
+                        className="mt-0.5 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600"
+                      />
+                      <span>
+                        <strong>Punjab Govt School Regular Concession (PKR 1,830 total)</strong>
+                        <span className="block text-[11px] text-slate-500">
+                          Valid ONLY up to Single Fee cutoff (11-12-2026): Dev Fund Rs. 350 + Processing Rs. 1,000 + Scholarship Rs. 180 + Sports Rs. 300. Standard Double/Triple rates apply after cutoff.
+                        </span>
+                      </span>
+                    </label>
+                  )}
+                </div>
               </div>
 
               {/* Total Calculation Card */}
               <div className="bg-gradient-to-br from-emerald-950 to-slate-900 text-white p-6 rounded-2xl border border-emerald-800 shadow-md flex flex-col justify-between space-y-6">
                 <div className="space-y-3">
                   <span className="text-amber-400 text-[11px] font-extrabold uppercase tracking-wider block">
-                    Estimated Total Fee
+                    Exact Official Total Fee
                   </span>
                   <div className="text-3xl sm:text-4xl font-black font-mono text-white">
                     PKR {estimatedAdmissionFee.toLocaleString()}
                   </div>
                   <p className="text-xs text-slate-300">
-                    Includes exam fee ({calcTiming.toUpperCase()}), processing charges, and private candidate enrollment fee where applicable.
+                    {feeBreakdown.isGovtConcessionApplied
+                      ? 'Punjab Govt School Regular Student concession applied (valid up to 11-12-2026).'
+                      : 'Includes Dev Fund & Scholarship Fee per BISE Sargodha Press Note No. 24 (16-11-2026).'}
                   </p>
                 </div>
 
                 <div className="space-y-2 text-xs border-t border-emerald-900/80 pt-4 text-emerald-200">
                   <div className="flex justify-between">
-                    <span>Selected Level:</span>
-                    <strong className="text-white uppercase">{calcLevel} ({calcGroup})</strong>
+                    <span>Selection:</span>
+                    <strong className="text-white uppercase">{calcLevel} • {calcPart}</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span>Category:</span>
-                    <strong className="text-white uppercase">{calcCategory}</strong>
+                    <span>Category & Group:</span>
+                    <strong className="text-white uppercase">{calcCategory} ({calcGroup})</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span>Fee Slab:</span>
-                    <strong className="text-amber-300 uppercase">{calcTiming} Fee</strong>
+                    <span>Exam Fee ({feeBreakdown.multiplier}x):</span>
+                    <strong className="text-amber-300 font-mono">PKR {feeBreakdown.examFeeWithMultiplier.toLocaleString()}</strong>
                   </div>
+                  {feeBreakdown.regFee > 0 && (
+                    <div className="flex justify-between">
+                      <span>Private Registration Fee:</span>
+                      <strong className="text-white font-mono">+ PKR {feeBreakdown.regFee.toLocaleString()}</strong>
+                    </div>
+                  )}
+                  {feeBreakdown.sanadFee > 0 && (
+                    <div className="flex justify-between">
+                      <span>Sanad Fee:</span>
+                      <strong className="text-white font-mono">+ PKR {feeBreakdown.sanadFee.toLocaleString()}</strong>
+                    </div>
+                  )}
                 </div>
 
                 <a
                   href={`https://wa.me/${BISE_SARGODHA_INFO.educareHelpDeskWhatsApp}?text=${encodeURIComponent(
-                    `Hello Educare Desk, I calculated BISE Sargodha ${calcLevel.toUpperCase()} admission fee (PKR ${estimatedAdmissionFee}) and need challan generation assistance.`
+                    `Hello Educare Desk, I calculated BISE Sargodha ${calcLevel.toUpperCase()} (${calcPart}, ${calcCategory}, ${calcGroup}, ${calcTiming}) admission fee: PKR ${estimatedAdmissionFee.toLocaleString()} and need challan generation assistance.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1231,6 +1563,45 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Official Press Note No. 24 Enlarge Modal */}
+      {showPressNoteModal && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4"
+          onClick={() => setShowPressNoteModal(false)}
+        >
+          <div
+            className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden shadow-2xl border-2 border-emerald-700 flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="bg-emerald-950 text-white px-5 py-3 flex items-center justify-between gap-3">
+              <div>
+                <span className="text-[11px] font-bold text-amber-300 uppercase tracking-wider block">
+                  BISE Sargodha Official Notice • 16-11-2026
+                </span>
+                <h3 className="text-sm sm:text-base font-bold font-serif">
+                  Press Note No. 24 — SSC (9th & 10th) 1st Annual Examination 2027
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowPressNoteModal(false)}
+                className="bg-slate-800 hover:bg-slate-700 text-white p-2 rounded-lg transition-colors"
+                aria-label="Close Press Note modal"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-4 overflow-y-auto bg-slate-100 flex justify-center">
+              <img
+                src="/assets/aistudio/NBISE_db32f838.PNG"
+                alt="BISE Sargodha Press Note No. 24 Full Official Schedule and Fee Structure"
+                className="max-w-full h-auto rounded-lg border border-slate-300 shadow-sm"
+              />
             </div>
           </div>
         </div>

@@ -52,10 +52,10 @@ export const AIOU_NEWS_ALERTS: AiouNewsAlert[] = [
   {
     id: 'news-bise-1',
     category: 'Admission',
-    tagText: 'BISE SARGODHA 2026-27',
-    headline: 'BISE Sargodha Annual 2027 Admissions, Gazette Results & NOC Portal Live',
-    detail: 'BISE Sargodha online admission forms for Matric & Intermediate Annual 2027, gazette result search, degree & DMC verification for IBCC/Jobs, and downloadable NOC/migration forms are live on the Educare portal.',
-    date: 'November 2026',
+    tagText: 'BISE SARGODHA PRESS NOTE 24',
+    headline: 'BISE Sargodha Matric 1st Annual 2027 (Starts 16-03-2027) • Single Fee Cutoff: Dec 11, 2026',
+    detail: 'Per PBCC & BISE Sargodha Press Note No. 24 (16-11-2026): Matric 2027 Single Fee forms accepted until 11-12-2026 (Double: 12–28 Dec, Triple: 29 Dec–11 Jan). Pay linked challan at UBL or via QR Code (JazzCash/EasyPaisa/UBL Digital).',
+    date: 'Nov 10 – Dec 11, 2026 (Single Fee)',
     isUrgent: true,
     actionTab: 'bise-sargodha',
     linkUrl: 'https://bisesargodha.edu.pk'
