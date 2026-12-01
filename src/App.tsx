@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Header } from './components/Header';
+import React, { useState, useRef } from 'react';
+import { Header, PORTAL_NAV_ITEMS } from './components/Header';
 import { ProgramsGrid } from './components/ProgramsGrid';
 import { AiAssignmentSolver } from './components/AiAssignmentSolver';
 import { SolvedAssignmentsHub } from './components/SolvedAssignmentsHub';
@@ -18,11 +18,21 @@ import { FormsDownloadHub } from './components/FormsDownloadHub';
 import { TypingPortal } from './components/TypingPortal';
 import { SpokenEnglishPortal } from './components/SpokenEnglishPortal';
 import { WebsiteDescriptionCard } from './components/WebsiteDescriptionCard';
+import { StudentsSheetPortal } from './components/StudentsSheetPortal';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { InquiryModal } from './components/InquiryModal';
+import { LiveChatWidget } from './components/LiveChatWidget';
 import { ProgramLevel } from './types';
-import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from './data/aiouData';
-import { Phone, MessageCircle, GraduationCap, CalendarDays, FileDown, Sparkles, Menu } from 'lucide-react';
+import {
+  GraduationCap,
+  CalendarDays,
+  FileDown,
+  Sparkles,
+  Menu,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('programs');
@@ -30,11 +40,13 @@ export default function App() {
   const [selectedCode, setSelectedCode] = useState<string | undefined>(undefined);
   const [isInquiryModalOpen, setIsInquiryModalOpen] = useState<boolean>(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+  const quickBarRef = useRef<HTMLDivElement>(null);
 
   const handleSelectProgramForAi = (level: ProgramLevel, code?: string) => {
     setSelectedLevel(level);
     setSelectedCode(code);
     setActiveTab('ai-solver');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleOpenInquiry = (level?: ProgramLevel, code?: string) => {
@@ -43,11 +55,16 @@ export default function App() {
     setIsInquiryModalOpen(true);
   };
 
-  const whatsappUrl = `https://wa.me/${HELPDESK_WHATSAPP}?text=${encodeURIComponent("Hello Educare Help Desk (03451291610), I need student support for Allama Iqbal Open University.")}`;
+  const scrollQuickBar = (dir: 'left' | 'right') => {
+    quickBarRef.current?.scrollBy({
+      left: dir === 'left' ? -260 : 260,
+      behavior: 'smooth',
+    });
+  };
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900 font-sans flex flex-col selection:bg-emerald-200 selection:text-emerald-900">
-      {/* Top Header */}
+      {/* Top Header with Dropdown & Mega Menu */}
       <Header
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -56,8 +73,70 @@ export default function App() {
         setIsMobileMenuOpen={setIsMobileMenuOpen}
       />
 
+      {/* Non-Sticky Quick Portal Ribbon for 1-Click Access Across All Tools */}
+      <nav
+        aria-label="Quick portal navigation bar"
+        className="bg-white/90 border-b border-slate-200 no-print"
+      >
+        <div className="max-w-7xl mx-auto px-2 sm:px-6 relative flex items-center gap-1 py-2">
+          <button
+            type="button"
+            onClick={() => scrollQuickBar('left')}
+            className="hidden md:flex w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 items-center justify-center shrink-0 border border-slate-200 cursor-pointer"
+            aria-label="Scroll quick links left"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+
+          <div
+            ref={quickBarRef}
+            onWheel={(e) => {
+              if (e.deltaY !== 0) {
+                e.currentTarget.scrollLeft += e.deltaY;
+              }
+            }}
+            className="flex-1 flex items-center gap-1.5 overflow-x-auto scrollbar-none scroll-smooth"
+          >
+            {PORTAL_NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    setActiveTab(item.id);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors border cursor-pointer ${
+                    isActive
+                      ? 'bg-emerald-900 text-white border-emerald-950 shadow-2xs'
+                      : 'bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-950 border-slate-200'
+                  }`}
+                >
+                  <Icon
+                    className={`w-3.5 h-3.5 ${
+                      isActive ? 'text-amber-300' : 'text-emerald-700'
+                    }`}
+                  />
+                  <span>{item.shortLabel}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => scrollQuickBar('right')}
+            className="hidden md:flex w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 items-center justify-center shrink-0 border border-slate-200 cursor-pointer"
+            aria-label="Scroll quick links right"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+      </nav>
+
       {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 pt-4 sm:pt-8 pb-24 md:pb-12">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-5 sm:pt-7 pb-24 md:pb-12">
         {activeTab === 'programs' && (
           <ProgramsGrid
             onSelectProgramForAi={handleSelectProgramForAi}
@@ -101,27 +180,24 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'cover-page' && (
-          <CoverPageMaker />
-        )}
+        {activeTab === 'cover-page' && <CoverPageMaker />}
 
-        {activeTab === 'fee-calculator' && (
-          <FeeCalculator />
-        )}
+        {activeTab === 'fee-calculator' && <FeeCalculator />}
 
         {activeTab === 'faqs' && (
           <FaqSection onNavigateTab={(tab) => setActiveTab(tab)} />
         )}
 
-        {activeTab === 'portals' && (
-          <PortalsAndLinks />
-        )}
+        {activeTab === 'portals' && <PortalsAndLinks />}
 
         {activeTab === 'bise-sargodha' && (
           <BiseSargodhaPortal onOpenInquiry={() => handleOpenInquiry()} />
         )}
 
-        {(activeTab === 'jobs' || activeTab === 'schemes' || activeTab === 'scholarships' || activeTab === 'pef') && (
+        {(activeTab === 'jobs' ||
+          activeTab === 'schemes' ||
+          activeTab === 'scholarships' ||
+          activeTab === 'pef') && (
           <JobsPortal
             onNavigateTab={(tab) => setActiveTab(tab)}
             initialTab={
@@ -178,36 +254,26 @@ export default function App() {
             />
           </div>
         )}
+
+        {activeTab === 'student-sheet' && (
+          <ErrorBoundary>
+            <StudentsSheetPortal />
+          </ErrorBoundary>
+        )}
       </main>
 
-      {/* Floating Quick Action Widget - Placed safely above mobile bottom nav */}
-      <div className="floating-actions fixed bottom-20 sm:bottom-6 right-3 sm:right-6 z-30 flex flex-col items-end gap-2 pointer-events-auto">
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-emerald-600 hover:bg-emerald-700 text-white min-h-[44px] min-w-[44px] p-3 sm:px-4 sm:py-3 rounded-full shadow-lg flex items-center justify-center gap-2 font-bold text-xs sm:text-sm transition-all hover:scale-105 border-2 border-emerald-400 active:scale-95"
-          title="WhatsApp Educare Desk"
-          aria-label="WhatsApp Educare Desk"
-        >
-          <MessageCircle className="w-5 h-5 text-white shrink-0" />
-          <span className="hidden sm:inline">WhatsApp 03451291610</span>
-        </a>
+      {/* Interactive Live Chat & WhatsApp Widget */}
+      <LiveChatWidget
+        onNavigateTab={(tab) => {
+          setActiveTab(tab);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onOpenInquiry={() => handleOpenInquiry()}
+      />
 
-        <a
-          href={`tel:${HELPDESK_PHONE}`}
-          className="bg-slate-900 hover:bg-slate-800 text-amber-300 min-h-[44px] min-w-[44px] p-3 sm:px-4 sm:py-3 rounded-full shadow-lg flex items-center justify-center gap-2 font-bold text-xs sm:text-sm transition-all hover:scale-105 border-2 border-amber-400 active:scale-95"
-          title="Call Educare Helpline"
-          aria-label="Call Educare Helpline"
-        >
-          <Phone className="w-5 h-5 text-amber-400 shrink-0" />
-          <span className="hidden sm:inline">Call {HELPDESK_PHONE}</span>
-        </a>
-      </div>
-
-      {/* Mobile Sticky Bottom Navigation Bar (iOS / Android Friendly) */}
-      <nav 
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 text-white px-2 py-1.5 shadow-2xl safe-area-bottom"
+      {/* Mobile Sticky Bottom Navigation Bar */}
+      <nav
+        className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 text-white px-2 py-1 shadow-2xl"
         aria-label="Mobile Bottom Navigation"
       >
         <div className="flex items-center justify-around">
@@ -216,12 +282,12 @@ export default function App() {
               setActiveTab('programs');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className={`min-h-[46px] flex-1 flex flex-col items-center justify-center py-1 rounded-xl transition-all ${
+            className={`min-h-[44px] flex-1 flex flex-col items-center justify-center py-1 rounded-xl transition-colors ${
               activeTab === 'programs' ? 'text-amber-400 font-bold' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            <GraduationCap className="w-5 h-5 mb-0.5" />
-            <span className="text-[10px] tracking-tight">Programs</span>
+            <GraduationCap className="w-4 h-4 mb-0.5" />
+            <span className="text-[10px]">Programs</span>
           </button>
 
           <button
@@ -229,14 +295,12 @@ export default function App() {
               setActiveTab('academic-calendar');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className={`min-h-[46px] flex-1 flex flex-col items-center justify-center py-1 rounded-xl transition-all relative ${
+            className={`min-h-[44px] flex-1 flex flex-col items-center justify-center py-1 rounded-xl transition-colors ${
               activeTab === 'academic-calendar' ? 'text-amber-400 font-bold' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            <CalendarDays className="w-5 h-5 mb-0.5" />
-            <span className="text-[10px] tracking-tight">Calendar</span>
-            <span className="absolute top-1 right-2 w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-            <span className="absolute top-1 right-2 w-2 h-2 rounded-full bg-amber-400"></span>
+            <CalendarDays className="w-4 h-4 mb-0.5" />
+            <span className="text-[10px]">Calendar</span>
           </button>
 
           <button
@@ -244,12 +308,12 @@ export default function App() {
               setActiveTab('forms-download');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className={`min-h-[46px] flex-1 flex flex-col items-center justify-center py-1 rounded-xl transition-all ${
+            className={`min-h-[44px] flex-1 flex flex-col items-center justify-center py-1 rounded-xl transition-colors ${
               activeTab === 'forms-download' ? 'text-amber-400 font-bold' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            <FileDown className="w-5 h-5 mb-0.5" />
-            <span className="text-[10px] tracking-tight">Forms</span>
+            <FileDown className="w-4 h-4 mb-0.5" />
+            <span className="text-[10px]">Forms</span>
           </button>
 
           <button
@@ -257,23 +321,21 @@ export default function App() {
               setActiveTab('ai-solver');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className={`min-h-[46px] flex-1 flex flex-col items-center justify-center py-1 rounded-xl transition-all ${
+            className={`min-h-[44px] flex-1 flex flex-col items-center justify-center py-1 rounded-xl transition-colors ${
               activeTab === 'ai-solver' ? 'text-amber-400 font-bold' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            <div className="relative">
-              <Sparkles className="w-5 h-5 mb-0.5 text-purple-400" />
-            </div>
-            <span className="text-[10px] tracking-tight">AI Solver</span>
+            <Sparkles className="w-4 h-4 mb-0.5 text-purple-300" />
+            <span className="text-[10px]">AI Solver</span>
           </button>
 
           <button
             onClick={() => setIsMobileMenuOpen(true)}
-            className="min-h-[46px] flex-1 flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-amber-300 transition-all"
+            className="min-h-[44px] flex-1 flex flex-col items-center justify-center py-1 rounded-xl text-emerald-300 font-semibold"
             aria-label="Open Full Menu Drawer"
           >
-            <Menu className="w-5 h-5 mb-0.5 text-emerald-400" />
-            <span className="text-[10px] tracking-tight text-emerald-300 font-semibold">More (15+)</span>
+            <Menu className="w-4 h-4 mb-0.5" />
+            <span className="text-[10px]">More</span>
           </button>
         </div>
       </nav>

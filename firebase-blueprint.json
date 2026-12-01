@@ -1,0 +1,169 @@
+{
+  "entities": {
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Confidential AIOU student ledger entry with CMS credentials, tracking ID, challan, semester, fee ledger, admission status, result status, and remarks.",
+      "type": "object",
+      "properties": {
+        "srNo": {
+          "type": "integer",
+          "description": "Serial number of the student row in the ledger sheet."
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Full name of the student."
+        },
+        "trackingId": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "AIOU OAS or postal tracking ID."
+        },
+        "username": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "AIOU CMS / LMS student username or registration number."
+        },
+        "password": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "AIOU CMS / LMS portal password."
+        },
+        "programClass": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Academic program class such as Matric, F.A, B.A, BS, B.Ed, or Diploma."
+        },
+        "challanNo": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Fee voucher or bank challan number."
+        },
+        "courseCode": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Enrolled AIOU course codes."
+        },
+        "semesterTerm": {
+          "type": "string",
+          "enum": ["", "Spring", "Autumn"],
+          "maxLength": 20,
+          "description": "Semester term: Spring or Autumn."
+        },
+        "semesterNumber": {
+          "type": "string",
+          "enum": ["", "1st", "2nd", "3rd", "4th", "Additional"],
+          "maxLength": 20,
+          "description": "Semester sequence number: 1st, 2nd, 3rd, 4th, or Additional."
+        },
+        "feeAmount": {
+          "type": "number",
+          "description": "Total fee amount due in PKR."
+        },
+        "feePaid": {
+          "type": "number",
+          "description": "Total fee amount paid in PKR."
+        },
+        "admissionStatus": {
+          "type": "string",
+          "enum": ["", "Pending", "Applied", "Verified", "Confirmed", "Objection", "Cancelled"],
+          "maxLength": 30,
+          "description": "Current admission processing status."
+        },
+        "resultStatus": {
+          "type": "string",
+          "enum": ["", "Pass", "Fail", "Reappear"],
+          "maxLength": 20,
+          "description": "Current examination result status."
+        },
+        "remarks": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Owner notes and follow-up remarks."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase UID of the owner."
+        },
+        "ownerEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120,
+          "description": "Verified owner email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "srNo",
+        "studentName",
+        "trackingId",
+        "username",
+        "password",
+        "programClass",
+        "challanNo",
+        "courseCode",
+        "semesterTerm",
+        "semesterNumber",
+        "feeAmount",
+        "feePaid",
+        "admissionStatus",
+        "resultStatus",
+        "remarks",
+        "ownerUid",
+        "ownerEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized portal owner account record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/student_records/{recordId}": {
+      "schema": { "$ref": "#/entities/StudentRecord" },
+      "description": "Owner-only private AIOU Students Detail sheet rows."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Owner role verification documents."
+    }
+  }
+}

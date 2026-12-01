@@ -94,7 +94,8 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
             <li><button onClick={() => setActiveTab('solved-assignments')} className="hover:text-amber-300">Solved Assignments Catalog</button></li>
             <li><button onClick={() => setActiveTab('cover-page')} className="hover:text-amber-300">Assignment Cover Page Maker</button></li>
             <li><button onClick={() => setActiveTab('fee-calculator')} className="hover:text-amber-300">Fee Estimator</button></li>
-            <li><button onClick={() => setActiveTab('portals')} className="hover:text-amber-300">CMS & AAGHI LMS Portals</button></li>
+            <li><button onClick={() => setActiveTab('portals')} className="hover:text-amber-300">CMS &amp; AAGHI LMS Portals</button></li>
+            <li><button onClick={() => setActiveTab('student-sheet')} className="hover:text-amber-300 font-bold text-emerald-400">Students Detail Sheet (Owner)</button></li>
           </ul>
         </div>
 

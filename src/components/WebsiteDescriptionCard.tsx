@@ -162,7 +162,7 @@ export const WebsiteDescriptionCard: React.FC<WebsiteDescriptionCardProps> = ({
         {/* Website Description Narrative & Highlights */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-8 space-y-4">
-            <div className="bg-emerald-50 border-l-4 border-emerald-600 p-4 sm:p-5 rounded-r-2xl">
+            <div className="bg-emerald-50 border border-emerald-200 p-4 sm:p-5 rounded-2xl">
               <p className="text-slate-800 text-sm sm:text-base leading-relaxed font-medium">
                 “<strong>We provide easy-to-understand guidance</strong> on university, college, and school admissions, scholarships, entry tests, and career planning to help you make the right decisions for a successful future.”
               </p>

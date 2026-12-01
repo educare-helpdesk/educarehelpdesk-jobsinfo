@@ -1,8 +1,10 @@
 import express from "express";
+import fs from "fs";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
+import { STUDENT_RECORDS_SEED } from "./src/server/studentSeedData";
 
 dotenv.config();
 
@@ -73,6 +75,73 @@ app.get("/api/health", (req, res) => {
     contact: "03451291610",
     time: new Date().toISOString()
   });
+});
+
+// Owner-Only Authenticated Seed Route for Students Detail AIOU Sheet
+const AUTHORIZED_OWNER_EMAIL = "knusrat28@gmail.com";
+
+function getFirebaseWebApiKey(): string {
+  try {
+    const cfgPath = path.join(process.cwd(), "firebase-applet-config.json");
+    if (fs.existsSync(cfgPath)) {
+      const parsed = JSON.parse(fs.readFileSync(cfgPath, "utf8"));
+      return parsed.apiKey || "";
+    }
+  } catch (err) {
+    console.warn("Could not read firebase-applet-config.json:", err);
+  }
+  return "";
+}
+
+app.get("/api/owner/student-sheet-seed", async (req, res) => {
+  const authHeader = req.headers.authorization || "";
+  if (!authHeader.startsWith("Bearer ")) {
+    return res.status(401).json({ error: "Owner authentication required." });
+  }
+
+  const idToken = authHeader.slice(7).trim();
+  if (!idToken) {
+    return res.status(401).json({ error: "Invalid authorization token." });
+  }
+
+  const apiKey = getFirebaseWebApiKey();
+  if (!apiKey) {
+    return res.status(500).json({ error: "Firebase project configuration unavailable." });
+  }
+
+  try {
+    const lookupRes = await fetch(
+      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ idToken }),
+      }
+    );
+
+    if (!lookupRes.ok) {
+      return res.status(401).json({ error: "Invalid or expired Firebase session token." });
+    }
+
+    const lookupData = (await lookupRes.json()) as {
+      users?: Array<{ localId?: string; email?: string; emailVerified?: boolean }>;
+    };
+    const user = lookupData?.users?.[0];
+
+    if (!user || !user.emailVerified || user.email?.toLowerCase() !== AUTHORIZED_OWNER_EMAIL.toLowerCase()) {
+      return res.status(403).json({ error: "Forbidden: Only the verified portal owner may access student ledger records." });
+    }
+
+    return res.json({
+      success: true,
+      ownerEmail: user.email,
+      ownerUid: user.localId,
+      records: STUDENT_RECORDS_SEED,
+    });
+  } catch (err) {
+    console.error("Owner seed verification error:", err);
+    return res.status(500).json({ error: "Failed to verify owner session." });
+  }
 });
 
 // Inquiry Submission Endpoint

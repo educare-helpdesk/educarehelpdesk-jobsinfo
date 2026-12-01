@@ -37,12 +37,26 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
     }
   }, [initialLevel, initialCode]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.studentName || !formData.phone) {
-      setStatus({ type: 'error', message: 'Please enter your name and phone number.' });
+    const cleanPhone = formData.phone.replace(/[\s-]/g, '');
+    if (formData.studentName.trim().length < 2) {
+      setStatus({ type: 'error', message: 'Please enter your full name.' });
+      return;
+    }
+    if (!/^(03\d{9}|\+?92\d{10}|\d{10,13})$/.test(cleanPhone)) {
+      setStatus({ type: 'error', message: 'Please enter a valid mobile or WhatsApp number (e.g. 03451234567).' });
       return;
     }
 
@@ -61,13 +75,9 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
 
       setStatus({
         type: 'success',
-        message: 'Inquiry received! Redirecting to WhatsApp desk...',
+        message: 'Inquiry received! Click below to continue on WhatsApp Desk.',
         whatsappUrl: data.whatsappUrl
       });
-
-      if (data.whatsappUrl) {
-        window.open(data.whatsappUrl, '_blank');
-      }
     } catch (err: any) {
       setStatus({ type: 'error', message: err.message || 'Error sending request.' });
     } finally {
@@ -76,44 +86,41 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-2.5 sm:p-4">
-      <div className="bg-white rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden max-h-[90vh] max-h-[92dvh] flex flex-col animate-in fade-in zoom-in-95 duration-150">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Educare Student Inquiry Form"
+      className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4"
+      onClick={onClose}
+    >
+      <div
+        className="bg-white rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden max-h-[92dvh] flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Header */}
         <div className="bg-emerald-950 text-white p-3.5 sm:p-4 flex items-center justify-between border-b border-emerald-900 shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="h-10 w-10 rounded-xl bg-white border border-amber-400 p-0.5 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
               <img
                 src="/edu.png"
-                alt="eduCARE HELP DESK"
+                alt="Educare Help Desk"
                 className="w-full h-full object-contain"
                 referrerPolicy="no-referrer"
               />
             </div>
             <div>
               <h3 className="text-sm sm:text-base font-bold font-serif text-amber-100">Educare Help Desk (03451291610)</h3>
-              <p className="text-[10px] sm:text-[11px] text-emerald-200">AIOU Student Support & Solved Assignments Desk</p>
+              <p className="text-[10px] sm:text-[11px] text-emerald-200">AIOU Student Support &amp; Solved Assignments Desk</p>
             </div>
           </div>
 
           <button
             onClick={onClose}
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-300 hover:text-white hover:bg-emerald-900 rounded-xl transition-colors"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-300 hover:text-white hover:bg-emerald-900 rounded-xl transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
-        </div>
-
-        {/* Official Banner Image Strip */}
-        <div className="bg-slate-900 p-2.5 border-b border-slate-800 shrink-0">
-          <div className="rounded-xl overflow-hidden bg-white p-1 max-w-xs mx-auto border border-amber-400/60 shadow-xs">
-            <img
-              src="/edu.png"
-              alt="eduCARE HELP DESK 24/7 Helpline 03451291610"
-              className="w-full h-auto object-contain"
-              referrerPolicy="no-referrer"
-            />
-          </div>
         </div>
 
         {/* Body Form */}
@@ -219,8 +226,19 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
               ) : (
                 <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
               )}
-              <div>
+              <div className="space-y-1.5">
                 <p className="font-bold">{status.message}</p>
+                {status.whatsappUrl && (
+                  <a
+                    href={status.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-3 py-1.5 rounded-lg"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>Open WhatsApp Desk</span>
+                  </a>
+                )}
               </div>
             </div>
           )}

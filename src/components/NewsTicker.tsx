@@ -76,19 +76,9 @@ export const NewsTicker: React.FC<NewsTickerProps> = ({ onSelectTab }) => {
         {/* Ticker Label Badge */}
         <div className="bg-emerald-950 px-3 py-1.5 flex items-center justify-between md:justify-start gap-2 border-r border-emerald-900/60 shrink-0">
           <div className="flex items-center gap-2">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
-            </span>
-            <span className="font-extrabold text-amber-300 uppercase tracking-wider text-[11px] flex items-center gap-1 font-serif">
+            <span className="font-extrabold text-amber-300 uppercase tracking-wider text-[11px] flex items-center gap-1.5 font-serif">
               <Bell className="w-3.5 h-3.5 text-amber-400" />
-              <span>AIOU LIVE NEWS & EXAM ALERTS</span>
-            </span>
-
-            {/* Google Search Live Grounded Badge */}
-            <span className="hidden sm:inline-flex items-center gap-1 bg-emerald-900 text-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-700">
-              <Globe className="w-3 h-3 text-amber-400" />
-              <span>Google Search Grounded</span>
+              <span>AIOU News &amp; Exam Alerts</span>
             </span>
           </div>
 
