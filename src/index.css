@@ -9,15 +9,24 @@
 /* Windows 7 & Modern Desktop Font Stack with ClearType Optimization */
 html, body {
   overflow-x: clip;
+  overflow-x: hidden;
   max-width: 100%;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* Crisp Windows 7 form & select readability across Chrome 109, Edge 109 & Firefox 115 */
+input, select, textarea {
+  color: #0f172a;
+}
+
+select option {
+  background-color: #ffffff;
+  color: #0f172a;
 }
 
 /* Prevent iOS/Android automatic viewport zoom on input focus while keeping Windows desktop sharp */
@@ -44,22 +53,37 @@ h1, h2, h3 {
   }
 }
 
+/* Solid overlay fallback when Windows 7 GPU drivers disable backdrop-filter */
+@supports not ((-webkit-backdrop-filter: blur(4px)) or (backdrop-filter: blur(4px))) {
+  .backdrop-blur-xs,
+  .backdrop-blur-sm,
+  .backdrop-blur-md {
+    background-color: rgba(2, 6, 23, 0.88) !important;
+  }
+}
+
 /* Windows 7 / 10 / 11 Desktop Scrollbar Styling (Clear, visible track and thumb for mechanical mouse users) */
+* {
+  scrollbar-width: auto;
+  scrollbar-color: #64748b #e2e8f0;
+}
+
 ::-webkit-scrollbar {
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
 }
 ::-webkit-scrollbar-track {
   background: #e2e8f0;
   border-left: 1px solid #cbd5e1;
+  border-top: 1px solid #cbd5e1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #94a3b8;
-  border-radius: 4px;
+  background: #64748b;
+  border-radius: 3px;
   border: 2px solid #e2e8f0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #334155;
 }
 
 /* Windows 7 High-Contrast Border and Focus Helpers */

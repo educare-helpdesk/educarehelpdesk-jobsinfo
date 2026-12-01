@@ -27,7 +27,11 @@ import {
   FileSpreadsheet,
   Award,
   Layers,
+  Lock,
+  ShieldCheck,
 } from 'lucide-react';
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth, OWNER_EMAIL } from '../firebase';
 import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
 import { NewsTicker } from './NewsTicker';
 
@@ -316,10 +320,24 @@ export const Header: React.FC<HeaderProps> = ({
   const [openMegaMenu, setOpenMegaMenu] = useState<MegaMenuKey | null>(null);
   const [menuSearch, setMenuSearch] = useState('');
   const [drawerSearch, setDrawerSearch] = useState('');
+  const [isOwnerSignedIn, setIsOwnerSignedIn] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
   const isMenuOpen = propMenuOpen !== undefined ? propMenuOpen : localMenuOpen;
   const setMenuOpen = propSetMenuOpen || setLocalMenuOpen;
+
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (user) => {
+      setIsOwnerSignedIn(
+        Boolean(
+          user &&
+            user.emailVerified &&
+            user.email?.toLowerCase() === OWNER_EMAIL.toLowerCase()
+        )
+      );
+    });
+    return () => unsub();
+  }, []);
 
   const whatsappUrl = `https://wa.me/${HELPDESK_WHATSAPP}?text=${encodeURIComponent(
     'Hello Educare Help Desk (03451291610), I need assistance regarding BISE Sargodha / AIOU programs.'
@@ -377,7 +395,7 @@ export const Header: React.FC<HeaderProps> = ({
       <NewsTicker onSelectTab={handleSelectTab} />
 
       {/* Main 3-Zone Top Bar */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-[70px] flex items-center justify-between gap-3 sm:gap-4 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-5 xl:px-6 h-14 sm:h-[70px] flex items-center justify-between gap-2 sm:gap-3 xl:gap-8">
         {/* Zone 1: Single Clean Brand Lockup */}
         <button
           onClick={() => handleSelectTab('programs')}
@@ -391,13 +409,13 @@ export const Header: React.FC<HeaderProps> = ({
               referrerPolicy="no-referrer"
             />
           </div>
-          <span className="text-base sm:text-xl font-extrabold font-serif tracking-tight text-slate-950 whitespace-nowrap shrink-0">
+          <span className="text-base sm:text-lg xl:text-xl font-extrabold font-serif tracking-tight text-slate-950 whitespace-nowrap shrink-0">
             Educare Help Desk
           </span>
         </button>
 
         {/* Zone 2: Desktop Dropdown & Mega Menu Triggers */}
-        <nav aria-label="Primary Mega Menu Navigation" className="hidden lg:flex items-center gap-6">
+        <nav aria-label="Primary Mega Menu Navigation" className="hidden lg:flex items-center gap-3.5 xl:gap-6">
           {MEGA_MENU_CATEGORIES.map((cat) => {
             const isOpen = openMegaMenu === cat.key;
             const hasActiveChild = PORTAL_NAV_ITEMS.some(
@@ -412,7 +430,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setMenuSearch('');
                   setOpenMegaMenu((prev) => (prev === cat.key ? null : cat.key));
                 }}
-                className={`py-2 text-sm font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
+                className={`py-2 text-xs xl:text-sm font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
                   isOpen || hasActiveChild
                     ? 'text-emerald-900 border-emerald-700'
                     : 'text-slate-700 hover:text-slate-950 border-transparent hover:border-slate-300'
@@ -429,26 +447,38 @@ export const Header: React.FC<HeaderProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: Owner Sheet Login + Inquire CTA + Mobile Menu Button */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Zone 3: Owner Login / Sheet + Inquire CTA + Mobile Menu Button */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={() => handleSelectTab('student-sheet')}
-            className={`min-h-[42px] px-2.5 sm:px-3.5 py-2 rounded-xl font-bold text-xs inline-flex items-center gap-1.5 border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`min-h-[42px] px-2.5 sm:px-3 xl:px-3.5 py-2 rounded-xl font-bold text-xs inline-flex items-center gap-1.5 border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === 'student-sheet'
                 ? 'bg-emerald-900 text-amber-300 border-emerald-950 shadow-2xs'
-                : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border-emerald-200'
+                : isOwnerSignedIn
+                  ? 'bg-emerald-800 hover:bg-emerald-700 text-white border-emerald-900'
+                  : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border-emerald-300'
             }`}
-            title="Open Students Detail AIOU Sheet & Owner Google Login"
+            title={
+              isOwnerSignedIn
+                ? 'Signed in as Owner — Open Students Detail Sheet'
+                : 'Owner Google Login for Private Students Detail Sheet'
+            }
           >
-            <FileSpreadsheet className="w-4 h-4 text-emerald-700 shrink-0" />
-            <span className="hidden sm:inline">Owner Sheet</span>
-            <span className="sm:hidden">Sheet</span>
+            {isOwnerSignedIn ? (
+              <ShieldCheck className="w-4 h-4 text-amber-300 shrink-0" />
+            ) : (
+              <Lock className="w-4 h-4 text-emerald-700 shrink-0" />
+            )}
+            <span className="hidden sm:inline">
+              {isOwnerSignedIn ? 'Owner Sheet' : 'Owner Login'}
+            </span>
+            <span className="sm:hidden">{isOwnerSignedIn ? 'Sheet' : 'Login'}</span>
           </button>
 
           <button
             onClick={onOpenInquiry}
-            className="hidden sm:inline-flex min-h-[42px] px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl border border-amber-500 shadow-2xs transition-colors items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden sm:inline-flex min-h-[42px] px-3 xl:px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs xl:text-sm rounded-xl border border-amber-500 shadow-2xs transition-colors items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>Inquire Now</span>
           </button>

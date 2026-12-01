@@ -1,19 +1,68 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { transform as lightningTransform } from 'lightningcss';
 import path from 'path';
-import {defineConfig} from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+
+function windows7CssCompatPlugin(): Plugin {
+  const win7Targets = {
+    chrome: 90 << 16,
+    edge: 90 << 16,
+    firefox: 90 << 16,
+  };
+
+  const downlevelCss = (css: string, filename: string, minify: boolean): string => {
+    try {
+      const result = lightningTransform({
+        filename,
+        code: Buffer.from(css, 'utf8'),
+        minify,
+        targets: win7Targets,
+      });
+      return result.code.toString();
+    } catch {
+      return css;
+    }
+  };
+
+  return {
+    name: 'windows7-css-compat',
+    transform(code, id) {
+      if (id.split('?')[0].endsWith('.css')) {
+        return {
+          code: downlevelCss(code, id, false),
+          map: null,
+        };
+      }
+      return null;
+    },
+    generateBundle(_, bundle) {
+      for (const fileName of Object.keys(bundle)) {
+        const asset = bundle[fileName];
+        if (
+          asset &&
+          asset.type === 'asset' &&
+          fileName.endsWith('.css') &&
+          typeof asset.source === 'string'
+        ) {
+          asset.source = downlevelCss(asset.source, fileName, true);
+        }
+      }
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), windows7CssCompatPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
       },
     },
     build: {
-      target: ['chrome100', 'firefox100', 'edge100', 'es2020'],
-      cssTarget: ['chrome100', 'firefox100', 'edge100'],
+      target: ['chrome90', 'firefox90', 'edge90', 'es2020'],
+      cssTarget: ['chrome90', 'firefox90', 'edge90'],
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

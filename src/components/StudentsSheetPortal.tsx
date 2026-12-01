@@ -3,6 +3,8 @@ import {
   User,
   onAuthStateChanged,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   signOut,
 } from 'firebase/auth';
 import {
@@ -41,6 +43,7 @@ import {
   Calculator,
   Users,
   Wallet,
+  ExternalLink,
 } from 'lucide-react';
 import {
   auth,
@@ -175,14 +178,46 @@ export const StudentsSheetPortal: React.FC = () => {
     );
   }, [authUser]);
 
-  // Listen to Firebase Auth state
+  const isInIframe = useMemo(() => {
+    try {
+      return typeof window !== 'undefined' && window.self !== window.top;
+    } catch {
+      return true;
+    }
+  }, []);
+
+  // Listen to Firebase Auth state & resolve any redirect login result
   useEffect(() => {
+    let active = true;
+    const readyFallback = setTimeout(() => {
+      if (active) setAuthReady(true);
+    }, 3500);
+
+    getRedirectResult(auth).catch((err: any) => {
+      if (!active) return;
+      if (err?.code === 'auth/unauthorized-domain') {
+        const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+        setAuthError(
+          `Domain "${host}" is not authorized in Firebase Authentication. Open the portal from your AI Studio app URL or add "${host}" under Firebase Authentication -> Authorized domains.`
+        );
+      } else if (err?.code) {
+        setAuthError(err?.message || 'Google redirect sign-in could not complete.');
+      }
+    });
+
     const unsub = onAuthStateChanged(auth, (user) => {
+      if (!active) return;
+      clearTimeout(readyFallback);
       setAuthUser(user);
       setAuthReady(true);
-      setAuthError('');
+      if (user) setAuthError('');
     });
-    return () => unsub();
+
+    return () => {
+      active = false;
+      clearTimeout(readyFallback);
+      unsub();
+    };
   }, []);
 
   // Ensure owner admin doc & attach Firestore listener ONLY when verified owner is signed in
@@ -342,18 +377,49 @@ export const StudentsSheetPortal: React.FC = () => {
     }
   };
 
+  const formatAuthFailureMessage = (err: any): string => {
+    const code = err?.code || '';
+    const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+    if (code === 'auth/popup-blocked') {
+      return 'Your browser blocked the Google Sign-In popup. Allow popups for this site, or click "Use Redirect Login" below.';
+    }
+    if (code === 'auth/popup-closed-by-user') {
+      return 'The Google Sign-In window was closed before completing login. If your browser blocks popups inside frames, click "Use Redirect Login" or "Open in Full Window" below.';
+    }
+    if (code === 'auth/cancelled-popup-request') {
+      return 'Another Google Sign-In window is already open or was interrupted. Please click Sign in again.';
+    }
+    if (code === 'auth/unauthorized-domain') {
+      return `Google Sign-In is not yet enabled on "${host}". Please open the app via its AI Studio URL or add "${host}" to Firebase Authentication -> Settings -> Authorized domains.`;
+    }
+    if (code === 'auth/web-storage-unsupported' || code === 'auth/operation-not-supported-in-this-environment') {
+      return 'Browser storage/cookies are restricted in this frame. Click "Open in Full Window" below and sign in there.';
+    }
+    if (code === 'auth/network-request-failed') {
+      return 'Network error while reaching Google Sign-In. Check your internet connection and verify your Windows 7 system date & time are accurate.';
+    }
+    return err?.message || 'Sign-in failed. Please try again or use Redirect Sign-In.';
+  };
+
   const handleOwnerSignIn = async () => {
     setSigningIn(true);
     setAuthError('');
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (err: any) {
-      if (err?.code === 'auth/popup-blocked') {
-        setAuthError('Popup was blocked by your browser. Please allow popups for this site and try again.');
-      } else if (err?.code !== 'auth/popup-closed-by-user') {
-        setAuthError(err?.message || 'Sign-in failed. Please try again.');
-      }
+      setAuthError(formatAuthFailureMessage(err));
     } finally {
+      setSigningIn(false);
+    }
+  };
+
+  const handleOwnerRedirectSignIn = async () => {
+    setSigningIn(true);
+    setAuthError('');
+    try {
+      await signInWithRedirect(auth, googleProvider);
+    } catch (err: any) {
+      setAuthError(formatAuthFailureMessage(err));
       setSigningIn(false);
     }
   };
@@ -608,15 +674,50 @@ export const StudentsSheetPortal: React.FC = () => {
             </ul>
           </div>
 
-          <button
-            type="button"
-            disabled={signingIn}
-            onClick={handleOwnerSignIn}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-emerald-800 hover:bg-emerald-700 disabled:opacity-60 text-white font-bold px-7 py-3.5 rounded-xl text-sm shadow-md transition-all"
-          >
-            <LogIn className="w-4 h-4 text-amber-300" />
-            <span>{signingIn ? 'Opening Google Sign-In...' : 'Sign in with Google (Owner Access)'}</span>
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              disabled={signingIn}
+              onClick={handleOwnerSignIn}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-emerald-800 hover:bg-emerald-700 disabled:opacity-60 text-white font-bold px-7 py-3.5 rounded-xl text-sm shadow-md transition-all cursor-pointer"
+            >
+              <LogIn className="w-4 h-4 text-amber-300" />
+              <span>{signingIn ? 'Opening Google Sign-In...' : 'Sign in with Google (Owner Access)'}</span>
+            </button>
+
+            <button
+              type="button"
+              disabled={signingIn}
+              onClick={handleOwnerRedirectSignIn}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 disabled:opacity-60 text-slate-800 font-bold px-5 py-3.5 rounded-xl text-xs sm:text-sm border border-slate-300 transition-all cursor-pointer"
+              title="Use full-page Google redirect login if popups are blocked on Windows 7 Chrome, Edge, or Firefox"
+            >
+              <RefreshCw className="w-4 h-4 text-emerald-700" />
+              <span>Use Redirect Login</span>
+            </button>
+          </div>
+
+          {(isInIframe || authError) && typeof window !== 'undefined' && (
+            <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="space-y-0.5">
+                <p className="text-xs font-bold text-blue-950">
+                  Popup blocked or using Windows 7 / preview frame?
+                </p>
+                <p className="text-[11px] text-blue-800">
+                  Opening the portal in its own browser window allows Google Sign-In without iframe cookie restrictions.
+                </p>
+              </div>
+              <a
+                href={window.location.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white font-bold px-4 py-2 rounded-lg text-xs whitespace-nowrap shrink-0"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Open in Full Window</span>
+              </a>
+            </div>
+          )}
         </div>
       </div>
     );
