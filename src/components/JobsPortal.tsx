@@ -39,7 +39,9 @@ import {
   ChevronDown,
   ChevronUp,
   School,
-  Keyboard
+  Keyboard,
+  Maximize2,
+  Download
 } from 'lucide-react';
 
 export interface JobsPortalProps {
@@ -55,12 +57,22 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
       setActiveMainTab(initialTab);
     }
   }, [initialTab]);
-  
+
   // Jobs Filter State
   const [selectedJobCategory, setSelectedJobCategory] = useState<string>('All');
   const [selectedJobRegion, setSelectedJobRegion] = useState<string>('All');
   const [jobSearchQuery, setJobSearchQuery] = useState<string>('');
   const [selectedJobModal, setSelectedJobModal] = useState<JobItem | null>(null);
+  const [isCvPosterZoomOpen, setIsCvPosterZoomOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!isCvPosterZoomOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsCvPosterZoomOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isCvPosterZoomOpen]);
 
   // Notification Filter State
   const [selectedNotifCategory, setSelectedNotifCategory] = useState<string>('All');
@@ -325,7 +337,7 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
                   value={jobSearchQuery}
                   onChange={(e) => setJobSearchQuery(e.target.value)}
                   placeholder="Search jobs e.g. 'Educators', 'PPSC', 'Junior Clerk', 'Lecturer BS-17', 'Police SI', 'Rescue 1122'..."
-                  className="w-full bg-slate-50 border border-slate-300 rounded-2xl pl-11 pr-10 py-3 text-xs sm:text-sm font-medium text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:outline-none shadow-inner"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-2xl pl-11 pr-10 py-3 text-base sm:text-sm font-medium text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:outline-none shadow-inner"
                 />
                 {jobSearchQuery && (
                   <button
@@ -557,6 +569,149 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
               ))
             )}
           </div>
+
+          {/* MS Word CV Preparation & Practical Computer Skills Showcase */}
+          <section
+            aria-label="Create Your First Professional CV in MS Word Guide"
+            className="bg-white rounded-3xl border-2 border-indigo-200 shadow-sm overflow-hidden"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+              {/* Visual Poster Side */}
+              <div className="lg:col-span-5 bg-slate-50 p-4 border-b lg:border-b-0 lg:border-r border-slate-200 relative group">
+                <button
+                  type="button"
+                  onClick={() => setIsCvPosterZoomOpen(true)}
+                  className="w-full block cursor-zoom-in relative overflow-hidden rounded-2xl border border-slate-200 bg-white"
+                  aria-label="Zoom MS Word Professional CV Guide Poster"
+                >
+                  <img
+                    src="/assets/aistudio/Educare_Help_Desk__Create_Your_CV_085ab821.png"
+                    alt="Educare Help Desk Create Your First Professional CV in MS Word guide poster"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-auto max-h-[440px] object-contain mx-auto transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                  <span className="absolute bottom-2.5 right-2.5 bg-slate-950/85 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1 shadow-md">
+                    <Maximize2 className="w-3 h-3 text-amber-300" />
+                    <span>Expand Guide</span>
+                  </span>
+                </button>
+              </div>
+
+              {/* Practical CV Checklist & Training CTA Side */}
+              <div className="lg:col-span-7 p-6 sm:p-8 space-y-4">
+                <div className="space-y-1.5">
+                  <span className="text-xs font-bold text-indigo-800 block">
+                    Job Readiness · Practical Computer Skills (Ali Town, Notak &amp; Online)
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-extrabold font-serif text-slate-950">
+                    Create Your First Professional CV in MS Word
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Applying for govt or private jobs? Build a clean, readable Resume/CV using Microsoft Word with our step-by-step student checklist.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                  {[
+                    'Full Name & Verified Contact Details',
+                    'Academic Degrees & Board/University Years',
+                    'Computer Skills (MS Word, Excel, Typing)',
+                    'Work Experience, Internships & Certificates',
+                  ].map((item, i) => (
+                    <div
+                      key={i}
+                      className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-semibold text-slate-800"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-950">
+                  <strong>Today&apos;s Practice Task:</strong> Open MS Word on your Windows PC, format a clean CV with clear headings, and save it as <code className="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-amber-300">My_CV.docx</code>.
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setIsCvPosterZoomOpen(true)}
+                    className="min-h-[42px] px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                    <span>View CV Poster HD</span>
+                  </button>
+
+                  <a
+                    href="/assets/aistudio/Educare_Help_Desk__Create_Your_CV_085ab821.png"
+                    download
+                    className="min-h-[42px] px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold rounded-xl border border-amber-500 inline-flex items-center gap-1.5"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Download Poster</span>
+                  </a>
+
+                  {onNavigateTab && (
+                    <button
+                      type="button"
+                      onClick={() => onNavigateTab('typing-test')}
+                      className="min-h-[42px] px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Keyboard className="w-3.5 h-3.5" />
+                      <span>Practice Typing Speed</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {isCvPosterZoomOpen && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Create Your First Professional CV in MS Word HD Guide"
+              className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xs flex items-center justify-center p-2 sm:p-6"
+              onClick={() => setIsCvPosterZoomOpen(false)}
+            >
+              <div
+                className="bg-slate-900 border border-slate-700 rounded-3xl max-w-4xl w-full max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-3 text-white">
+                  <h3 className="text-sm sm:text-base font-extrabold font-serif truncate">
+                    Create Your First Professional CV in MS Word · Educare Guide
+                  </h3>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <a
+                      href="/assets/aistudio/Educare_Help_Desk__Create_Your_CV_085ab821.png"
+                      download
+                      className="min-h-[40px] px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl font-extrabold text-xs inline-flex items-center gap-1.5"
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>Download</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setIsCvPosterZoomOpen(false)}
+                      className="min-h-[40px] min-w-[40px] bg-slate-800 hover:bg-slate-700 text-white rounded-xl flex items-center justify-center cursor-pointer"
+                      aria-label="Close CV guide preview"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
+                </div>
+                <div className="flex-1 bg-slate-950 p-2 sm:p-4 overflow-auto flex items-center justify-center">
+                  <img
+                    src="/assets/aistudio/Educare_Help_Desk__Create_Your_CV_085ab821.png"
+                    alt="Educare Help Desk Create Your First Professional CV in MS Word poster"
+                    referrerPolicy="no-referrer"
+                    className="max-w-full max-h-[75dvh] w-auto h-auto object-contain rounded-xl"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       )}
 

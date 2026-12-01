@@ -7,11 +7,24 @@
 }
 
 /* Windows 7 & Modern Desktop Font Stack with ClearType Optimization */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* Prevent iOS/Android automatic viewport zoom on input focus while keeping Windows desktop sharp */
+@media (max-width: 640px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
 }
 
 h1, h2, h3 {
@@ -31,10 +44,10 @@ h1, h2, h3 {
   }
 }
 
-/* Windows 7 Desktop Scrollbar Styling (Clear, visible track and thumb for mechanical mouse users) */
+/* Windows 7 / 10 / 11 Desktop Scrollbar Styling (Clear, visible track and thumb for mechanical mouse users) */
 ::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
 }
 ::-webkit-scrollbar-track {
   background: #e2e8f0;

@@ -72,36 +72,30 @@ export const NewsTicker: React.FC<NewsTickerProps> = ({ onSelectTab }) => {
 
   return (
     <div className="bg-slate-950 text-white border-b border-emerald-900/80 text-xs shadow-inner relative z-30">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between">
+      <div className="max-w-7xl mx-auto flex flex-row items-center justify-between">
         {/* Ticker Label Badge */}
-        <div className="bg-emerald-950 px-3 py-1.5 flex items-center justify-between md:justify-start gap-2 border-r border-emerald-900/60 shrink-0">
-          <div className="flex items-center gap-2">
-            <span className="font-extrabold text-amber-300 uppercase tracking-wider text-[11px] flex items-center gap-1.5 font-serif">
-              <Bell className="w-3.5 h-3.5 text-amber-400" />
-              <span>AIOU News &amp; Exam Alerts</span>
-            </span>
-          </div>
+        <div className="bg-emerald-950 px-2.5 sm:px-3 py-1 sm:py-1.5 flex items-center gap-1.5 sm:gap-2 border-r border-emerald-900/60 shrink-0">
+          <span className="font-extrabold text-amber-300 uppercase tracking-wider text-[10px] sm:text-[11px] flex items-center gap-1 font-serif whitespace-nowrap">
+            <Bell className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 shrink-0" />
+            <span className="sm:hidden">Alerts</span>
+            <span className="hidden sm:inline">AIOU News &amp; Exam Alerts</span>
+          </span>
 
-          <div className="flex items-center gap-1.5 md:hidden">
+          <div className="flex items-center gap-1 md:hidden">
             <button
               onClick={fetchLiveNews}
               disabled={isFetchingLive}
               className="p-1 bg-emerald-900 text-amber-300 rounded border border-emerald-700"
+              aria-label="Refresh AIOU news"
               title="Refresh AIOU news using Google Search"
             >
               <RefreshCw className={`w-3 h-3 ${isFetchingLive ? 'animate-spin' : ''}`} />
-            </button>
-            <button
-              onClick={() => setViewMode(prev => prev === 'marquee' ? 'slider' : 'marquee')}
-              className="text-[10px] bg-emerald-900 hover:bg-emerald-800 text-amber-300 font-bold px-2 py-0.5 rounded border border-emerald-700"
-            >
-              {viewMode === 'marquee' ? 'Static' : 'Scroll'}
             </button>
           </div>
         </div>
 
         {/* Ticker Body: Marquee or Slider */}
-        <div className="flex-1 overflow-hidden py-1.5 px-3 relative flex items-center min-h-[32px]">
+        <div className="flex-1 overflow-hidden py-1 sm:py-1.5 px-2.5 sm:px-3 relative flex items-center min-h-[28px] sm:min-h-[32px]">
           {viewMode === 'marquee' ? (
             /* Continuous Marquee Scrolling Ticker */
             <div className="animate-marquee hover:pause flex items-center gap-8 cursor-pointer select-none">

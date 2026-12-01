@@ -20,8 +20,6 @@ import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
 import { ProgramLevel } from '../types';
 import heroCampusImg from '../assets/images/hero_educare_campus_1796123274650.jpg';
 import studyDeskImg from '../assets/images/carousel_assignments_study_1796123273354.jpg';
-import spokenEnglishImg from '../assets/images/carousel_spoken_english_1796123274613.jpg';
-import scholarshipImg from '../assets/images/carousel_scholarships_career_1796123275611.jpg';
 
 interface HeroSpotlightCarouselProps {
   onSelectTab: (tab: string) => void;
@@ -90,43 +88,43 @@ const SLIDES: FeaturedSlide[] = [
   },
   {
     id: 'slide-english',
-    category: 'Language & Skills · Instructor Nusrat Waqar',
-    title: 'Spoken English Lessons, Grammar Rules & PPSC Typing Studio',
+    category: 'Language & Typing · Instructor Nusrat Waqar',
+    title: 'Spoken English, Accuracy-First Touch Typing & MS Word CV Skills',
     subtitle:
-      'Build real speaking confidence with daily conversation notes, voice pronunciation drills, English grammar rules, and timed WPM typing tests.',
+      'Build spoken fluency with daily notes and practice English touch typing, computer keyboard keys, and professional MS Word CVs for PPSC & clerical tests.',
     highlights: [
       'Spoken English Curriculum by Instructor Nusrat Waqar',
-      'Interactive Voice Practice & Grammar Reference',
-      'Windows 7 Friendly PPSC / Clerk Typing Speed Test',
+      'Learn English Typing: Accuracy First, Speed Second!',
+      'Windows 7 Friendly PPSC / Clerk WPM Speed Studio',
     ],
-    ctaLabel: 'Open Spoken English Studio',
-    targetTab: 'spoken-english',
-    secondaryLabel: 'Start Typing Speed Test',
-    secondaryTab: 'typing-test',
-    imageSrc: spokenEnglishImg,
-    imageAlt: 'Language seminar room with spoken English books and studio microphone',
-    accentGradient: 'from-teal-950/95 via-slate-950/85 to-slate-950/40',
+    ctaLabel: 'Open Typing Speed Studio',
+    targetTab: 'typing-test',
+    secondaryLabel: 'Spoken English Studio',
+    secondaryTab: 'spoken-english',
+    imageSrc: '/assets/aistudio/Typing_50544fa0.png',
+    imageAlt: 'Educare Help Desk Learn English Typing Accuracy First Speed Second training poster',
+    accentGradient: 'from-teal-950/95 via-slate-950/85 to-slate-950/45',
     chipColor: 'text-amber-300',
     buttonColor: 'bg-amber-400 hover:bg-amber-300 text-slate-950',
   },
   {
     id: 'slide-scholarships',
-    category: 'Career & Scholarships · Punjab & National',
-    title: 'Govt Jobs (PPSC/Police), CM Schemes & Merit Scholarships',
+    category: 'Career, CV Guide & Schemes · Punjab & National',
+    title: 'Govt Jobs (PPSC/Police), MS Word CV Guide & CM Schemes',
     subtitle:
-      'Stay updated on Honhaar Scholarships, Laptops, E-Bikes, PEEF/PEF announcements, and verified public-sector job openings.',
+      'Stay updated on Honhaar Scholarships, Laptops, E-Bikes, PEF announcements, verified public-sector openings, and how to craft your first professional CV.',
     highlights: [
+      'Create Your First Professional CV in MS Word Guide',
       'CM Punjab Honhaar, Laptop & E-Bike Schemes',
       'PPSC, FPSC & Punjab Police Recruitment Alerts',
-      'Step-by-Step Eligibility & Application Links',
     ],
-    ctaLabel: 'Explore Jobs & Schemes',
+    ctaLabel: 'Explore Jobs & CV Guide',
     targetTab: 'jobs',
     secondaryLabel: 'View Student Scholarships',
     secondaryTab: 'scholarships',
-    imageSrc: scholarshipImg,
-    imageAlt: 'Graduation cap on textbooks with merit scholarship scroll in sunlit courtyard',
-    accentGradient: 'from-rose-950/95 via-slate-950/85 to-slate-950/40',
+    imageSrc: '/assets/aistudio/Educare_Help_Desk__Create_Your_CV_085ab821.png',
+    imageAlt: 'Educare Help Desk Create Your First Professional CV in MS Word training poster',
+    accentGradient: 'from-rose-950/95 via-slate-950/85 to-slate-950/45',
     chipColor: 'text-rose-300',
     buttonColor: 'bg-rose-600 hover:bg-rose-500 text-white',
   },
@@ -277,14 +275,14 @@ export const HeroSpotlightCarousel: React.FC<HeroSpotlightCarouselProps> = ({
           </div>
 
           {/* Right Media Column */}
-          <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-full bg-slate-900 overflow-hidden">
+          <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] lg:min-h-full bg-slate-900 overflow-hidden">
             {!heroImgFailed ? (
               <img
-                src={heroCampusImg}
-                alt="Students studying together at modern sunlit academic library"
+                src="/assets/aistudio/ggg_e0969f5c.jpg"
+                alt="Pakistani university students studying together with textbooks and laptops in bright campus library"
                 referrerPolicy="no-referrer"
                 onError={() => setHeroImgFailed(true)}
-                className="w-full h-full object-cover lg:h-full"
+                className="w-full h-full object-cover object-center lg:h-full"
               />
             ) : (
               <div className="w-full h-full bg-gradient-to-br from-emerald-800 via-teal-900 to-slate-950 flex flex-col items-center justify-center p-8 text-center">
@@ -293,25 +291,25 @@ export const HeroSpotlightCarousel: React.FC<HeroSpotlightCarouselProps> = ({
                 <p className="text-xs text-emerald-200">AIOU &amp; BISE Sargodha Student Portal</p>
               </div>
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
 
             {/* Official Crest Overlay Card */}
             <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm text-slate-900 rounded-2xl p-3 border border-amber-300 shadow-lg flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-11 h-11 rounded-xl bg-white border border-slate-200 p-0.5 shrink-0 overflow-hidden">
+                <div className="w-12 h-12 rounded-full bg-white border border-emerald-200 p-0.5 shrink-0 overflow-hidden shadow-2xs">
                   <img
-                    src="/edu.png"
-                    alt="Educare Help Desk Crest"
+                    src="/assets/aistudio/Educare_Help_Desk_Education_Badge_1852c3bc.png"
+                    alt="Educare Help Desk Official Badge Crest"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-contain rounded-full"
                   />
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-extrabold text-slate-950 truncate">
-                    Educare Student Facilitation
+                    Educare Help Desk · Ali Town, Notak
                   </p>
                   <p className="text-[11px] text-slate-600 truncate">
-                    Admissions · Solved Assignments · LMS Support
+                    Admissions · Practical Skills · LMS Support
                   </p>
                 </div>
               </div>

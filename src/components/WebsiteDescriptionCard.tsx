@@ -26,7 +26,22 @@ export const WebsiteDescriptionCard: React.FC<WebsiteDescriptionCardProps> = ({
   onOpenInquiry,
   onNavigateTab
 }) => {
+  const [activePoster, setActivePoster] = useState<'infographic' | 'banner'>('infographic');
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+
+  const posterDetails = {
+    infographic: {
+      src: '/assets/aistudio/Educare_Help_Desk_Infographic_Poster_f2d9df98.png',
+      alt: 'Educare Help Desk Complete Educational Services Infographic Poster (Schools, Admissions, Academies, Vocational & Computer Courses)',
+      caption: 'All Educational Needs Under One Help Desk · Computer & Technical Training',
+    },
+    banner: {
+      src: '/educare-description.png',
+      alt: 'Educare Help Desk - Your Guide to a Brighter Future! Website Description Banner',
+      caption: 'Educare Help Desk Official Guidance Charter',
+    },
+  };
+  const currentPoster = posterDetails[activePoster];
 
   const whatsappUrl = `https://wa.me/${HELPDESK_WHATSAPP}?text=${encodeURIComponent(
     "Hello Educare Help Desk (03451291610), I visited your website and would like guidance for admissions/studies."
@@ -137,25 +152,63 @@ export const WebsiteDescriptionCard: React.FC<WebsiteDescriptionCardProps> = ({
       </div>
 
       <div className="p-4 sm:p-8 space-y-8">
-        {/* The Official Description Banner Showcase Card */}
-        <div className="relative rounded-2xl overflow-hidden border-2 border-slate-200 bg-slate-950 group shadow-md">
-          <img
-            src="/educare-description.png"
-            alt="Educare Help Desk - Your Guide to a Brighter Future! Website Description Banner"
-            className="w-full h-auto object-cover max-h-[520px] transition-transform duration-300 group-hover:scale-[1.01]"
-            referrerPolicy="no-referrer"
-          />
+        {/* Official Posters Showcase (Infographic Poster + Description Banner) */}
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setActivePoster('infographic')}
+                className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                  activePoster === 'infographic'
+                    ? 'bg-emerald-900 text-white border-emerald-950 shadow-2xs'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50'
+                }`}
+              >
+                Complete Services Infographic
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePoster('banner')}
+                className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                  activePoster === 'banner'
+                    ? 'bg-emerald-900 text-white border-emerald-950 shadow-2xs'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50'
+                }`}
+              >
+                Vision &amp; Admissions Banner
+              </button>
+            </div>
 
-          {/* Quick Overlay Action Bar */}
-          <div className="absolute bottom-3 right-3 flex items-center gap-2">
-            <button
-              onClick={() => setIsImageModalOpen(true)}
-              className="bg-slate-900/90 hover:bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-700 flex items-center gap-1.5 shadow-lg backdrop-blur-sm transition-all hover:scale-105"
-              title="Click to view full picture in HD zoom"
-            >
-              <Maximize2 className="w-3.5 h-3.5 text-amber-400" />
-              <span>Expand Picture</span>
-            </button>
+            <span className="text-xs font-medium text-slate-500">
+              Ali Town, Notak · <strong className="text-slate-800">educarehelpdesk@gmail.com</strong>
+            </span>
+          </div>
+
+          <div className="relative rounded-2xl overflow-hidden border-2 border-slate-200 bg-slate-950 group shadow-md">
+            <img
+              src={currentPoster.src}
+              alt={currentPoster.alt}
+              className={`w-full h-auto mx-auto transition-transform duration-300 group-hover:scale-[1.01] ${
+                activePoster === 'infographic'
+                  ? 'max-h-[560px] object-contain bg-white'
+                  : 'max-h-[520px] object-cover'
+              }`}
+              referrerPolicy="no-referrer"
+            />
+
+            {/* Quick Overlay Action Bar */}
+            <div className="absolute bottom-3 right-3 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setIsImageModalOpen(true)}
+                className="min-h-[40px] bg-slate-900/90 hover:bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-700 flex items-center gap-1.5 shadow-lg backdrop-blur-sm transition-all hover:scale-105 cursor-pointer"
+                title="Click to view full picture in HD zoom"
+              >
+                <Maximize2 className="w-3.5 h-3.5 text-amber-400" />
+                <span>Expand Picture</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -333,15 +386,15 @@ export const WebsiteDescriptionCard: React.FC<WebsiteDescriptionCardProps> = ({
 
             <div className="rounded-2xl overflow-hidden bg-black flex items-center justify-center">
               <img
-                src="/educare-description.png"
-                alt="Educare Help Desk Full Website Description"
+                src={currentPoster.src}
+                alt={currentPoster.alt}
                 className="w-full h-auto max-h-[80vh] object-contain"
                 referrerPolicy="no-referrer"
               />
             </div>
 
             <div className="pt-3 px-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-300">
-              <span>Helpline: <strong>03451291610</strong> • Official Channel: Educare Help Desk</span>
+              <span>Helpline: <strong>03451291610</strong> · Email: <strong>educarehelpdesk@gmail.com</strong></span>
               <div className="flex items-center gap-2">
                 <a
                   href={`tel:${HELPDESK_PHONE}`}

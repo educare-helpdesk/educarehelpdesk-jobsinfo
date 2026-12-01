@@ -168,7 +168,7 @@ export const QuickGuidanceForm: React.FC = () => {
                 value={formData.studentName}
                 onChange={(e) => setFormData((p) => ({ ...p, studentName: e.target.value }))}
                 placeholder="e.g. Muhammad Aamir"
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
               />
             </div>
 
@@ -180,7 +180,7 @@ export const QuickGuidanceForm: React.FC = () => {
                 value={formData.phone}
                 onChange={(e) => setFormData((p) => ({ ...p, phone: e.target.value }))}
                 placeholder="03XX-XXXXXXX"
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
               />
             </div>
 
@@ -189,7 +189,7 @@ export const QuickGuidanceForm: React.FC = () => {
               <select
                 value={formData.programLevel}
                 onChange={(e) => setFormData((p) => ({ ...p, programLevel: e.target.value as ProgramLevel }))}
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
               >
                 <option value="General Inquiry">General Inquiry</option>
                 <option value="Matric">Matric</option>
@@ -210,7 +210,7 @@ export const QuickGuidanceForm: React.FC = () => {
                 value={formData.courseCode}
                 onChange={(e) => setFormData((p) => ({ ...p, courseCode: e.target.value }))}
                 placeholder="e.g. 8601, 1423"
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
               />
             </div>
           </div>
@@ -222,7 +222,7 @@ export const QuickGuidanceForm: React.FC = () => {
               value={formData.message}
               onChange={(e) => setFormData((p) => ({ ...p, message: e.target.value }))}
               placeholder="Write your question about admission, solved assignments, datesheet, or fees..."
-              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
             />
           </div>
 

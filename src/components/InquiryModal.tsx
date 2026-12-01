@@ -100,11 +100,11 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
         {/* Header */}
         <div className="bg-emerald-950 text-white p-3.5 sm:p-4 flex items-center justify-between border-b border-emerald-900 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="h-10 w-10 rounded-xl bg-white border border-amber-400 p-0.5 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+            <div className="h-10 w-10 rounded-full bg-white border border-amber-400 p-0.5 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
               <img
-                src="/edu.png"
-                alt="Educare Help Desk"
-                className="w-full h-full object-contain"
+                src="/assets/aistudio/Educare_Help_Desk_Education_Badge_1852c3bc.png"
+                alt="Educare Help Desk Official Badge"
+                className="w-full h-full object-contain rounded-full"
                 referrerPolicy="no-referrer"
               />
             </div>

@@ -22,6 +22,7 @@ import { QuickExamTipsCarousel } from './QuickExamTipsCarousel';
 import { StudentQuickStats } from './StudentQuickStats';
 import { WebsiteDescriptionCard } from './WebsiteDescriptionCard';
 import { QuickGuidanceForm } from './QuickGuidanceForm';
+import { VisualLearningGallery } from './VisualLearningGallery';
 
 interface ProgramsGridProps {
   onSelectProgramForAi: (level: ProgramLevel, code?: string) => void;
@@ -228,7 +229,7 @@ export const ProgramsGrid: React.FC<ProgramsGridProps> = ({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search program, degree, or course code (e.g. 8601)..."
                 aria-label="Search AIOU programs and course codes"
-                className="w-full pl-10 pr-8 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full pl-10 pr-8 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
               />
               {searchQuery && (
                 <button
@@ -252,7 +253,7 @@ export const ProgramsGrid: React.FC<ProgramsGridProps> = ({
                   id="program-duration-filter"
                   value={durationFilter}
                   onChange={(e) => setDurationFilter(e.target.value as DurationFilter)}
-                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600"
                 >
                   <option value="all">Duration: All Semesters</option>
                   <option value="short">Short (1–2 Semesters)</option>
@@ -273,7 +274,7 @@ export const ProgramsGrid: React.FC<ProgramsGridProps> = ({
                   id="program-sort-select"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
-                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600"
                 >
                   <option value="recommended">Sort: Recommended</option>
                   <option value="fee-asc">Fee: Low to High</option>
@@ -490,13 +491,16 @@ export const ProgramsGrid: React.FC<ProgramsGridProps> = ({
         setActiveTab={setActiveTab}
       />
 
-      {/* 4. Interactive Quick Exam Tips Carousel */}
+      {/* 4. Visual Study Posters, Keyboard Chart & Campus Gallery */}
+      <VisualLearningGallery onNavigateTab={setActiveTab} />
+
+      {/* 5. Interactive Quick Exam Tips Carousel */}
       <QuickExamTipsCarousel onNavigateTab={setActiveTab} onOpenInquiry={onOpenInquiry} />
 
-      {/* 5. Inline Forms & Contact Widget */}
+      {/* 6. Inline Forms & Contact Widget */}
       <QuickGuidanceForm />
 
-      {/* 6. Official Educare Mission & Service Pillars */}
+      {/* 7. Official Educare Mission & Service Pillars */}
       <WebsiteDescriptionCard onOpenInquiry={() => onOpenInquiry()} onNavigateTab={setActiveTab} />
 
       {/* Program Quick-View Modal / Pop-up */}

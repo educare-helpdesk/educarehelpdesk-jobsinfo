@@ -377,21 +377,21 @@ export const Header: React.FC<HeaderProps> = ({
       <NewsTicker onSelectTab={handleSelectTab} />
 
       {/* Main 3-Zone Top Bar */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-[70px] flex items-center justify-between gap-3 sm:gap-4 lg:gap-8">
         {/* Zone 1: Single Clean Brand Lockup */}
         <button
           onClick={() => handleSelectTab('programs')}
-          className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer group"
+          className="flex items-center gap-2 sm:gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer group min-h-[44px]"
         >
-          <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-white border border-amber-400 p-0.5 shrink-0 overflow-hidden shadow-2xs group-hover:scale-105 transition-transform">
+          <div className="h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-white border border-amber-400 p-0.5 shrink-0 overflow-hidden shadow-2xs group-hover:scale-105 transition-transform">
             <img
-              src="/edu.png"
-              alt="Educare Help Desk Logo"
-              className="w-full h-full object-contain"
+              src="/assets/aistudio/Educare_Help_Desk_Education_Badge_1852c3bc.png"
+              alt="Educare Help Desk Official Badge"
+              className="w-full h-full object-contain rounded-full"
               referrerPolicy="no-referrer"
             />
           </div>
-          <span className="text-lg sm:text-xl font-extrabold font-serif tracking-tight text-slate-950 whitespace-nowrap shrink-0">
+          <span className="text-base sm:text-xl font-extrabold font-serif tracking-tight text-slate-950 whitespace-nowrap shrink-0">
             Educare Help Desk
           </span>
         </button>
@@ -598,11 +598,11 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Drawer Top Header */}
             <div className="bg-emerald-950 text-white p-4 flex items-center justify-between border-b border-emerald-900 shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="h-9 w-9 rounded-xl bg-white border border-amber-400 p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
+                <div className="h-10 w-10 rounded-full bg-white border border-amber-400 p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
                   <img
-                    src="/edu.png"
-                    alt="Educare Help Desk"
-                    className="w-full h-full object-contain"
+                    src="/assets/aistudio/Educare_Help_Desk_Education_Badge_1852c3bc.png"
+                    alt="Educare Help Desk Official Crest"
+                    className="w-full h-full object-contain rounded-full"
                     referrerPolicy="no-referrer"
                   />
                 </div>
@@ -630,7 +630,7 @@ export const Header: React.FC<HeaderProps> = ({
                   value={drawerSearch}
                   onChange={(e) => setDrawerSearch(e.target.value)}
                   placeholder="Search forms, calendar, AI solver..."
-                  className="w-full pl-9 pr-8 py-2.5 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  className="w-full pl-9 pr-8 py-2.5 bg-white border border-slate-300 rounded-xl text-base sm:text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
                 />
                 {drawerSearch && (
                   <button

@@ -36,7 +36,10 @@ import {
   Trash2,
   Sparkles,
   Layers,
-  ArrowRight
+  ArrowRight,
+  Maximize2,
+  Download,
+  X
 } from 'lucide-react';
 
 interface TypingPortalProps {
@@ -45,6 +48,7 @@ interface TypingPortalProps {
 
 export const TypingPortal: React.FC<TypingPortalProps> = ({ onNavigateTab }) => {
   const [activeTab, setActiveTab] = useState<'test' | 'notes' | 'benchmarks' | 'history'>('test');
+  const [chartZoom, setChartZoom] = useState<{ src: string; title: string; alt: string } | null>(null);
 
   // Test Configuration
   const [selectedPassageId, setSelectedPassageId] = useState<string>(TYPING_PASSAGES[0].id);
@@ -104,6 +108,15 @@ export const TypingPortal: React.FC<TypingPortalProps> = ({ onNavigateTab }) => 
       // Audio playback safely ignored if blocked by browser policy
     }
   };
+
+  useEffect(() => {
+    if (!chartZoom) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setChartZoom(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [chartZoom]);
 
   // Timer Lifecycle
   useEffect(() => {
@@ -381,13 +394,13 @@ export const TypingPortal: React.FC<TypingPortalProps> = ({ onNavigateTab }) => 
                   <Clock className="w-3.5 h-3.5 text-emerald-700" />
                   Select Test Duration:
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {[60, 120, 180, 300].map((sec) => (
                     <button
                       key={sec}
                       onClick={() => handleChangeDuration(sec)}
                       disabled={testStatus === 'running'}
-                      className={`px-3.5 py-1.5 rounded-xl font-extrabold text-xs transition-all border ${
+                      className={`min-h-[38px] px-3.5 py-1.5 rounded-xl font-extrabold text-xs transition-all border cursor-pointer ${
                         testDuration === sec
                           ? 'bg-slate-900 text-amber-300 border-slate-950 shadow-xs'
                           : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200 disabled:opacity-50'
@@ -399,11 +412,26 @@ export const TypingPortal: React.FC<TypingPortalProps> = ({ onNavigateTab }) => 
                 </div>
               </div>
 
-              {/* Sound & Reset Actions */}
-              <div className="flex items-center gap-2">
+              {/* Sound, Keyboard Chart & Reset Actions */}
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setChartZoom({
+                      src: '/assets/aistudio/841488211_1810491290289103_212727581198651070_n_983d3445.jpg',
+                      title: 'Computer Keyboard All Keys and Symbol Names Chart',
+                      alt: 'Computer Keyboard All Keys and Symbol Names Reference Chart',
+                    })
+                  }
+                  className="min-h-[38px] px-3 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-900 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Keyboard className="w-4 h-4 text-blue-700" />
+                  <span>All Keys Chart</span>
+                </button>
+
                 <button
                   onClick={() => setSoundEnabled(!soundEnabled)}
-                  className={`p-2.5 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 ${
+                  className={`min-h-[38px] p-2.5 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                     soundEnabled
                       ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
                       : 'bg-slate-100 text-slate-600 border-slate-200'
@@ -416,7 +444,7 @@ export const TypingPortal: React.FC<TypingPortalProps> = ({ onNavigateTab }) => 
 
                 <button
                   onClick={handleResetTest}
-                  className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold px-3.5 py-2.5 rounded-xl text-xs border border-slate-300 transition-all flex items-center gap-1.5"
+                  className="min-h-[38px] bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold px-3.5 py-2.5 rounded-xl text-xs border border-slate-300 transition-all flex items-center gap-1.5 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Restart / New</span>
@@ -617,10 +645,9 @@ export const TypingPortal: React.FC<TypingPortalProps> = ({ onNavigateTab }) => 
                 value={userInput}
                 onChange={handleInputChange}
                 disabled={testStatus === 'finished'}
-                placeholder="Click here and begin typing to immediately start the speed test..."
-                className="w-full bg-slate-900 text-amber-200 font-mono text-sm sm:text-base p-4 rounded-2xl border-2 border-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/30 shadow-inner resize-none disabled:opacity-50"
+                placeholder="Tap or click here and begin typing to immediately start the speed test..."
+                className="w-full bg-slate-900 text-amber-200 font-mono text-base p-4 rounded-2xl border-2 border-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/30 shadow-inner resize-none disabled:opacity-50"
                 rows={3}
-                autoFocus
               />
             </div>
           </div>
@@ -756,6 +783,134 @@ export const TypingPortal: React.FC<TypingPortalProps> = ({ onNavigateTab }) => 
               <p className="text-xs text-slate-300 font-medium max-w-lg mx-auto leading-relaxed">
                 Notice: Left Index rests on <strong className="text-amber-300 font-mono">F</strong> and Right Index rests on <strong className="text-amber-300 font-mono">J</strong>. Both thumbs control the Spacebar.
               </p>
+            </div>
+          </div>
+
+          {/* Official Typing Poster & Full Keyboard Keys Visual Charts */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Poster 1: Learn English Typing */}
+            <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+              <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between gap-2">
+                <div>
+                  <span className="text-[11px] font-bold text-emerald-700 block">
+                    Educare Help Desk · Ali Town, Notak
+                  </span>
+                  <h3 className="text-base sm:text-lg font-extrabold text-slate-950 font-serif">
+                    Learn English Typing: Accuracy First, Speed Second!
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setChartZoom({
+                      src: '/assets/aistudio/Typing_50544fa0.png',
+                      title: 'Learn English Typing: Accuracy First, Speed Second!',
+                      alt: 'Educare Help Desk Learn English Typing poster with 3 typing tips and finger map',
+                    })
+                  }
+                  className="min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                >
+                  <Maximize2 className="w-3.5 h-3.5 text-emerald-700" />
+                  <span>Zoom HD</span>
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setChartZoom({
+                    src: '/assets/aistudio/Typing_50544fa0.png',
+                    title: 'Learn English Typing: Accuracy First, Speed Second!',
+                    alt: 'Educare Help Desk Learn English Typing poster with 3 typing tips and finger map',
+                  })
+                }
+                className="bg-slate-50 p-3 cursor-zoom-in"
+              >
+                <img
+                  src="/assets/aistudio/Typing_50544fa0.png"
+                  alt="Educare Help Desk Learn English Typing poster showing 3 tips and finger map"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto max-h-[420px] object-contain rounded-xl mx-auto"
+                />
+              </button>
+              <div className="p-4 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="text-slate-600 font-medium">
+                  Today&apos;s Challenge Sentence Ready
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsCustomPassage(true);
+                    setCustomText(
+                      'Practice makes progress, and every day is a new opportunity to learn. Keep your fingers on the Home Row keys ASDF JKL; and focus on accuracy first, then gradually build speed.'
+                    );
+                    setActiveTab('test');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="min-h-[38px] px-3.5 py-1.5 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-xl inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <span>Load Poster Challenge</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Poster 2: Computer Keyboard All Keys and Symbol Names */}
+            <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+              <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between gap-2">
+                <div>
+                  <span className="text-[11px] font-bold text-blue-700 block">
+                    Windows PC &amp; MS Office Keyboard Guide
+                  </span>
+                  <h3 className="text-base sm:text-lg font-extrabold text-slate-950 font-serif">
+                    Computer Keyboard All Keys &amp; Symbol Names
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setChartZoom({
+                      src: '/assets/aistudio/841488211_1810491290289103_212727581198651070_n_983d3445.jpg',
+                      title: 'Computer Keyboard All Keys and Symbol Names Chart',
+                      alt: 'Complete diagram of Windows keyboard keys, F1-F12 shortcuts, and symbol names',
+                    })
+                  }
+                  className="min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                >
+                  <Maximize2 className="w-3.5 h-3.5 text-blue-700" />
+                  <span>Zoom HD</span>
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setChartZoom({
+                    src: '/assets/aistudio/841488211_1810491290289103_212727581198651070_n_983d3445.jpg',
+                    title: 'Computer Keyboard All Keys and Symbol Names Chart',
+                    alt: 'Complete diagram of Windows keyboard keys, F1-F12 shortcuts, and symbol names',
+                  })
+                }
+                className="bg-slate-50 p-3 cursor-zoom-in"
+              >
+                <img
+                  src="/assets/aistudio/841488211_1810491290289103_212727581198651070_n_983d3445.jpg"
+                  alt="Computer Keyboard All Keys and Symbol Names Reference Chart"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto max-h-[420px] object-contain rounded-xl mx-auto"
+                />
+              </button>
+              <div className="p-4 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="text-slate-600 font-medium">
+                  Includes F1–F12, Special Keys &amp; Punctuation Symbols
+                </span>
+                <a
+                  href="/assets/aistudio/841488211_1810491290289103_212727581198651070_n_983d3445.jpg"
+                  download
+                  className="min-h-[38px] px-3.5 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold rounded-xl inline-flex items-center gap-1.5 border border-amber-500"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download Chart</span>
+                </a>
+              </div>
             </div>
           </div>
 
@@ -982,6 +1137,54 @@ export const TypingPortal: React.FC<TypingPortalProps> = ({ onNavigateTab }) => 
               </div>
             </div>
           )}
+        </div>
+      )}
+
+      {/* HD Visual Reference Zoom Modal */}
+      {chartZoom && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={chartZoom.title}
+          className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xs flex items-center justify-center p-2 sm:p-6"
+          onClick={() => setChartZoom(null)}
+        >
+          <div
+            className="bg-slate-900 border border-slate-700 rounded-3xl max-w-5xl w-full max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-3 text-white">
+              <h3 className="text-sm sm:text-base font-extrabold font-serif truncate">
+                {chartZoom.title}
+              </h3>
+              <div className="flex items-center gap-2 shrink-0">
+                <a
+                  href={chartZoom.src}
+                  download
+                  className="min-h-[40px] px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl font-extrabold text-xs inline-flex items-center gap-1.5"
+                >
+                  <Download className="w-4 h-4" />
+                  <span className="hidden sm:inline">Save Chart</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setChartZoom(null)}
+                  className="min-h-[40px] min-w-[40px] bg-slate-800 hover:bg-slate-700 text-white rounded-xl flex items-center justify-center cursor-pointer"
+                  aria-label="Close chart preview"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+            <div className="flex-1 bg-slate-950 p-2 sm:p-4 overflow-auto flex items-center justify-center">
+              <img
+                src={chartZoom.src}
+                alt={chartZoom.alt}
+                referrerPolicy="no-referrer"
+                className="max-w-full max-h-[75dvh] w-auto h-auto object-contain rounded-xl"
+              />
+            </div>
+          </div>
         </div>
       )}
     </div>

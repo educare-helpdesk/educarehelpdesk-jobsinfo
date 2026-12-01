@@ -15,23 +15,23 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
       <div className="bg-emerald-950 border-b border-emerald-900/60 py-4 px-4">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <div className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-xl bg-white border border-amber-400 p-0.5 shrink-0 overflow-hidden">
+            <div className="h-10 w-10 rounded-full bg-white border border-amber-400 p-0.5 shrink-0 overflow-hidden">
               <img
-                src="/edu.png"
-                alt="eduCARE HELP DESK"
-                className="w-full h-full object-contain"
+                src="/assets/aistudio/Educare_Help_Desk_Education_Badge_1852c3bc.png"
+                alt="Educare Help Desk Official Badge"
+                className="w-full h-full object-contain rounded-full"
                 referrerPolicy="no-referrer"
               />
             </div>
             <span className="font-bold text-slate-100 text-sm">
-              Educare Help Desk • Allama Iqbal Open University (AIOU) Support Portal
+              Educare Help Desk · Allama Iqbal Open University &amp; Career Support Portal
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
             <a
               href={`tel:${HELPDESK_PHONE}`}
-              className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 text-xs transition-colors"
+              className="min-h-[40px] bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-3.5 py-2 rounded-lg flex items-center gap-1.5 text-xs transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-slate-950" />
               <span>Call: {HELPDESK_PHONE}</span>
@@ -41,7 +41,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-emerald-700 hover:bg-emerald-600 text-white font-bold px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 text-xs transition-colors"
+              className="min-h-[40px] bg-emerald-700 hover:bg-emerald-600 text-white font-bold px-3.5 py-2 rounded-lg flex items-center gap-1.5 text-xs transition-colors"
             >
               <MessageCircle className="w-3.5 h-3.5 text-emerald-300" />
               <span>WhatsApp Chat</span>
@@ -53,19 +53,20 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
       {/* Main Footer Links */}
       <div className="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-4 gap-6">
         <div className="space-y-3 md:col-span-1">
-          <div className="rounded-2xl overflow-hidden bg-white p-1.5 border border-amber-400/60 shadow-md">
+          <div className="rounded-2xl overflow-hidden bg-white p-3 border border-amber-400/60 shadow-md flex items-center justify-center max-w-[200px]">
             <img
-              src="/edu.png"
-              alt="eduCARE HELP DESK 24/7 Helpline 03451291610"
-              className="w-full h-auto object-contain rounded-lg"
+              src="/assets/aistudio/Educare_Help_Desk_Education_Badge_1852c3bc.png"
+              alt="Educare Help Desk Official Crest Emblem"
+              className="w-32 h-32 object-contain"
               referrerPolicy="no-referrer"
             />
           </div>
           <p className="text-slate-400 leading-relaxed text-[11px]">
-            Comprehensive student support service for Allama Iqbal Open University learners across Pakistan and overseas. Assisting Matric, FA, BA, BS, B.Ed, Master, M.Phil, and Ph.D. students.
+            Comprehensive student support &amp; practical skills training center (Ali Town, Notak &amp; online) for AIOU, BISE Sargodha, Spoken English, Typing &amp; CV preparation.
           </p>
-          <div className="font-bold text-amber-300 text-xs">
-            Helpline: {HELPDESK_PHONE}
+          <div className="font-bold text-amber-300 text-xs space-y-0.5">
+            <div>Helpline: {HELPDESK_PHONE}</div>
+            <div className="text-emerald-300 font-medium">educarehelpdesk@gmail.com</div>
           </div>
         </div>
 
