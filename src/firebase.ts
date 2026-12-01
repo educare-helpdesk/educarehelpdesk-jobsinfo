@@ -1,12 +1,40 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
-import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
+import {
+  initializeFirestore,
+  getFirestore,
+  memoryLocalCache,
+  doc,
+  getDocFromServer,
+  Firestore,
+} from 'firebase/firestore';
 import firebaseConfig from '../firebase-applet-config.json';
 
 export const OWNER_EMAIL = 'knusrat28@gmail.com';
 
 const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+
+function createFirestoreInstance(): Firestore {
+  try {
+    const isBrowser = typeof window !== 'undefined';
+    return initializeFirestore(
+      app,
+      isBrowser
+        ? {
+            experimentalForceLongPolling: true,
+            localCache: memoryLocalCache(),
+          }
+        : {
+            localCache: memoryLocalCache(),
+          },
+      firebaseConfig.firestoreDatabaseId
+    );
+  } catch {
+    return getFirestore(app, firebaseConfig.firestoreDatabaseId);
+  }
+}
+
+export const db: Firestore = createFirestoreInstance();
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
@@ -64,11 +92,30 @@ export function handleFirestoreError(
 }
 
 async function testConnection() {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return;
+  }
+
+  const probe = () => getDocFromServer(doc(db, 'test', 'connection'));
+
   try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
+    await probe();
+  } catch (firstError) {
+    const msg = firstError instanceof Error ? firstError.message : String(firstError);
+    if (msg.includes('the client is offline') || msg.includes('unavailable')) {
+      // Retry once after brief delay before surfacing any configuration warning
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      try {
+        await probe();
+        return;
+      } catch (retryError) {
+        const retryMsg = retryError instanceof Error ? retryError.message : String(retryError);
+        if (retryMsg.includes('the client is offline')) {
+          console.warn(
+            'Firestore connectivity check could not reach backend right now; operating until connection stabilizes.'
+          );
+        }
+      }
     }
   }
 }

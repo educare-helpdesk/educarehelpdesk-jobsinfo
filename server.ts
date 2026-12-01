@@ -13,6 +13,44 @@ const PORT = 3000;
 
 app.use(express.json());
 
+// Security Guard: Never serve server source files, seed ledger data, compiled server bundles, sourcemaps, or sensitive configs over HTTP
+app.use((req, res, next) => {
+  let decoded = req.path || "";
+  try {
+    decoded = decodeURIComponent(decoded);
+  } catch {
+    return res.status(400).send("Bad Request");
+  }
+  const normalized = path.posix.normalize(decoded).toLowerCase();
+  const fullUrlLower = (req.originalUrl || "").toLowerCase();
+
+  const isSensitiveTarget =
+    normalized === "/server.ts" ||
+    normalized === "/server.cjs" ||
+    normalized === "/server.cjs.map" ||
+    normalized.startsWith("/src/server") ||
+    normalized.startsWith("/server/") ||
+    normalized.endsWith(".map") ||
+    normalized.includes("studentseeddata") ||
+    normalized.includes("/.env") ||
+    normalized.includes("/.git") ||
+    normalized === "/firestore.rules" ||
+    normalized === "/firebase-blueprint.json" ||
+    normalized === "/firebase-applet-config.json" ||
+    normalized === "/package.json" ||
+    normalized === "/package-lock.json" ||
+    normalized === "/tsconfig.json" ||
+    fullUrlLower.includes("studentseeddata") ||
+    fullUrlLower.includes("/server.ts") ||
+    fullUrlLower.includes("/server.cjs") ||
+    fullUrlLower.includes("/src/server");
+
+  if (isSensitiveTarget) {
+    return res.status(404).send("Not Found");
+  }
+  next();
+});
+
 // Initialize Gemini Client
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
@@ -132,6 +170,7 @@ app.get("/api/owner/student-sheet-seed", async (req, res) => {
       return res.status(403).json({ error: "Forbidden: Only the verified portal owner may access student ledger records." });
     }
 
+    res.setHeader("Cache-Control", "no-store, private");
     return res.json({
       success: true,
       ownerEmail: user.email,

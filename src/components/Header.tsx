@@ -64,6 +64,16 @@ export const PORTAL_NAV_ITEMS: PortalNavItem[] = [
     desc: 'Browse degree catalogs, eligibility criteria & semester courses',
   },
   {
+    id: 'student-sheet',
+    label: 'Students Detail Sheet (Owner Login)',
+    shortLabel: 'Students Sheet',
+    icon: FileSpreadsheet,
+    iconBg: 'bg-emerald-900 text-amber-300',
+    menuGroup: 'portals',
+    tag: 'Owner Only',
+    desc: 'Owner-locked AIOU student ledger, live formulas & Excel/PDF/JPG exports',
+  },
+  {
     id: 'bise-sargodha',
     label: 'BISE Sargodha (Matric / Inter)',
     shortLabel: 'BISE Sargodha',
@@ -248,16 +258,6 @@ export const PORTAL_NAV_ITEMS: PortalNavItem[] = [
     desc: 'Mission overview, services showcase & student support charter',
   },
   {
-    id: 'student-sheet',
-    label: 'Students Detail Sheet',
-    shortLabel: 'Students Sheet',
-    icon: FileSpreadsheet,
-    iconBg: 'bg-emerald-900 text-amber-300',
-    menuGroup: 'portals',
-    tag: 'Owner Only',
-    desc: 'Owner-locked AIOU student ledger, live formulas & Excel/PDF/JPG exports',
-  },
-  {
     id: 'contact',
     label: 'Contact & Helpline Desk',
     shortLabel: 'Contact',
@@ -429,11 +429,26 @@ export const Header: React.FC<HeaderProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: Single Primary Action (Desktop) + Mobile Menu Button */}
+        {/* Zone 3: Owner Sheet Login + Inquire CTA + Mobile Menu Button */}
         <div className="flex items-center gap-2 shrink-0">
           <button
+            type="button"
+            onClick={() => handleSelectTab('student-sheet')}
+            className={`min-h-[42px] px-2.5 sm:px-3.5 py-2 rounded-xl font-bold text-xs inline-flex items-center gap-1.5 border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              activeTab === 'student-sheet'
+                ? 'bg-emerald-900 text-amber-300 border-emerald-950 shadow-2xs'
+                : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border-emerald-200'
+            }`}
+            title="Open Students Detail AIOU Sheet & Owner Google Login"
+          >
+            <FileSpreadsheet className="w-4 h-4 text-emerald-700 shrink-0" />
+            <span className="hidden sm:inline">Owner Sheet</span>
+            <span className="sm:hidden">Sheet</span>
+          </button>
+
+          <button
             onClick={onOpenInquiry}
-            className="hidden sm:inline-flex min-h-[40px] px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl border border-amber-500 shadow-2xs transition-colors items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden sm:inline-flex min-h-[42px] px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl border border-amber-500 shadow-2xs transition-colors items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>Inquire Now</span>
           </button>

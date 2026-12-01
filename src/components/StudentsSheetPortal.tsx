@@ -146,6 +146,7 @@ export const StudentsSheetPortal: React.FC = () => {
   const [seeding, setSeeding] = useState<boolean>(false);
   const [syncNotice, setSyncNotice] = useState<string>('');
   const [saveBanner, setSaveBanner] = useState<string>('');
+  const [boundaryError, setBoundaryError] = useState<Error | null>(null);
 
   // Filtering & Display State
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -188,6 +189,13 @@ export const StudentsSheetPortal: React.FC = () => {
   useEffect(() => {
     if (!authReady || !authUser || !isVerifiedOwner) {
       setRecords([]);
+      setEditingModalRecord(null);
+      setIsCreatingNew(false);
+      setDeleteConfirmId(null);
+      setShowPasswords(false);
+      setSearchQuery('');
+      Object.keys(saveTimersRef.current).forEach((k) => clearTimeout(saveTimersRef.current[k]));
+      saveTimersRef.current = {};
       return;
     }
 
@@ -257,8 +265,18 @@ export const StudentsSheetPortal: React.FC = () => {
         }
       },
       (error) => {
+        if (!isMounted) return;
         setLoadingRecords(false);
-        handleFirestoreError(error, OperationType.LIST, 'student_records');
+        const msg = error instanceof Error ? error.message : String(error);
+        if (msg.includes('offline') || msg.includes('unavailable')) {
+          setSyncNotice('Database connection is temporarily unavailable. Check your internet connection and click Retry.');
+          return;
+        }
+        try {
+          handleFirestoreError(error, OperationType.LIST, 'student_records');
+        } catch (wrapped) {
+          setBoundaryError(wrapped instanceof Error ? wrapped : new Error(String(wrapped)));
+        }
       }
     );
 
@@ -342,6 +360,14 @@ export const StudentsSheetPortal: React.FC = () => {
 
   const handleSignOut = async () => {
     autoSeedAttemptedRef.current = false;
+    setRecords([]);
+    setEditingModalRecord(null);
+    setIsCreatingNew(false);
+    setDeleteConfirmId(null);
+    setShowPasswords(false);
+    setSearchQuery('');
+    Object.keys(saveTimersRef.current).forEach((k) => clearTimeout(saveTimersRef.current[k]));
+    saveTimersRef.current = {};
     await signOut(auth);
   };
 
@@ -356,7 +382,16 @@ export const StudentsSheetPortal: React.FC = () => {
       });
       showTempSaved(`Saved Row #${clean.srNo} (${clean.studentName})`);
     } catch (err) {
-      handleFirestoreError(err, OperationType.UPDATE, path);
+      const msg = err instanceof Error ? err.message : String(err);
+      if (msg.includes('offline') || msg.includes('unavailable')) {
+        setSyncNotice('Changes queued or paused while offline. Reconnect and verify Row #' + record.srNo + '.');
+        return;
+      }
+      try {
+        handleFirestoreError(err, OperationType.UPDATE, path);
+      } catch (wrapped) {
+        setSyncNotice(wrapped instanceof Error ? wrapped.message : 'Unable to save row update.');
+      }
     }
   };
 
@@ -502,6 +537,10 @@ export const StudentsSheetPortal: React.FC = () => {
 
   const allSummary = useMemo(() => computeSheetSummary(records), [records]);
   const viewSummary = useMemo(() => computeSheetSummary(filteredRecords), [filteredRecords]);
+
+  if (boundaryError) {
+    throw boundaryError;
+  }
 
   // 1. Auth Loading Screen
   if (!authReady) {
