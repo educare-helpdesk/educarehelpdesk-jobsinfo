@@ -88,6 +88,16 @@ export const PORTAL_NAV_ITEMS: PortalNavItem[] = [
     desc: 'Sargodha Board 9th, 10th, 11th & 12th schedules, fees & QR challans',
   },
   {
+    id: 'paper-maker',
+    label: 'Punjab Boards Paper Maker (9th–12th)',
+    shortLabel: 'Paper Maker',
+    icon: Printer,
+    iconBg: 'bg-emerald-700 text-amber-300',
+    menuGroup: 'study-tools',
+    tag: 'All 9 Boards',
+    desc: 'Create 9th, 10th, 11th & 12th Punjab Board question papers (MCQs, Short, Long, Practical) + Word/PDF',
+  },
+  {
     id: 'academic-calendar',
     label: 'Academic Calendar (2026–2027)',
     shortLabel: 'Academic Calendar',

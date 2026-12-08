@@ -1089,6 +1089,104 @@ function generateFallbackEnglishFeedback(sentence: string, topic?: string) {
   };
 }
 
+// Punjab Boards (9th, 10th, 11th, 12th) Question Paper AI Generator Endpoint
+app.post("/api/ai/generate-paper", async (req, res) => {
+  const {
+    boardName = "BISE Sargodha",
+    classLevel = "9th",
+    subject = "Physics",
+    paperType = "full-board",
+    medium = "English Medium",
+    syllabusScope = "Full Prescribed Punjab Curriculum",
+    difficulty = "Board Standard (PBCC + SLO)",
+    mcqCount = 12,
+    shortGroupsCount = 3,
+    longQuestionsCount = 3,
+  } = req.body || {};
+
+  if (!subject || !classLevel) {
+    return res.status(400).json({ error: "Class and Subject are required to generate a paper." });
+  }
+
+  try {
+    const isUrduMedium =
+      String(medium).toLowerCase().includes("urdu") ||
+      String(subject).toLowerCase().includes("urdu") ||
+      String(subject).toLowerCase().includes("islamiat") ||
+      String(subject).toLowerCase().includes("tarjuma");
+
+    const systemInstruction = `You are a Senior Punjab Boards Committee of Chairmen (PBCC) Paper Setter and Curriculum Specialist for Punjab Textbook Board (PCTB) exams (${boardName}, classes 9th, 10th, 11th, and 12th).
+Generate an authentic, exam-accurate Punjab Board question paper in strictly valid JSON matching the requested schema.
+Guidelines:
+1. Respect exact Punjab Textbook Board syllabus for Class ${classLevel} ${subject} (${syllabusScope}).
+2. Difficulty / Style: ${difficulty}. Paper Type: ${paperType}.
+3. Language / Medium: ${isUrduMedium ? "Write questions and options in crisp, grammatically accurate Urdu script (or bilingual Urdu/English for scientific terms if helpful)." : "Write in clear, formal Pakistani board English."}
+4. Return ONLY valid JSON with:
+   - "mcqs": array of ${Math.min(Math.max(Number(mcqCount) || 0, 0), 25)} items, each: { "question": string, "options": [string, string, string, string], "correctIndex": 0|1|2|3, "chapter": string }
+   - "shortGroups": array of ${Math.min(Math.max(Number(shortGroupsCount) || 0, 0), 3)} groups (Q.2, Q.3, Q.4), each: { "questionNumber": string, "instruction": string, "attemptCount": number, "marksPerQuestion": 2, "questions": array of 6 to 8 items { "text": string, "answerHint": string } }
+   - "longQuestions": array of ${Math.min(Math.max(Number(longQuestionsCount) || 0, 0), 5)} items (Q.5, Q.6, Q.7...), each: { "questionNumber": string, "partA": string, "partAMarks": number, "partB": string, "partBMarks": number }
+5. If paperType is "practical-viva", put lab experiment instructions, apparatus, observation table requirements, and viva questions in "longQuestions" and keep mcqs/shortGroups empty.`;
+
+    const userPrompt = `Create a ${boardName} ${classLevel} Class ${subject} question paper.
+- Paper Type: ${paperType}
+- Syllabus Covered: ${syllabusScope}
+- Medium: ${medium}
+- Difficulty: ${difficulty}
+- Required Counts: ${mcqCount} MCQs, ${shortGroupsCount} Short Question Groups, ${longQuestionsCount} Long/Essay Questions.
+Return ONLY valid JSON.`;
+
+    const response = await generateAiContentWithFallback({
+      contents: userPrompt,
+      config: {
+        systemInstruction,
+        responseMimeType: "application/json",
+        temperature: 0.45,
+      },
+    });
+
+    const jsonText = response.text || "{}";
+    let generated: any = null;
+    try {
+      generated = JSON.parse(jsonText);
+    } catch {
+      const match = jsonText.match(/\{[\s\S]*\}/);
+      if (match) {
+        try {
+          generated = JSON.parse(match[0]);
+        } catch {
+          generated = null;
+        }
+      }
+    }
+
+    if (!generated || (!Array.isArray(generated.mcqs) && !Array.isArray(generated.shortGroups) && !Array.isArray(generated.longQuestions))) {
+      return res.json({
+        success: false,
+        useCuratedBank: true,
+        message: "Loaded verified Punjab Board preset question bank.",
+      });
+    }
+
+    return res.json({
+      success: true,
+      data: generated,
+      isAiGenerated: true,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err: any) {
+    const isRateLimit = err?.status === 429 || err?.message?.includes("429") || err?.message?.includes("quota");
+    if (!isRateLimit) {
+      console.warn("Notice in /api/ai/generate-paper:", err?.message ? err.message.slice(0, 120) : err);
+    }
+    return res.json({
+      success: false,
+      useCuratedBank: true,
+      isQuotaNotice: isRateLimit,
+      message: "AI generator busy; loaded verified Punjab Board question bank instead.",
+    });
+  }
+});
+
 // Live AIOU News & Exam Alerts Endpoint via Gemini + Google Search Grounding
 app.get("/api/news/latest", async (req, res) => {
   // Return cached data if fresh

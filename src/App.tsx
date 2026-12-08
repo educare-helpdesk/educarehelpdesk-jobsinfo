@@ -19,6 +19,7 @@ import { TypingPortal } from './components/TypingPortal';
 import { SpokenEnglishPortal } from './components/SpokenEnglishPortal';
 import { WebsiteDescriptionCard } from './components/WebsiteDescriptionCard';
 import { StudentsSheetPortal } from './components/StudentsSheetPortal';
+import { PunjabPaperMaker } from './components/PunjabPaperMaker';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { InquiryModal } from './components/InquiryModal';
@@ -253,6 +254,12 @@ export default function App() {
               }}
             />
           </div>
+        )}
+
+        {activeTab === 'paper-maker' && (
+          <ErrorBoundary>
+            <PunjabPaperMaker />
+          </ErrorBoundary>
         )}
 
         {activeTab === 'student-sheet' && (
