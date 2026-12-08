@@ -20,15 +20,19 @@ import {
   PUNJAB_BOARDS_LIST,
   BOARD_CLASS_OPTIONS,
   PAPER_TYPE_OPTIONS,
+  SYLLABUS_MODE_OPTIONS,
   SUBJECTS_BY_CLASS,
   PunjabBoardName,
   BoardClassLevel,
   QuestionPaperType,
+  SyllabusMode,
   PaperMedium,
   GeneratedPaperData,
   McqItem,
   ShortQuestionGroup,
   LongQuestionItem,
+  getChaptersForSubject,
+  computeSyllabusScopeLabel,
   buildPresetBoardPaper,
 } from '../data/punjabPaperBank';
 import {
@@ -39,9 +43,27 @@ import {
   downloadPunjabPaperPDF,
 } from '../utils/punjabPaperExports';
 
-const STORAGE_KEY = 'educare_punjab_paper_draft_v1';
+const STORAGE_KEY = 'educare_punjab_paper_draft_v2';
 
 type WorkspaceTab = 'setup' | 'editor' | 'preview';
+
+function getDefaultChaptersForMode(
+  mode: SyllabusMode,
+  allChapters: string[]
+): string[] {
+  if (allChapters.length === 0) return [];
+  const half = Math.ceil(allChapters.length / 2);
+  if (mode === 'full-book') return [...allChapters];
+  if (mode === 'half-book-1') return allChapters.slice(0, half);
+  if (mode === 'half-book-2') return allChapters.slice(half);
+  if (mode === 'two-chapter') return allChapters.slice(0, Math.min(2, allChapters.length));
+  if (mode === 'chapter-wise') return [allChapters[0]];
+  if (mode === 'smart-syllabus') {
+    // Authentic ALP Smart Syllabus selects core representative chapters (~65%)
+    return allChapters.filter((_, idx) => idx % 3 !== 2);
+  }
+  return [];
+}
 
 export const PunjabPaperMaker: React.FC = () => {
   const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('setup');
@@ -51,12 +73,16 @@ export const PunjabPaperMaker: React.FC = () => {
   const [classLevel, setClassLevel] = useState<BoardClassLevel>('9th');
   const [subject, setSubject] = useState<string>('Physics');
   const [paperType, setPaperType] = useState<QuestionPaperType>('full-board');
-  const [medium, setMedium] = useState<PaperMedium>('English Medium');
+  const [syllabusMode, setSyllabusMode] = useState<SyllabusMode>('full-book');
+  const [selectedChapters, setSelectedChapters] = useState<string[]>(() =>
+    getChaptersForSubject('9th', 'Physics')
+  );
+  const [medium, setMedium] = useState<PaperMedium>('Both (Urdu & English)');
   const [instituteName, setInstituteName] = useState<string>(
     'Educare Help Desk Model Test Academy'
   );
   const [syllabusScope, setSyllabusScope] = useState<string>(
-    'Full Prescribed Punjab Curriculum (PBCC / PCTB)'
+    'Full Book (100% Complete PCTB Curriculum)'
   );
   const [groupShift, setGroupShift] = useState<
     'Group-I (Morning)' | 'Group-II (Evening)' | 'Test Series'
@@ -85,14 +111,17 @@ export const PunjabPaperMaker: React.FC = () => {
     } catch {
       // Ignore storage read errors
     }
+    const initChapters = getChaptersForSubject('9th', 'Physics');
     return buildPresetBoardPaper({
       boardName: 'BISE Sargodha',
       instituteName: 'Educare Help Desk Model Test Academy',
       classLevel: '9th',
       subject: 'Physics',
       paperType: 'full-board',
-      medium: 'English Medium',
-      syllabusScope: 'Full Prescribed Punjab Curriculum (PBCC / PCTB)',
+      syllabusMode: 'full-book',
+      selectedChapters: initChapters,
+      medium: 'Both (Urdu & English)',
+      syllabusScope: 'Full Book (100% Complete PCTB Curriculum)',
       groupShift: 'Group-I (Morning)',
     });
   });
@@ -111,47 +140,107 @@ export const PunjabPaperMaker: React.FC = () => {
 
   // Keep subject valid when switching class level
   const availableSubjects = useMemo(() => SUBJECTS_BY_CLASS[classLevel], [classLevel]);
+  const availableChapters = useMemo(
+    () => getChaptersForSubject(classLevel, subject),
+    [classLevel, subject]
+  );
+
+  const syncChaptersAndScope = (
+    nextClass: BoardClassLevel,
+    nextSubject: string,
+    nextMode: SyllabusMode
+  ) => {
+    const chList = getChaptersForSubject(nextClass, nextSubject);
+    const nextSel = getDefaultChaptersForMode(nextMode, chList);
+    setSelectedChapters(nextSel);
+    const nextLabel = computeSyllabusScopeLabel(nextMode, nextSel, syllabusScope);
+    setSyllabusScope(nextLabel);
+  };
 
   const handleClassChange = (nextClass: BoardClassLevel) => {
     setClassLevel(nextClass);
     const list = SUBJECTS_BY_CLASS[nextClass];
-    if (!list.includes(subject)) {
-      setSubject(list[0]);
+    const nextSubj = list.includes(subject) ? subject : list[0];
+    setSubject(nextSubj);
+    syncChaptersAndScope(nextClass, nextSubj, syllabusMode);
+  };
+
+  const handleSubjectChange = (nextSubj: string) => {
+    setSubject(nextSubj);
+    syncChaptersAndScope(classLevel, nextSubj, syllabusMode);
+  };
+
+  const handleSyllabusModeChange = (nextMode: SyllabusMode) => {
+    setSyllabusMode(nextMode);
+    if (nextMode === 'half-book-1' || nextMode === 'half-book-2') {
+      setPaperType('half-book');
+    } else if (nextMode === 'chapter-wise' || nextMode === 'two-chapter') {
+      setPaperType('chapter-test');
+    } else if (nextMode === 'full-book') {
+      setPaperType('full-board');
     }
+    syncChaptersAndScope(classLevel, subject, nextMode);
+  };
+
+  const toggleChapter = (chapterTitle: string) => {
+    setSelectedChapters((prev) => {
+      const exists = prev.includes(chapterTitle);
+      const nextSel = exists
+        ? prev.filter((c) => c !== chapterTitle)
+        : [...prev, chapterTitle];
+      const nextLabel = computeSyllabusScopeLabel(syllabusMode, nextSel, syllabusScope);
+      setSyllabusScope(nextLabel);
+      setPaper((p) => ({
+        ...p,
+        selectedChapters: nextSel,
+        syllabusScope: nextLabel,
+      }));
+      return nextSel;
+    });
   };
 
   const marksSummary = useMemo(() => computePaperMarksSummary(paper), [paper]);
 
-  const isUrduScript =
-    paper.medium === 'Urdu Medium (RTL)' ||
+  const isPureUrdu = paper.medium === 'Urdu Medium (RTL)';
+  const isDualMedium = paper.medium === 'Both (Urdu & English)';
+  const hasAnyUrdu =
+    isPureUrdu ||
+    isDualMedium ||
     /[\u0600-\u06FF]/.test(
       `${paper.subject} ${paper.mcqs[0]?.question || ''} ${
-        paper.shortGroups[0]?.questions[0]?.text || ''
-      }`
+        paper.mcqs[0]?.questionUrdu || ''
+      } ${paper.shortGroups[0]?.questions[0]?.textUrdu || ''}`
     );
 
   const showTempStatus = (msg: string) => {
     setStatusNotice(msg);
     setTimeout(() => {
       setStatusNotice((prev) => (prev === msg ? '' : prev));
-    }, 4000);
+    }, 4500);
   };
 
   // Load curated instant PBCC/PCTB board preset
   const handleLoadBoardPreset = (goToPreview = false) => {
+    const computedScope =
+      syllabusMode === 'custom-topic'
+        ? syllabusScope
+        : computeSyllabusScopeLabel(syllabusMode, selectedChapters, syllabusScope);
+
     const built = buildPresetBoardPaper({
       boardName,
       instituteName,
       classLevel,
       subject,
       paperType,
+      syllabusMode,
+      selectedChapters,
       medium,
-      syllabusScope,
+      syllabusScope: computedScope,
       groupShift,
     });
     setPaper(built);
     showTempStatus(
-      `Loaded ${boardName} Class ${classLevel} ${subject} (${PAPER_TYPE_OPTIONS.find((p) => p.id === paperType)?.shortLabel || 'Board'}) template.`
+      `Loaded ${boardName} Class ${classLevel} ${subject} (${built.medium}) template.`
     );
     if (goToPreview) {
       setWorkspaceTab('preview');
@@ -163,14 +252,21 @@ export const PunjabPaperMaker: React.FC = () => {
     setGeneratingAi(true);
     setStatusNotice('');
 
+    const computedScope =
+      syllabusMode === 'custom-topic'
+        ? syllabusScope
+        : computeSyllabusScopeLabel(syllabusMode, selectedChapters, syllabusScope);
+
     const basePreset = buildPresetBoardPaper({
       boardName,
       instituteName,
       classLevel,
       subject,
       paperType,
+      syllabusMode,
+      selectedChapters,
       medium,
-      syllabusScope,
+      syllabusScope: computedScope,
       groupShift,
     });
 
@@ -183,8 +279,10 @@ export const PunjabPaperMaker: React.FC = () => {
           classLevel,
           subject,
           paperType,
+          syllabusMode,
+          selectedChapters,
           medium,
-          syllabusScope,
+          syllabusScope: computedScope,
           difficulty,
           mcqCount: basePreset.mcqs.length,
           shortGroupsCount: basePreset.shortGroups.length,
@@ -197,22 +295,32 @@ export const PunjabPaperMaker: React.FC = () => {
         const aiData = json.data;
         const uid = (p: string, i: number) => `${p}_ai_${Date.now()}_${i}`;
 
-        const nextMcqs: McqItem[] = Array.isArray(aiData.mcqs) && aiData.mcqs.length > 0
-          ? aiData.mcqs.map((m: any, idx: number) => ({
-              id: uid('mcq', idx),
-              question: String(m.question || ''),
-              options: [
-                String(m.options?.[0] ?? 'Option A'),
-                String(m.options?.[1] ?? 'Option B'),
-                String(m.options?.[2] ?? 'Option C'),
-                String(m.options?.[3] ?? 'Option D'),
-              ] as [string, string, string, string],
-              correctIndex: ([0, 1, 2, 3].includes(Number(m.correctIndex))
-                ? Number(m.correctIndex)
-                : 0) as 0 | 1 | 2 | 3,
-              chapter: String(m.chapter || ''),
-            }))
-          : basePreset.mcqs;
+        const nextMcqs: McqItem[] =
+          Array.isArray(aiData.mcqs) && aiData.mcqs.length > 0
+            ? aiData.mcqs.map((m: any, idx: number) => ({
+                id: uid('mcq', idx),
+                question: String(m.question || ''),
+                questionUrdu: m.questionUrdu ? String(m.questionUrdu) : undefined,
+                options: [
+                  String(m.options?.[0] ?? 'Option A'),
+                  String(m.options?.[1] ?? 'Option B'),
+                  String(m.options?.[2] ?? 'Option C'),
+                  String(m.options?.[3] ?? 'Option D'),
+                ] as [string, string, string, string],
+                optionsUrdu: Array.isArray(m.optionsUrdu) && m.optionsUrdu.length === 4
+                  ? ([
+                      String(m.optionsUrdu[0] ?? ''),
+                      String(m.optionsUrdu[1] ?? ''),
+                      String(m.optionsUrdu[2] ?? ''),
+                      String(m.optionsUrdu[3] ?? ''),
+                    ] as [string, string, string, string])
+                  : undefined,
+                correctIndex: ([0, 1, 2, 3].includes(Number(m.correctIndex))
+                  ? Number(m.correctIndex)
+                  : 0) as 0 | 1 | 2 | 3,
+                chapter: String(m.chapter || selectedChapters[idx % Math.max(1, selectedChapters.length)] || ''),
+              }))
+            : basePreset.mcqs;
 
         const nextShortGroups: ShortQuestionGroup[] =
           Array.isArray(aiData.shortGroups) && aiData.shortGroups.length > 0
@@ -220,12 +328,14 @@ export const PunjabPaperMaker: React.FC = () => {
                 id: uid('sg', gIdx),
                 questionNumber: String(g.questionNumber || `Q.${gIdx + 2}`),
                 instruction: String(g.instruction || 'Write short answers to any FIVE questions.'),
+                instructionUrdu: g.instructionUrdu ? String(g.instructionUrdu) : undefined,
                 attemptCount: Math.max(1, Number(g.attemptCount) || 5),
                 marksPerQuestion: Math.max(1, Number(g.marksPerQuestion) || 2),
                 questions: Array.isArray(g.questions)
                   ? g.questions.map((q: any, qIdx: number) => ({
                       id: uid(`sq_${gIdx}`, qIdx),
                       text: String(q.text || ''),
+                      textUrdu: q.textUrdu ? String(q.textUrdu) : undefined,
                       answerHint: String(q.answerHint || ''),
                     }))
                   : [],
@@ -243,8 +353,10 @@ export const PunjabPaperMaker: React.FC = () => {
                   questionNumber: String(lq.questionNumber || `Q.${nextShortGroups.length + 2 + lIdx}`),
                   marks: aMarks + bMarks,
                   partA: String(lq.partA || ''),
+                  partAUrdu: lq.partAUrdu ? String(lq.partAUrdu) : undefined,
                   partAMarks: aMarks,
                   partB: bText,
+                  partBUrdu: lq.partBUrdu ? String(lq.partBUrdu) : undefined,
                   partBMarks: bMarks,
                 };
               })
@@ -252,12 +364,23 @@ export const PunjabPaperMaker: React.FC = () => {
 
         setPaper({
           ...basePreset,
-          mcqs: paperType === 'short-questions' || paperType === 'long-essay' || paperType === 'practical-viva' ? [] : nextMcqs,
-          shortGroups: paperType === 'objective-mcq' || paperType === 'long-essay' || paperType === 'practical-viva' ? [] : nextShortGroups,
-          longQuestions: paperType === 'objective-mcq' || paperType === 'short-questions' ? [] : nextLongs,
+          mcqs:
+            paperType === 'short-questions' ||
+            paperType === 'long-essay' ||
+            paperType === 'practical-viva'
+              ? []
+              : nextMcqs,
+          shortGroups:
+            paperType === 'objective-mcq' ||
+            paperType === 'long-essay' ||
+            paperType === 'practical-viva'
+              ? []
+              : nextShortGroups,
+          longQuestions:
+            paperType === 'objective-mcq' || paperType === 'short-questions' ? [] : nextLongs,
         });
         showTempStatus(
-          `AI generated ${boardName} Class ${classLevel} ${subject} question paper. Ready to edit or print!`
+          `AI generated ${boardName} Class ${classLevel} ${subject} (${basePreset.medium}) question paper!`
         );
         setWorkspaceTab('preview');
       } else {
@@ -288,9 +411,12 @@ export const PunjabPaperMaker: React.FC = () => {
     const newItem: McqItem = {
       id: `mcq_${Date.now()}`,
       question: 'Enter new multiple-choice question statement here:',
+      questionUrdu: isDualMedium || isPureUrdu ? 'یہاں نیا سوال تحریر کریں:' : undefined,
       options: ['Option A', 'Option B', 'Option C', 'Option D'],
+      optionsUrdu:
+        isDualMedium || isPureUrdu ? ['آپشن A', 'آپشن B', 'آپشن C', 'آپشن D'] : undefined,
       correctIndex: 0,
-      chapter: '',
+      chapter: selectedChapters[0] || '',
     };
     setPaper((prev) => ({ ...prev, mcqs: [...prev.mcqs, newItem] }));
   };
@@ -318,11 +444,22 @@ export const PunjabPaperMaker: React.FC = () => {
       id: `sg_${Date.now()}`,
       questionNumber: `Q.${nextNum}`,
       instruction: 'Write short answers to any FIVE (5) questions.',
+      instructionUrdu: 'کوئی سے پانچ (5) سوالات کے مختصر جوابات تحریر کریں۔',
       attemptCount: 5,
       marksPerQuestion: 2,
       questions: [
-        { id: `sq_${Date.now()}_1`, text: 'Enter short question 1 here.', answerHint: '' },
-        { id: `sq_${Date.now()}_2`, text: 'Enter short question 2 here.', answerHint: '' },
+        {
+          id: `sq_${Date.now()}_1`,
+          text: 'Enter short question 1 here.',
+          textUrdu: isDualMedium || isPureUrdu ? 'مختصر سوال 1 یہاں تحریر کریں۔' : undefined,
+          answerHint: '',
+        },
+        {
+          id: `sq_${Date.now()}_2`,
+          text: 'Enter short question 2 here.',
+          textUrdu: isDualMedium || isPureUrdu ? 'مختصر سوال 2 یہاں تحریر کریں۔' : undefined,
+          answerHint: '',
+        },
       ],
     };
     setPaper((prev) => ({ ...prev, shortGroups: [...prev.shortGroups, newGroup] }));
@@ -344,7 +481,12 @@ export const PunjabPaperMaker: React.FC = () => {
               ...g,
               questions: [
                 ...g.questions,
-                { id: `sq_${Date.now()}`, text: 'New short question:', answerHint: '' },
+                {
+                  id: `sq_${Date.now()}`,
+                  text: 'New short question:',
+                  textUrdu: isDualMedium || isPureUrdu ? 'نیا مختصر سوال:' : undefined,
+                  answerHint: '',
+                },
               ],
             }
           : g
@@ -355,7 +497,7 @@ export const PunjabPaperMaker: React.FC = () => {
   const updateShortQuestionText = (
     groupId: string,
     qId: string,
-    patch: { text?: string; answerHint?: string }
+    patch: { text?: string; textUrdu?: string; answerHint?: string }
   ) => {
     setPaper((prev) => ({
       ...prev,
@@ -388,8 +530,12 @@ export const PunjabPaperMaker: React.FC = () => {
       questionNumber: `Q.${nextNum}`,
       marks: 9,
       partA: 'State and explain the theory / principle in detail.',
+      partAUrdu:
+        isDualMedium || isPureUrdu ? 'متعلقہ اصول / نظریے کی تفصیلی وضاحت کریں۔' : undefined,
       partAMarks: 4,
       partB: 'Solve the related numerical / analytical problem.',
+      partBUrdu:
+        isDualMedium || isPureUrdu ? 'متعلقہ عددی سوال / مسئلہ حل کریں۔' : undefined,
       partBMarks: 5,
     };
     setPaper((prev) => ({ ...prev, longQuestions: [...prev.longQuestions, newItem] }));
@@ -421,13 +567,13 @@ export const PunjabPaperMaker: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-2 max-w-2xl">
             <p className="text-xs font-semibold text-amber-300">
-              All 9 Punjab Boards (PBCC) · Classes 9th, 10th, 11th &amp; 12th
+              All 9 Punjab Boards (PBCC) · Classes 9th, 10th, 11th &amp; 12th · Urdu &amp; English Medium
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold font-serif text-white">
               Punjab Boards Question Paper Maker
             </h2>
             <p className="text-emerald-100 text-xs sm:text-sm leading-relaxed">
-              Create printable board-pattern papers, MCQ tests, short/long question exams, SLO conceptual sheets, and practical papers for Lahore, Sargodha, Rawalpindi, Faisalabad, Multan, Gujranwala, Bahawalpur, Sahiwal &amp; D.G. Khan.
+              Generate printable bilingual (Urdu + English), English-only, or Urdu-only papers — supporting Full Book, Smart Syllabus (ALP), Half Book, and Chapter-Wise tests for all 9 Punjab BISE boards.
             </p>
           </div>
 
@@ -471,13 +617,15 @@ export const PunjabPaperMaker: React.FC = () => {
             <span aria-hidden="true">·</span>
             <span>Class {paper.classLevel} — {paper.subject}</span>
             <span aria-hidden="true">·</span>
-            <span>MCQs: {paper.mcqs.length} ({marksSummary.objectiveMarks} marks)</span>
+            <span className="text-amber-200">{paper.medium}</span>
             <span aria-hidden="true">·</span>
-            <span>Short Groups: {paper.shortGroups.length} ({marksSummary.shortMarks} marks)</span>
+            <span>MCQs: {paper.mcqs.length} ({marksSummary.objectiveMarks}m)</span>
             <span aria-hidden="true">·</span>
-            <span>Long Attempt: {paper.longAttemptRequired} ({marksSummary.longMarks} marks)</span>
+            <span>Short: {marksSummary.shortMarks}m</span>
             <span aria-hidden="true">·</span>
-            <span className="font-bold text-amber-300">Grand Total: {marksSummary.grandTotal} Marks</span>
+            <span>Long: {marksSummary.longMarks}m</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-bold text-amber-300">Total: {marksSummary.grandTotal} Marks</span>
           </div>
 
           {statusNotice && (
@@ -502,7 +650,7 @@ export const PunjabPaperMaker: React.FC = () => {
             }`}
           >
             <Sliders className="w-3.5 h-3.5" />
-            <span>1. Board &amp; Paper Setup</span>
+            <span>1. Board, Medium &amp; Syllabus Setup</span>
           </button>
 
           <button
@@ -515,7 +663,13 @@ export const PunjabPaperMaker: React.FC = () => {
             }`}
           >
             <Edit3 className="w-3.5 h-3.5" />
-            <span>2. Edit Questions ({paper.mcqs.length + paper.shortGroups.reduce((s, g) => s + g.questions.length, 0) + paper.longQuestions.length})</span>
+            <span>
+              2. Edit Questions (
+              {paper.mcqs.length +
+                paper.shortGroups.reduce((s, g) => s + g.questions.length, 0) +
+                paper.longQuestions.length}
+              )
+            </span>
           </button>
 
           <button
@@ -538,16 +692,16 @@ export const PunjabPaperMaker: React.FC = () => {
           className="min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-950 bg-slate-50 hover:bg-slate-100 border border-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" />
-          <span>Reset to Board Template</span>
+          <span>Apply Setup to Paper</span>
         </button>
       </div>
 
-      {/* TAB 1: BOARD & PAPER SETUP */}
+      {/* TAB 1: BOARD, MEDIUM & SYLLABUS SETUP */}
       {workspaceTab === 'setup' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
             <h3 className="text-lg font-bold font-serif text-slate-900 border-b border-slate-100 pb-3">
-              Select Punjab Board, Class &amp; Question Paper Type
+              Board, Class, Medium &amp; Syllabus Coverage
             </h3>
 
             {/* 9 Punjab Boards Grid */}
@@ -561,7 +715,7 @@ export const PunjabPaperMaker: React.FC = () => {
                     key={b.name}
                     type="button"
                     onClick={() => setBoardName(b.name)}
-                    className={`min-h-[42px] px-3 py-2 rounded-xl text-xs font-bold border text-left transition-colors cursor-pointer ${
+                    className={`min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border text-left transition-colors cursor-pointer ${
                       boardName === b.name
                         ? 'bg-emerald-900 text-white border-emerald-950'
                         : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'
@@ -603,13 +757,58 @@ export const PunjabPaperMaker: React.FC = () => {
               </div>
             </div>
 
-            {/* Subject & Medium & Shift */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            {/* Medium Selector Buttons */}
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-2">
+                Paper Medium (Urdu &amp; English Support):
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {(
+                  [
+                    {
+                      id: 'Both (Urdu & English)' as PaperMedium,
+                      sub: 'Official Dual-Medium Board Layout',
+                    },
+                    {
+                      id: 'English Medium' as PaperMedium,
+                      sub: 'English Only Questions & Options',
+                    },
+                    {
+                      id: 'Urdu Medium (RTL)' as PaperMedium,
+                      sub: 'Full Right-to-Left Urdu Script',
+                    },
+                  ] as const
+                ).map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setMedium(m.id)}
+                    className={`min-h-[44px] px-3 py-2 rounded-xl border text-left transition-colors cursor-pointer ${
+                      medium === m.id
+                        ? 'bg-slate-900 text-white border-slate-950'
+                        : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'
+                    }`}
+                  >
+                    <span className="block text-xs font-bold">{m.id}</span>
+                    <span
+                      className={`block text-[10px] ${
+                        medium === m.id ? 'text-amber-300' : 'text-slate-500'
+                      }`}
+                    >
+                      {m.sub}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Subject & Shift */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
                 <label className="block font-bold text-slate-700 mb-1">Subject:</label>
                 <select
                   value={subject}
-                  onChange={(e) => setSubject(e.target.value)}
+                  onChange={(e) => handleSubjectChange(e.target.value)}
                   className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-semibold text-slate-900"
                 >
                   {availableSubjects.map((sub) => (
@@ -617,19 +816,6 @@ export const PunjabPaperMaker: React.FC = () => {
                       {sub}
                     </option>
                   ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block font-bold text-slate-700 mb-1">Medium:</label>
-                <select
-                  value={medium}
-                  onChange={(e) => setMedium(e.target.value as PaperMedium)}
-                  className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-semibold text-slate-900"
-                >
-                  <option value="English Medium">English Medium</option>
-                  <option value="Urdu / Bilingual">Urdu / Bilingual</option>
-                  <option value="Urdu Medium (RTL)">Urdu Medium (RTL)</option>
                 </select>
               </div>
 
@@ -651,7 +837,91 @@ export const PunjabPaperMaker: React.FC = () => {
               </div>
             </div>
 
-            {/* Institute & Syllabus */}
+            {/* Syllabus Mode & Chapter-Wise Selection */}
+            <div className="space-y-3 pt-1">
+              <label className="block text-xs font-bold text-slate-700">
+                Syllabus Mode (Full Book, Smart Syllabus ALP, Half Book, Chapter-Wise):
+              </label>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {SYLLABUS_MODE_OPTIONS.map((sm) => (
+                  <button
+                    key={sm.id}
+                    type="button"
+                    onClick={() => handleSyllabusModeChange(sm.id)}
+                    className={`min-h-[42px] px-3 py-2 rounded-xl border text-left transition-colors cursor-pointer ${
+                      syllabusMode === sm.id
+                        ? 'bg-amber-50 border-amber-600 text-slate-950'
+                        : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800'
+                    }`}
+                  >
+                    <span className="block text-xs font-bold">{sm.label}</span>
+                    <span className="block text-[10px] text-slate-600 truncate">{sm.desc}</span>
+                  </button>
+                ))}
+              </div>
+
+              {/* Chapter-wise Multi-Select Checkboxes */}
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-bold text-slate-800">
+                    Chapters Included ({selectedChapters.length} / {availableChapters.length} selected)
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedChapters([...availableChapters]);
+                        const lbl = computeSyllabusScopeLabel(
+                          syllabusMode,
+                          availableChapters,
+                          syllabusScope
+                        );
+                        setSyllabusScope(lbl);
+                      }}
+                      className="text-[11px] font-bold text-emerald-800 hover:underline cursor-pointer"
+                    >
+                      Select All
+                    </button>
+                    <span className="text-slate-300">|</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedChapters([]);
+                        setSyllabusScope(computeSyllabusScopeLabel(syllabusMode, [], syllabusScope));
+                      }}
+                      className="text-[11px] font-bold text-slate-600 hover:underline cursor-pointer"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[168px] overflow-y-auto pr-1 text-xs">
+                  {availableChapters.map((ch) => {
+                    const checked = selectedChapters.includes(ch);
+                    return (
+                      <label
+                        key={ch}
+                        className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg border cursor-pointer ${
+                          checked
+                            ? 'bg-white border-emerald-500 text-slate-950 font-semibold'
+                            : 'bg-slate-100/60 border-transparent text-slate-600 hover:bg-white'
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => toggleChapter(ch)}
+                        />
+                        <span className="truncate">{ch}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Institute & Custom Syllabus Header */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
                 <label className="block font-bold text-slate-700 mb-1">
@@ -671,7 +941,7 @@ export const PunjabPaperMaker: React.FC = () => {
 
               <div>
                 <label className="block font-bold text-slate-700 mb-1">
-                  Chapters / Syllabus Scope:
+                  Printed Syllabus Title on Header:
                 </label>
                 <input
                   type="text"
@@ -680,7 +950,7 @@ export const PunjabPaperMaker: React.FC = () => {
                     setSyllabusScope(e.target.value);
                     setPaper((prev) => ({ ...prev, syllabusScope: e.target.value }));
                   }}
-                  placeholder="e.g. Chapters 1 to 4, or Full Book"
+                  placeholder="e.g. Smart Syllabus ALP / Chapters 1 to 4"
                   className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-medium text-slate-900"
                 />
               </div>
@@ -694,7 +964,7 @@ export const PunjabPaperMaker: React.FC = () => {
                 Question Paper Format (All Types)
               </h3>
 
-              <div className="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+              <div className="space-y-2 max-h-[380px] overflow-y-auto pr-1">
                 {PAPER_TYPE_OPTIONS.map((pt) => (
                   <button
                     key={pt.id}
@@ -812,7 +1082,7 @@ export const PunjabPaperMaker: React.FC = () => {
                   Part - I: Multiple Choice Questions ({paper.mcqs.length} MCQs)
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Add, reorder, or customize A/B/C/D options and mark the right answer for the Teacher Key.
+                  Edit English &amp; Urdu statements, options (A–D), and mark the right answer for the Teacher Key.
                 </p>
               </div>
               <button
@@ -838,13 +1108,26 @@ export const PunjabPaperMaker: React.FC = () => {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <span className="font-mono font-bold text-slate-800 pt-2">#{idx + 1}</span>
-                      <input
-                        type="text"
-                        dir={isUrduScript ? 'rtl' : 'ltr'}
-                        value={mcq.question}
-                        onChange={(e) => updateMcq(mcq.id, { question: e.target.value })}
-                        className="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-lg font-semibold text-slate-900"
-                      />
+                      <div className="flex-1 space-y-1.5">
+                        <input
+                          type="text"
+                          dir={isPureUrdu ? 'rtl' : 'ltr'}
+                          value={mcq.question}
+                          onChange={(e) => updateMcq(mcq.id, { question: e.target.value })}
+                          placeholder="English / Primary question text"
+                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-semibold text-slate-900"
+                        />
+                        {isDualMedium && (
+                          <input
+                            type="text"
+                            dir="rtl"
+                            value={mcq.questionUrdu || ''}
+                            onChange={(e) => updateMcq(mcq.id, { questionUrdu: e.target.value })}
+                            placeholder="اردو ترجمہ (Urdu question text)"
+                            className="w-full px-3 py-1.5 bg-white border border-emerald-300 rounded-lg text-slate-900"
+                          />
+                        )}
+                      </div>
                       <div className="flex items-center gap-1 shrink-0">
                         <button
                           type="button"
@@ -875,37 +1158,57 @@ export const PunjabPaperMaker: React.FC = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pl-6">
                       {(['A', 'B', 'C', 'D'] as const).map((letter, oi) => (
-                        <div key={letter} className="flex items-center gap-1.5">
-                          <input
-                            type="radio"
-                            name={`correct_${mcq.id}`}
-                            checked={mcq.correctIndex === oi}
-                            onChange={() =>
-                              updateMcq(mcq.id, { correctIndex: oi as 0 | 1 | 2 | 3 })
-                            }
-                            title={`Mark Option ${letter} as correct answer`}
-                          />
-                          <span className="font-bold text-slate-700">{letter})</span>
-                          <input
-                            type="text"
-                            dir={isUrduScript ? 'rtl' : 'ltr'}
-                            value={mcq.options[oi]}
-                            onChange={(e) => {
-                              const nextOpts = [...mcq.options] as [
-                                string,
-                                string,
-                                string,
-                                string
-                              ];
-                              nextOpts[oi] = e.target.value;
-                              updateMcq(mcq.id, { options: nextOpts });
-                            }}
-                            className={`flex-1 px-2 py-1.5 rounded-lg border text-xs ${
-                              mcq.correctIndex === oi
-                                ? 'bg-emerald-50 border-emerald-400 font-semibold text-emerald-950'
-                                : 'bg-white border-slate-300 text-slate-800'
-                            }`}
-                          />
+                        <div key={letter} className="space-y-1">
+                          <div className="flex items-center gap-1.5">
+                            <input
+                              type="radio"
+                              name={`correct_${mcq.id}`}
+                              checked={mcq.correctIndex === oi}
+                              onChange={() =>
+                                updateMcq(mcq.id, { correctIndex: oi as 0 | 1 | 2 | 3 })
+                              }
+                              title={`Mark Option ${letter} as correct answer`}
+                            />
+                            <span className="font-bold text-slate-700">{letter})</span>
+                            <input
+                              type="text"
+                              dir={isPureUrdu ? 'rtl' : 'ltr'}
+                              value={mcq.options[oi]}
+                              onChange={(e) => {
+                                const nextOpts = [...mcq.options] as [
+                                  string,
+                                  string,
+                                  string,
+                                  string
+                                ];
+                                nextOpts[oi] = e.target.value;
+                                updateMcq(mcq.id, { options: nextOpts });
+                              }}
+                              className={`flex-1 px-2 py-1.5 rounded-lg border text-xs ${
+                                mcq.correctIndex === oi
+                                  ? 'bg-emerald-50 border-emerald-400 font-semibold text-emerald-950'
+                                  : 'bg-white border-slate-300 text-slate-800'
+                              }`}
+                            />
+                          </div>
+                          {isDualMedium && (
+                            <input
+                              type="text"
+                              dir="rtl"
+                              value={mcq.optionsUrdu?.[oi] || ''}
+                              placeholder={`اردو ${letter}`}
+                              onChange={(e) => {
+                                const baseUrdu = mcq.optionsUrdu
+                                  ? [...mcq.optionsUrdu]
+                                  : ['', '', '', ''];
+                                baseUrdu[oi] = e.target.value;
+                                updateMcq(mcq.id, {
+                                  optionsUrdu: baseUrdu as [string, string, string, string],
+                                });
+                              }}
+                              className="w-full px-2 py-1 rounded-lg border border-emerald-200 bg-white text-xs text-slate-800"
+                            />
+                          )}
                         </div>
                       ))}
                     </div>
@@ -923,7 +1226,7 @@ export const PunjabPaperMaker: React.FC = () => {
                   Part - II Section I: Short Questions ({paper.shortGroups.length} Groups)
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Configure PBCC question groups (Q.2, Q.3, Q.4) with required attempt counts and marks per question.
+                  Configure PBCC question groups (Q.2, Q.3, Q.4) in English &amp; Urdu with required attempt counts.
                 </p>
               </div>
               <button
@@ -957,7 +1260,7 @@ export const PunjabPaperMaker: React.FC = () => {
                     <label className="block font-bold text-slate-700 mb-1">Instruction</label>
                     <input
                       type="text"
-                      dir={isUrduScript ? 'rtl' : 'ltr'}
+                      dir={isPureUrdu ? 'rtl' : 'ltr'}
                       value={grp.instruction}
                       onChange={(e) =>
                         updateShortGroup(grp.id, { instruction: e.target.value })
@@ -1012,27 +1315,60 @@ export const PunjabPaperMaker: React.FC = () => {
                   </div>
                 </div>
 
+                {isDualMedium && (
+                  <div>
+                    <label className="block font-bold text-slate-700 mb-1">
+                      Urdu Group Instruction:
+                    </label>
+                    <input
+                      type="text"
+                      dir="rtl"
+                      value={grp.instructionUrdu || ''}
+                      onChange={(e) =>
+                        updateShortGroup(grp.id, { instructionUrdu: e.target.value })
+                      }
+                      className="w-full px-2.5 py-1.5 bg-white border border-emerald-300 rounded-lg"
+                    />
+                  </div>
+                )}
+
                 <div className="space-y-2 pt-1">
                   {grp.questions.map((q, qi) => (
-                    <div key={q.id} className="flex items-center gap-2">
-                      <span className="font-mono font-bold text-slate-600 w-7">({qi + 1})</span>
-                      <input
-                        type="text"
-                        dir={isUrduScript ? 'rtl' : 'ltr'}
-                        value={q.text}
-                        onChange={(e) =>
-                          updateShortQuestionText(grp.id, q.id, { text: e.target.value })
-                        }
-                        className="flex-1 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => removeShortQuestionFromGroup(grp.id, q.id)}
-                        className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 cursor-pointer"
-                        title="Remove question"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                    <div key={q.id} className="space-y-1.5 bg-white/70 p-2 rounded-lg border border-slate-200">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono font-bold text-slate-600 w-7">({qi + 1})</span>
+                        <input
+                          type="text"
+                          dir={isPureUrdu ? 'rtl' : 'ltr'}
+                          value={q.text}
+                          onChange={(e) =>
+                            updateShortQuestionText(grp.id, q.id, { text: e.target.value })
+                          }
+                          className="flex-1 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => removeShortQuestionFromGroup(grp.id, q.id)}
+                          className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 cursor-pointer"
+                          title="Remove question"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                      {isDualMedium && (
+                        <div className="pl-9 pr-8">
+                          <input
+                            type="text"
+                            dir="rtl"
+                            value={q.textUrdu || ''}
+                            placeholder="اردو سوال تحریر کریں"
+                            onChange={(e) =>
+                              updateShortQuestionText(grp.id, q.id, { textUrdu: e.target.value })
+                            }
+                            className="w-full px-3 py-1.5 bg-white border border-emerald-300 rounded-lg text-slate-900"
+                          />
+                        </div>
+                      )}
                     </div>
                   ))}
                   <button
@@ -1111,13 +1447,27 @@ export const PunjabPaperMaker: React.FC = () => {
 
                   <div className="flex items-start gap-2">
                     <span className="font-bold pt-2 w-12">Part (a)</span>
-                    <textarea
-                      rows={2}
-                      dir={isUrduScript ? 'rtl' : 'ltr'}
-                      value={lq.partA}
-                      onChange={(e) => updateLongQuestion(lq.id, { partA: e.target.value })}
-                      className="flex-1 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
-                    />
+                    <div className="flex-1 space-y-1.5">
+                      <textarea
+                        rows={2}
+                        dir={isPureUrdu ? 'rtl' : 'ltr'}
+                        value={lq.partA}
+                        onChange={(e) => updateLongQuestion(lq.id, { partA: e.target.value })}
+                        className="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+                      />
+                      {isDualMedium && (
+                        <textarea
+                          rows={2}
+                          dir="rtl"
+                          value={lq.partAUrdu || ''}
+                          placeholder="حصہ (a) اردو میں"
+                          onChange={(e) =>
+                            updateLongQuestion(lq.id, { partAUrdu: e.target.value })
+                          }
+                          className="w-full px-3 py-1.5 bg-white border border-emerald-300 rounded-lg text-slate-900"
+                        />
+                      )}
+                    </div>
                     <div className="w-20">
                       <label className="block text-[10px] font-bold text-slate-500">Marks</label>
                       <input
@@ -1137,14 +1487,28 @@ export const PunjabPaperMaker: React.FC = () => {
 
                   <div className="flex items-start gap-2">
                     <span className="font-bold pt-2 w-12">Part (b)</span>
-                    <textarea
-                      rows={2}
-                      dir={isUrduScript ? 'rtl' : 'ltr'}
-                      value={lq.partB}
-                      placeholder="Optional Part (b) numerical or sub-question"
-                      onChange={(e) => updateLongQuestion(lq.id, { partB: e.target.value })}
-                      className="flex-1 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
-                    />
+                    <div className="flex-1 space-y-1.5">
+                      <textarea
+                        rows={2}
+                        dir={isPureUrdu ? 'rtl' : 'ltr'}
+                        value={lq.partB}
+                        placeholder="Optional Part (b) numerical or sub-question"
+                        onChange={(e) => updateLongQuestion(lq.id, { partB: e.target.value })}
+                        className="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900"
+                      />
+                      {isDualMedium && (
+                        <textarea
+                          rows={2}
+                          dir="rtl"
+                          value={lq.partBUrdu || ''}
+                          placeholder="حصہ (b) اردو میں"
+                          onChange={(e) =>
+                            updateLongQuestion(lq.id, { partBUrdu: e.target.value })
+                          }
+                          className="w-full px-3 py-1.5 bg-white border border-emerald-300 rounded-lg text-slate-900"
+                        />
+                      )}
+                    </div>
                     <div className="w-20">
                       <label className="block text-[10px] font-bold text-slate-500">Marks</label>
                       <input
@@ -1238,16 +1602,16 @@ export const PunjabPaperMaker: React.FC = () => {
             </div>
           </div>
 
-          {isUrduScript && (
+          {hasAnyUrdu && (
             <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 text-xs text-amber-950 font-medium">
-              Urdu / Islamiat Script Detected: Use <strong>Print A4 / Save PDF</strong> or{' '}
+              Bilingual / Urdu Script Active: Use <strong>Print A4 / Save PDF</strong> or{' '}
               <strong>MS Word (.doc)</strong> for crisp right-to-left Urdu rendering on Windows 7 &amp; modern browsers.
             </div>
           )}
 
           {/* Crisp A4 Paper Sheet Simulation */}
           <div
-            dir={paper.medium === 'Urdu Medium (RTL)' ? 'rtl' : 'ltr'}
+            dir={isPureUrdu ? 'rtl' : 'ltr'}
             className="bg-white border-2 border-slate-900 rounded-lg p-5 sm:p-8 max-w-4xl mx-auto shadow-sm text-slate-950 font-serif space-y-5"
           >
             {/* Header Block */}
@@ -1259,6 +1623,9 @@ export const PunjabPaperMaker: React.FC = () => {
                 {paper.boardName} — Class {paper.classLevel} | {paper.subject} ({paper.examTitle})
               </div>
               <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs pt-2 border-t border-dashed border-slate-400 font-sans">
+                <span>
+                  <strong>Medium:</strong> {paper.medium}
+                </span>
                 <span>
                   <strong>Syllabus:</strong> {paper.syllabusScope}
                 </span>
@@ -1278,7 +1645,10 @@ export const PunjabPaperMaker: React.FC = () => {
             </div>
 
             {renderOptions.showHeaderRollSlip && (
-              <div className="border border-slate-800 bg-slate-50 px-4 py-2 flex flex-wrap justify-between gap-3 text-xs font-sans">
+              <div
+                dir="ltr"
+                className="border border-slate-800 bg-slate-50 px-4 py-2 flex flex-wrap justify-between gap-3 text-xs font-sans"
+              >
                 <span>
                   <strong>Student Name:</strong> __________________________
                 </span>
@@ -1304,24 +1674,48 @@ export const PunjabPaperMaker: React.FC = () => {
                     renderOptions.mcqColumns === 2 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'
                   }`}
                 >
-                  {paper.mcqs.map((m, idx) => (
-                    <div key={m.id} className="border-b border-dotted border-slate-300 pb-2">
-                      <div className="font-semibold">
-                        {idx + 1}. {m.question}
+                  {paper.mcqs.map((m, idx) => {
+                    const mainQ = isPureUrdu && m.questionUrdu ? m.questionUrdu : m.question;
+                    const showDualQ =
+                      isDualMedium && m.questionUrdu && m.questionUrdu.trim() && m.questionUrdu !== mainQ;
+                    const activeOpts =
+                      isPureUrdu && m.optionsUrdu && m.optionsUrdu.length === 4
+                        ? m.optionsUrdu
+                        : m.options;
+
+                    return (
+                      <div key={m.id} className="border-b border-dotted border-slate-300 pb-2">
+                        <div className="font-semibold">
+                          <span>
+                            {idx + 1}. {mainQ}
+                          </span>
+                          {showDualQ && (
+                            <div dir="rtl" className="text-slate-900 font-normal mt-0.5 text-right">
+                              {m.questionUrdu}
+                            </div>
+                          )}
+                        </div>
+                        <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 pt-1 text-xs text-slate-800">
+                          {(['A', 'B', 'C', 'D'] as const).map((lt, oi) => (
+                            <div key={lt}>
+                              <strong>({lt})</strong> {activeOpts[oi]}
+                              {isDualMedium &&
+                                m.optionsUrdu?.[oi] &&
+                                m.optionsUrdu[oi] !== activeOpts[oi] && (
+                                  <span dir="rtl" className="ml-1 text-slate-700">
+                                    ({m.optionsUrdu[oi]})
+                                  </span>
+                                )}
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                      <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 pt-1 text-xs text-slate-800">
-                        {(['A', 'B', 'C', 'D'] as const).map((lt, oi) => (
-                          <div key={lt}>
-                            <strong>({lt})</strong> {m.options[oi]}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 {renderOptions.includeBubbleSheet && (
-                  <div className="border border-slate-800 p-3 space-y-2 font-sans">
+                  <div dir="ltr" className="border border-slate-800 p-3 space-y-2 font-sans">
                     <div className="text-[11px] font-bold uppercase text-slate-800">
                       OMR / Bubble Sheet (Fill only one circle per question)
                     </div>
@@ -1356,22 +1750,59 @@ export const PunjabPaperMaker: React.FC = () => {
                 {paper.shortGroups.map((grp) => {
                   const grpTotal =
                     Math.min(grp.attemptCount, grp.questions.length) * grp.marksPerQuestion;
+                  const mainInstr =
+                    isPureUrdu && grp.instructionUrdu ? grp.instructionUrdu : grp.instruction;
+                  const showDualInstr =
+                    isDualMedium &&
+                    grp.instructionUrdu &&
+                    grp.instructionUrdu.trim() &&
+                    grp.instructionUrdu !== mainInstr;
+
                   return (
                     <div key={grp.id} className="space-y-2">
                       <div className="flex items-baseline justify-between gap-3 border-b border-slate-800 pb-1 text-xs sm:text-sm font-bold">
-                        <span>
-                          {grp.questionNumber}: {grp.instruction}
-                        </span>
+                        <div className="flex-1">
+                          <span>
+                            {grp.questionNumber}: {mainInstr}
+                          </span>
+                          {showDualInstr && (
+                            <div dir="rtl" className="text-right font-semibold mt-0.5">
+                              {grp.instructionUrdu}
+                            </div>
+                          )}
+                        </div>
                         <span className="whitespace-nowrap font-mono">
                           ({grp.attemptCount} × {grp.marksPerQuestion} = {grpTotal})
                         </span>
                       </div>
-                      <div className="space-y-1 text-xs sm:text-sm">
-                        {grp.questions.map((q, qi) => (
-                          <div key={q.id}>
-                            <strong>({qi + 1})</strong> {q.text}
-                          </div>
-                        ))}
+                      <div className="space-y-1.5 text-xs sm:text-sm">
+                        {grp.questions.map((q, qi) => {
+                          const mainText = isPureUrdu && q.textUrdu ? q.textUrdu : q.text;
+                          const showDualText =
+                            isDualMedium && q.textUrdu && q.textUrdu.trim() && q.textUrdu !== mainText;
+
+                          if (showDualText) {
+                            return (
+                              <div
+                                key={q.id}
+                                className="grid grid-cols-1 sm:grid-cols-2 gap-2 border-b border-dotted border-slate-200 pb-1"
+                              >
+                                <div dir="ltr">
+                                  <strong>({qi + 1})</strong> {mainText}
+                                </div>
+                                <div dir="rtl" className="text-right text-slate-900">
+                                  <strong>({qi + 1})</strong> {q.textUrdu}
+                                </div>
+                              </div>
+                            );
+                          }
+
+                          return (
+                            <div key={q.id}>
+                              <strong>({qi + 1})</strong> {mainText}
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
                   );
@@ -1382,31 +1813,54 @@ export const PunjabPaperMaker: React.FC = () => {
                     <div className="bg-slate-100 border border-slate-800 px-3 py-1.5 text-xs font-bold font-sans">
                       {paper.longNoteInstruction}
                     </div>
-                    {paper.longQuestions.map((lq) => (
-                      <div
-                        key={lq.id}
-                        className="border-b border-dotted border-slate-300 pb-2 text-xs sm:text-sm space-y-1"
-                      >
-                        <div className="flex justify-between gap-3">
-                          <div>
-                            <strong>{lq.questionNumber} (a):</strong> {lq.partA}
-                          </div>
-                          <span className="font-mono font-bold whitespace-nowrap">
-                            ({lq.partAMarks})
-                          </span>
-                        </div>
-                        {lq.partB && lq.partB.trim() && (
-                          <div className="flex justify-between gap-3 pl-6">
-                            <div>
-                              <strong>(b):</strong> {lq.partB}
+                    {paper.longQuestions.map((lq) => {
+                      const mainA = isPureUrdu && lq.partAUrdu ? lq.partAUrdu : lq.partA;
+                      const mainB = isPureUrdu && lq.partBUrdu ? lq.partBUrdu : lq.partB;
+                      const showDualA =
+                        isDualMedium && lq.partAUrdu && lq.partAUrdu.trim() && lq.partAUrdu !== mainA;
+                      const showDualB =
+                        isDualMedium && lq.partBUrdu && lq.partBUrdu.trim() && lq.partBUrdu !== mainB;
+
+                      return (
+                        <div
+                          key={lq.id}
+                          className="border-b border-dotted border-slate-300 pb-2 text-xs sm:text-sm space-y-1.5"
+                        >
+                          <div className="flex justify-between gap-3">
+                            <div className="flex-1">
+                              <div>
+                                <strong>{lq.questionNumber} (a):</strong> {mainA}
+                              </div>
+                              {showDualA && (
+                                <div dir="rtl" className="text-right text-slate-900 mt-0.5">
+                                  {lq.partAUrdu}
+                                </div>
+                              )}
                             </div>
                             <span className="font-mono font-bold whitespace-nowrap">
-                              ({lq.partBMarks})
+                              ({lq.partAMarks})
                             </span>
                           </div>
-                        )}
-                      </div>
-                    ))}
+                          {mainB && mainB.trim() && (
+                            <div className="flex justify-between gap-3 pl-6">
+                              <div className="flex-1">
+                                <div>
+                                  <strong>(b):</strong> {mainB}
+                                </div>
+                                {showDualB && (
+                                  <div dir="rtl" className="text-right text-slate-900 mt-0.5">
+                                    {lq.partBUrdu}
+                                  </div>
+                                )}
+                              </div>
+                              <span className="font-mono font-bold whitespace-nowrap">
+                                ({lq.partBMarks})
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -1414,17 +1868,26 @@ export const PunjabPaperMaker: React.FC = () => {
 
             {/* Answer Key Preview */}
             {renderOptions.includeAnswerKey && paper.mcqs.length > 0 && (
-              <div className="pt-4 border-t-2 border-dashed border-slate-400 space-y-2 font-sans">
+              <div dir="ltr" className="pt-4 border-t-2 border-dashed border-slate-400 space-y-2 font-sans">
                 <div className="text-xs font-bold uppercase text-slate-800">
                   Teacher Answer Key (Attached on Separate Print Page)
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                  {paper.mcqs.map((m, idx) => (
-                    <div key={m.id} className="bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded">
-                      <strong>Q{idx + 1}:</strong> ({['A', 'B', 'C', 'D'][m.correctIndex]}){' '}
-                      {m.options[m.correctIndex]}
-                    </div>
-                  ))}
+                  {paper.mcqs.map((m, idx) => {
+                    const ansEng = m.options[m.correctIndex];
+                    const ansUrd = m.optionsUrdu?.[m.correctIndex];
+                    return (
+                      <div key={m.id} className="bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded">
+                        <strong>Q{idx + 1}:</strong> ({['A', 'B', 'C', 'D'][m.correctIndex]}){' '}
+                        {isPureUrdu && ansUrd ? ansUrd : ansEng}
+                        {isDualMedium && ansUrd && ansUrd !== ansEng && (
+                          <span dir="rtl" className="block text-[11px] text-slate-700 mt-0.5">
+                            {ansUrd}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             )}

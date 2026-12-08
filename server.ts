@@ -1096,8 +1096,10 @@ app.post("/api/ai/generate-paper", async (req, res) => {
     classLevel = "9th",
     subject = "Physics",
     paperType = "full-board",
-    medium = "English Medium",
-    syllabusScope = "Full Prescribed Punjab Curriculum",
+    syllabusMode = "full-book",
+    selectedChapters = [],
+    medium = "Both (Urdu & English)",
+    syllabusScope = "Full Book (100% Complete PCTB Curriculum)",
     difficulty = "Board Standard (PBCC + SLO)",
     mcqCount = 12,
     shortGroupsCount = 3,
@@ -1109,27 +1111,60 @@ app.post("/api/ai/generate-paper", async (req, res) => {
   }
 
   try {
-    const isUrduMedium =
-      String(medium).toLowerCase().includes("urdu") ||
-      String(subject).toLowerCase().includes("urdu") ||
-      String(subject).toLowerCase().includes("islamiat") ||
-      String(subject).toLowerCase().includes("tarjuma");
+    const subjLower = String(subject).toLowerCase();
+    const medLower = String(medium).toLowerCase();
+    const isLanguageOnlySubj =
+      subjLower.includes("english") ||
+      subjLower.includes("urdu") ||
+      subjLower.includes("islamiat") ||
+      subjLower.includes("tarjuma");
+
+    const isPureUrdu =
+      medLower.includes("urdu medium") ||
+      subjLower.includes("urdu") ||
+      subjLower.includes("islamiat") ||
+      subjLower.includes("tarjuma");
+
+    const isDualMedium =
+      !isPureUrdu &&
+      !isLanguageOnlySubj &&
+      (medLower.includes("both") || medLower.includes("bilingual"));
+
+    const chaptersList = Array.isArray(selectedChapters) && selectedChapters.length > 0
+      ? selectedChapters.join(", ")
+      : syllabusScope;
+
+    const syllabusGuidance =
+      syllabusMode === "smart-syllabus"
+        ? "Focus STRICTLY on the Punjab Textbook Board Accelerated Learning Program (ALP / Smart Syllabus) core Student Learning Outcomes (SLOs) and reduced syllabus priority topics."
+        : syllabusMode === "chapter-wise" || syllabusMode === "two-chapter" || syllabusMode === "half-book-1" || syllabusMode === "half-book-2"
+        ? `Restrict ALL MCQs, short questions, and long questions strictly to these chosen chapters/units: ${chaptersList}.`
+        : `Cover balanced topics across ${syllabusScope}.`;
+
+    const languageSchemaInstruction = isDualMedium
+      ? `3. Language / Medium: BILINGUAL (BOTH ENGLISH AND URDU TOGETHER — official Punjab Board dual-medium pattern). For EVERY MCQ, short question, and long question, provide BOTH accurate formal English AND crisp, grammatically correct Urdu script translation:
+   - "mcqs": array of ${Math.min(Math.max(Number(mcqCount) || 0, 0), 25)} items, each: { "question": string (English), "questionUrdu": string (Urdu script), "options": [string, string, string, string] (English), "optionsUrdu": [string, string, string, string] (Urdu script), "correctIndex": 0|1|2|3, "chapter": string }
+   - "shortGroups": array of ${Math.min(Math.max(Number(shortGroupsCount) || 0, 0), 3)} groups (Q.2, Q.3, Q.4), each: { "questionNumber": string, "instruction": string (English), "instructionUrdu": string (Urdu), "attemptCount": number, "marksPerQuestion": 2, "questions": array of 6 to 8 items { "text": string (English), "textUrdu": string (Urdu script), "answerHint": string } }
+   - "longQuestions": array of ${Math.min(Math.max(Number(longQuestionsCount) || 0, 0), 5)} items (Q.5, Q.6, Q.7...), each: { "questionNumber": string, "partA": string (English), "partAUrdu": string (Urdu), "partAMarks": number, "partB": string (English), "partBUrdu": string (Urdu), "partBMarks": number }`
+      : `3. Language / Medium: ${isPureUrdu ? "Write ALL questions, instructions, and options in crisp, grammatically accurate Urdu script (RTL)." : "Write in clear, formal Pakistani board English."}
+4. Return ONLY valid JSON with:
+   - "mcqs": array of ${Math.min(Math.max(Number(mcqCount) || 0, 0), 25)} items, each: { "question": string, "options": [string, string, string, string], "correctIndex": 0|1|2|3, "chapter": string }
+   - "shortGroups": array of ${Math.min(Math.max(Number(shortGroupsCount) || 0, 0), 3)} groups (Q.2, Q.3, Q.4), each: { "questionNumber": string, "instruction": string, "attemptCount": number, "marksPerQuestion": 2, "questions": array of 6 to 8 items { "text": string, "answerHint": string } }
+   - "longQuestions": array of ${Math.min(Math.max(Number(longQuestionsCount) || 0, 0), 5)} items (Q.5, Q.6, Q.7...), each: { "questionNumber": string, "partA": string, "partAMarks": number, "partB": string, "partBMarks": number }`;
 
     const systemInstruction = `You are a Senior Punjab Boards Committee of Chairmen (PBCC) Paper Setter and Curriculum Specialist for Punjab Textbook Board (PCTB) exams (${boardName}, classes 9th, 10th, 11th, and 12th).
 Generate an authentic, exam-accurate Punjab Board question paper in strictly valid JSON matching the requested schema.
 Guidelines:
 1. Respect exact Punjab Textbook Board syllabus for Class ${classLevel} ${subject} (${syllabusScope}).
-2. Difficulty / Style: ${difficulty}. Paper Type: ${paperType}.
-3. Language / Medium: ${isUrduMedium ? "Write questions and options in crisp, grammatically accurate Urdu script (or bilingual Urdu/English for scientific terms if helpful)." : "Write in clear, formal Pakistani board English."}
-4. Return ONLY valid JSON with:
-   - "mcqs": array of ${Math.min(Math.max(Number(mcqCount) || 0, 0), 25)} items, each: { "question": string, "options": [string, string, string, string], "correctIndex": 0|1|2|3, "chapter": string }
-   - "shortGroups": array of ${Math.min(Math.max(Number(shortGroupsCount) || 0, 0), 3)} groups (Q.2, Q.3, Q.4), each: { "questionNumber": string, "instruction": string, "attemptCount": number, "marksPerQuestion": 2, "questions": array of 6 to 8 items { "text": string, "answerHint": string } }
-   - "longQuestions": array of ${Math.min(Math.max(Number(longQuestionsCount) || 0, 0), 5)} items (Q.5, Q.6, Q.7...), each: { "questionNumber": string, "partA": string, "partAMarks": number, "partB": string, "partBMarks": number }
+2. ${syllabusGuidance}
+   Difficulty / Style: ${difficulty}. Paper Type: ${paperType}.
+${languageSchemaInstruction}
 5. If paperType is "practical-viva", put lab experiment instructions, apparatus, observation table requirements, and viva questions in "longQuestions" and keep mcqs/shortGroups empty.`;
 
     const userPrompt = `Create a ${boardName} ${classLevel} Class ${subject} question paper.
 - Paper Type: ${paperType}
-- Syllabus Covered: ${syllabusScope}
+- Syllabus Mode: ${syllabusMode}
+- Syllabus / Chapters Covered: ${chaptersList}
 - Medium: ${medium}
 - Difficulty: ${difficulty}
 - Required Counts: ${mcqCount} MCQs, ${shortGroupsCount} Short Question Groups, ${longQuestionsCount} Long/Essay Questions.

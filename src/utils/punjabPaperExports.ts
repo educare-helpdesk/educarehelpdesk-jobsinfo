@@ -48,22 +48,38 @@ export function buildPaperPrintHtml(
   options: PaperRenderOptions
 ): string {
   const totals = computePaperMarksSummary(paper);
-  const isRtlPaper = paper.medium === 'Urdu Medium (RTL)';
-  const dirAttr = isRtlPaper ? 'rtl' : 'ltr';
+  const isPureUrdu = paper.medium === 'Urdu Medium (RTL)';
+  const isDualMedium = paper.medium === 'Both (Urdu & English)';
+  const dirAttr = isPureUrdu ? 'rtl' : 'ltr';
   const letters = ['A', 'B', 'C', 'D'];
 
   const mcqItemsHtml = paper.mcqs
     .map((m, idx) => {
-      const qRtl = isRtlPaper || containsUrdu(m.question);
+      const mainText = isPureUrdu && m.questionUrdu ? m.questionUrdu : m.question;
+      const showDualUrdu = isDualMedium && m.questionUrdu && m.questionUrdu.trim() && m.questionUrdu !== mainText;
+      const qRtl = isPureUrdu || containsUrdu(mainText);
+      const activeOpts =
+        isPureUrdu && m.optionsUrdu && m.optionsUrdu.length === 4 ? m.optionsUrdu : m.options;
+
       return `
-        <div class="mcq-item" dir="${qRtl ? 'rtl' : 'ltr'}">
-          <div class="mcq-q"><strong>${idx + 1}.</strong> ${escapeHtml(m.question)}</div>
-          <div class="mcq-opts">
-            ${m.options
-              .map(
-                (opt, oi) =>
-                  `<span class="opt"><strong>(${letters[oi]})</strong> ${escapeHtml(opt)}</span>`
-              )
+        <div class="mcq-item">
+          <div class="mcq-q" dir="${qRtl ? 'rtl' : 'ltr'}">
+            <strong>${idx + 1}.</strong> ${escapeHtml(mainText)}
+            ${
+              showDualUrdu
+                ? `<div class="urdu-line" dir="rtl">${escapeHtml(m.questionUrdu || '')}</div>`
+                : ''
+            }
+          </div>
+          <div class="mcq-opts" dir="${isPureUrdu ? 'rtl' : 'ltr'}">
+            ${activeOpts
+              .map((opt, oi) => {
+                const uOpt =
+                  isDualMedium && m.optionsUrdu?.[oi] && m.optionsUrdu[oi] !== opt
+                    ? ` <span class="urdu-opt" dir="rtl">${escapeHtml(m.optionsUrdu[oi])}</span>`
+                    : '';
+                return `<span class="opt"><strong>(${letters[oi]})</strong> ${escapeHtml(opt)}${uOpt}</span>`;
+              })
               .join('')}
           </div>
         </div>
@@ -74,7 +90,7 @@ export function buildPaperPrintHtml(
   const bubbleGridHtml =
     options.includeBubbleSheet && paper.mcqs.length > 0
       ? `
-        <div class="omr-box">
+        <div class="omr-box" dir="ltr">
           <div class="omr-title">OMR / Bubble Sheet (Fill only one circle per question)</div>
           <div class="omr-grid">
             ${paper.mcqs
@@ -97,17 +113,39 @@ export function buildPaperPrintHtml(
   const shortGroupsHtml = paper.shortGroups
     .map((grp) => {
       const grpTotal = Math.min(grp.attemptCount, grp.questions.length) * grp.marksPerQuestion;
+      const mainInstr = isPureUrdu && grp.instructionUrdu ? grp.instructionUrdu : grp.instruction;
+      const showDualInstr =
+        isDualMedium && grp.instructionUrdu && grp.instructionUrdu.trim() && grp.instructionUrdu !== mainInstr;
+
       return `
         <div class="section-block">
-          <div class="q-header" dir="${isRtlPaper ? 'rtl' : 'ltr'}">
-            <span><strong>${escapeHtml(grp.questionNumber)}:</strong> ${escapeHtml(grp.instruction)}</span>
+          <div class="q-header" dir="${isPureUrdu ? 'rtl' : 'ltr'}">
+            <div style="flex:1;">
+              <span><strong>${escapeHtml(grp.questionNumber)}:</strong> ${escapeHtml(mainInstr)}</span>
+              ${
+                showDualInstr
+                  ? `<div class="urdu-line" dir="rtl">${escapeHtml(grp.instructionUrdu || '')}</div>`
+                  : ''
+              }
+            </div>
             <span class="q-marks">(${grp.attemptCount} &times; ${grp.marksPerQuestion} = ${grpTotal})</span>
           </div>
           <div class="short-grid">
             ${grp.questions
               .map((q, qi) => {
-                const qRtl = isRtlPaper || containsUrdu(q.text);
-                return `<div class="short-item" dir="${qRtl ? 'rtl' : 'ltr'}"><strong>(${qi + 1})</strong> ${escapeHtml(q.text)}</div>`;
+                const mainQ = isPureUrdu && q.textUrdu ? q.textUrdu : q.text;
+                const qRtl = isPureUrdu || containsUrdu(mainQ);
+                const showDualQ = isDualMedium && q.textUrdu && q.textUrdu.trim() && q.textUrdu !== mainQ;
+
+                if (showDualQ) {
+                  return `
+                    <div class="short-item dual-row">
+                      <div class="eng-col" dir="ltr"><strong>(${qi + 1})</strong> ${escapeHtml(mainQ)}</div>
+                      <div class="urdu-col" dir="rtl"><strong>(${qi + 1})</strong> ${escapeHtml(q.textUrdu || '')}</div>
+                    </div>
+                  `;
+                }
+                return `<div class="short-item" dir="${qRtl ? 'rtl' : 'ltr'}"><strong>(${qi + 1})</strong> ${escapeHtml(mainQ)}</div>`;
               })
               .join('')}
           </div>
@@ -124,18 +162,37 @@ export function buildPaperPrintHtml(
           ${paper.longQuestions
             .map((lq) => {
               const totalQ = (Number(lq.partAMarks) || 0) + (Number(lq.partBMarks) || 0);
-              const aRtl = isRtlPaper || containsUrdu(lq.partA);
-              const bRtl = isRtlPaper || containsUrdu(lq.partB);
+              const mainA = isPureUrdu && lq.partAUrdu ? lq.partAUrdu : lq.partA;
+              const mainB = isPureUrdu && lq.partBUrdu ? lq.partBUrdu : lq.partB;
+              const showDualA = isDualMedium && lq.partAUrdu && lq.partAUrdu.trim() && lq.partAUrdu !== mainA;
+              const showDualB = isDualMedium && lq.partBUrdu && lq.partBUrdu.trim() && lq.partBUrdu !== mainB;
+              const aRtl = isPureUrdu || containsUrdu(mainA);
+              const bRtl = isPureUrdu || containsUrdu(mainB);
+
               return `
                 <div class="long-item">
                   <div class="long-row" dir="${aRtl ? 'rtl' : 'ltr'}">
-                    <div><strong>${escapeHtml(lq.questionNumber)} (a):</strong> ${escapeHtml(lq.partA)}</div>
+                    <div style="flex:1;">
+                      <div><strong>${escapeHtml(lq.questionNumber)} (a):</strong> ${escapeHtml(mainA)}</div>
+                      ${
+                        showDualA
+                          ? `<div class="urdu-line" dir="rtl">${escapeHtml(lq.partAUrdu || '')}</div>`
+                          : ''
+                      }
+                    </div>
                     <div class="q-marks">(${lq.partAMarks})</div>
                   </div>
                   ${
-                    lq.partB && lq.partB.trim()
+                    mainB && mainB.trim()
                       ? `<div class="long-row" dir="${bRtl ? 'rtl' : 'ltr'}">
-                          <div><strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b):</strong> ${escapeHtml(lq.partB)}</div>
+                          <div style="flex:1;">
+                            <div><strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(b):</strong> ${escapeHtml(mainB)}</div>
+                            ${
+                              showDualB
+                                ? `<div class="urdu-line" dir="rtl">${escapeHtml(lq.partBUrdu || '')}</div>`
+                                : ''
+                            }
+                          </div>
                           <div class="q-marks">(${lq.partBMarks})</div>
                         </div>`
                       : ''
@@ -152,7 +209,7 @@ export function buildPaperPrintHtml(
   const answerKeyHtml = options.includeAnswerKey
     ? `
       <div class="page-break"></div>
-      <div class="paper-sheet">
+      <div class="paper-sheet" dir="ltr">
         <div class="board-header">
           <div class="inst-title">${escapeHtml(paper.instituteName)} — TEACHER ANSWER KEY</div>
           <div class="board-subtitle">${escapeHtml(paper.boardName)} | Class ${escapeHtml(paper.classLevel)} | ${escapeHtml(paper.subject)} | Code: ${escapeHtml(paper.paperCode)}</div>
@@ -165,10 +222,17 @@ export function buildPaperPrintHtml(
               <thead><tr><th>Q#</th><th>Correct Option</th><th>Answer Text</th></tr></thead>
               <tbody>
                 ${paper.mcqs
-                  .map(
-                    (m, idx) =>
-                      `<tr><td><strong>${idx + 1}</strong></td><td><strong>(${letters[m.correctIndex]})</strong></td><td>${escapeHtml(m.options[m.correctIndex])}</td></tr>`
-                  )
+                  .map((m, idx) => {
+                    const ansEng = m.options[m.correctIndex];
+                    const ansUrd = m.optionsUrdu?.[m.correctIndex];
+                    const ansDisplay =
+                      isDualMedium && ansUrd && ansUrd !== ansEng
+                        ? `${escapeHtml(ansEng)} &nbsp;|&nbsp; <span class="urdu-inline" dir="rtl">${escapeHtml(ansUrd)}</span>`
+                        : isPureUrdu && ansUrd
+                        ? `<span class="urdu-inline" dir="rtl">${escapeHtml(ansUrd)}</span>`
+                        : escapeHtml(ansEng);
+                    return `<tr><td><strong>${idx + 1}</strong></td><td><strong>(${letters[m.correctIndex]})</strong></td><td>${ansDisplay}</td></tr>`;
+                  })
                   .join('')}
               </tbody>
             </table>
@@ -207,20 +271,51 @@ export function buildPaperPrintHtml(
   <meta charset="UTF-8" />
   <title>${escapeHtml(paper.boardName)} - Class ${escapeHtml(paper.classLevel)} ${escapeHtml(paper.subject)} Question Paper</title>
   <style>
-    @page { size: A4; margin: 12mm; }
+    @page { size: A4; margin: 11mm; }
     * { box-sizing: border-box; }
     body {
-      font-family: 'Times New Roman', Georgia, 'Segoe UI', Tahoma, serif;
+      font-family: 'Times New Roman', Georgia, 'Segoe UI', Tahoma, 'Noto Nastaliq Urdu', serif;
       color: #000000;
       background: #ffffff;
       font-size: ${options.fontSizePt}pt;
-      line-height: 1.42;
+      line-height: 1.44;
       margin: 0;
       padding: 0;
     }
+    .urdu-line, .urdu-col, .urdu-opt, .urdu-inline {
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    .urdu-line {
+      margin-top: 2px;
+      color: #0f172a;
+      font-size: ${options.fontSizePt + 0.5}pt;
+      text-align: right;
+    }
+    .urdu-opt {
+      color: #1e293b;
+      font-size: ${Math.max(9, options.fontSizePt - 0.5)}pt;
+    }
+    .dual-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      border-bottom: 1px dotted #cbd5e1;
+      padding: 4px 0;
+    }
+    .eng-col {
+      flex: 1 1 52%;
+      text-align: left;
+    }
+    .urdu-col {
+      flex: 1 1 48%;
+      text-align: right;
+      font-size: ${options.fontSizePt + 0.5}pt;
+    }
     .paper-sheet {
       border: 2px solid #000000;
-      padding: 14px 16px;
+      padding: 13px 15px;
     }
     .board-header {
       text-align: center;
@@ -267,7 +362,7 @@ export function buildPaperPrintHtml(
       font-size: 10.5pt;
       padding: 4px 8px;
       margin: 10px 0 6px;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -289,15 +384,15 @@ export function buildPaperPrintHtml(
     }
     .mcq-item {
       border-bottom: 1px dotted #cbd5e1;
-      padding-bottom: 4px;
+      padding-bottom: 5px;
       break-inside: avoid;
     }
-    .mcq-q { margin-bottom: 2px; }
+    .mcq-q { margin-bottom: 3px; }
     .mcq-opts {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 2px 10px;
-      font-size: ${Math.max(9, options.fontSizePt - 1)}pt;
+      font-size: ${Math.max(8.5, options.fontSizePt - 1)}pt;
     }
     .omr-box {
       border: 1px solid #000;
@@ -335,6 +430,7 @@ export function buildPaperPrintHtml(
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 10px;
       border-bottom: 1px solid #000;
       padding-bottom: 3px;
       margin-bottom: 6px;
@@ -343,7 +439,7 @@ export function buildPaperPrintHtml(
     .short-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 4px;
+      gap: 3px;
     }
     .short-item { padding: 2px 0; break-inside: avoid; }
     .long-item {
@@ -382,6 +478,7 @@ export function buildPaperPrintHtml(
       <div class="inst-title">${escapeHtml(paper.instituteName)}</div>
       <div class="board-subtitle">${escapeHtml(paper.boardName)} — Class ${escapeHtml(paper.classLevel)} | ${escapeHtml(paper.subject)} (${escapeHtml(paper.examTitle)})</div>
       <div class="meta-row">
+        <span><strong>Medium:</strong> ${escapeHtml(paper.medium)}</span>
         <span><strong>Syllabus:</strong> ${escapeHtml(paper.syllabusScope)}</span>
         <span><strong>Shift:</strong> ${escapeHtml(paper.groupShift)}</span>
         <span><strong>Session:</strong> ${escapeHtml(paper.sessionYear)}</span>
@@ -392,7 +489,7 @@ export function buildPaperPrintHtml(
 
     ${
       options.showHeaderRollSlip
-        ? `<div class="roll-slip">
+        ? `<div class="roll-slip" dir="ltr">
             <span><strong>Student Name:</strong> __________________________</span>
             <span><strong>Roll No:</strong> _______________</span>
             <span><strong>Date:</strong> ____________</span>
@@ -421,7 +518,7 @@ export function buildPaperPrintHtml(
         : ''
     }
 
-    <div class="paper-footer">
+    <div class="paper-footer" dir="ltr">
       <span>Generated via Educare Help Desk — Punjab Boards Paper Maker (03451291610)</span>
       <span>*** Best of Luck ***</span>
     </div>
