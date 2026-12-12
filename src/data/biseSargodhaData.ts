@@ -15,6 +15,7 @@ export interface BiseAdmissionSchedule {
   category: 'Regular' | 'Private' | 'Regular & Private';
   pressNoteRef?: string;
   examStartDate?: string;
+  resultDeclarationDate?: string;
   singleFeeDate: string;
   doubleFeeDate: string;
   tripleFeeDate: string;
@@ -97,10 +98,11 @@ export const BISE_ADMISSION_SCHEDULES: BiseAdmissionSchedule[] = [
     examLevel: 'Matric (9th & 10th)',
     session: 'SSC (9th & 10th) 1st Annual Examination 2027',
     category: 'Regular & Private',
-    pressNoteRef: 'Official Press Note No. 24 (Dated: 16-11-2026) • PBCC Ref: SO(Boards)Meeting/PBCC/2026 (10-11-2026)',
+    pressNoteRef: 'PBCC Revised Notification No. SO(Boards)Meetings/PBCC/2026 (Dated: 11-12-2026) & BISE Press Note No. 24',
     examStartDate: 'March 16, 2027 (16-03-2027)',
-    singleFeeDate: '10-11-2026 to 11-12-2026',
-    doubleFeeDate: '12-12-2026 to 28-12-2026',
+    resultDeclarationDate: 'July 20, 2027 (20-07-2027)',
+    singleFeeDate: '10-11-2026 to 21-12-2026 (Extended)',
+    doubleFeeDate: '22-12-2026 to 28-12-2026',
     tripleFeeDate: '29-12-2026 to 11-01-2027',
     lateTripleFeeDate: 'From 12-01-2027 onward: Triple Fee + PKR 500/day fine (pay challan & submit at Board/Exam Center the same day)',
     feeScience: 2730,
@@ -129,10 +131,10 @@ export const BISE_ADMISSION_SCHEDULES: BiseAdmissionSchedule[] = [
       }
     ],
     additionalFeeNotes: [
-      'Current Window (As of Dec 12, 2026): Single Fee closed Dec 11; Double Fee is NOW ACTIVE from 12-12-2026 to 28-12-2026.',
-      'First-time Private candidates must pay PKR 3,330 Registration Fee in addition to exam fee.',
-      'First-time Class 10th / Combined candidates & Marks Improvement candidates must pay PKR 1,000 Sanad Fee.',
-      'Punjab Govt School regular students (Single Fee cutoff 11-12-2026) paid PKR 1,830 total; late Double/Triple rules follow PBCC schedule.'
+      'Revised PBCC Notification (11-12-2026): Single Fee EXTENDED and NOW ACTIVE from 10-11-2026 to 21-12-2026 across all Punjab BISEs!',
+      'Double Fee Window: 22-12-2026 to 28-12-2026 | Triple Fee: 29-12-2026 to 11-01-2027 (+PKR 500/day fine from 12-01-2027).',
+      'SSC (10th Class) 1st Annual 2027 Exam starts 16-03-2027; Result Declaration scheduled for 20-07-2027.',
+      'First-time Private candidates pay PKR 3,330 Registration Fee; Class 10th/Combined/Improvement pay PKR 1,000 Sanad Fee; Govt School Regular (up to 21-12-2026) pay PKR 1,830 total.'
     ],
     status: 'Open',
     guidelines: [
@@ -465,8 +467,8 @@ export const BISE_FAQS = [
     a: 'You can check your result by entering your 6-digit Roll Number in our instant Result Checker tab, or by visiting the official portal at bisesargodha.edu.pk. You can also check via SMS by sending your Roll Number to 800290.'
   },
   {
-    q: 'What are the Matric (9th & 10th) 1st Annual 2027 deadlines and payment rules under Press Note No. 24?',
-    a: 'Per Press Note No. 24 (16-11-2026), exams start on 16-03-2027. Single Fee is 10-11-2026 to 11-12-2026, Double Fee is 12-12-2026 to 28-12-2026, Triple Fee is 29-12-2026 to 11-01-2027, and Triple Fee + Rs. 500/day applies from 12-01-2027. Check your Proofread Slip carefully, pay ONLY the linked challan (never an Open challan) at any UBL branch or via QR Code Scan & Pay (JazzCash, EasyPaisa, UBL Digital), then Print Finalized Form, get it attested, and submit via post or 49-Tail Facilitation Center.'
+    q: 'What are the Revised Matric (9th & 10th) 1st Annual 2027 deadlines and result date under PBCC Notification (11-12-2026)?',
+    a: 'Per PBCC Revised Notification No. SO(Boards)Meetings/PBCC/2026 (11-12-2026) & BISE Sargodha schedule: Single Fee is extended from 10-11-2026 to 21-12-2026, Double Fee is 22-12-2026 to 28-12-2026, Triple Fee is 29-12-2026 to 11-01-2027 (+Rs. 500/day from 12-01-2027). SSC (10th) Annual Exam commences 16-03-2027 and SSC (10th Class) Result will be declared on 20-07-2027. Check your Proofread Slip carefully, pay ONLY the linked challan via UBL or QR Scan & Pay, then Print Finalized Form.'
   },
   {
     q: 'What is the procedure for Degree / Sanad Verification for IBCC or Job appointment?',

@@ -28,7 +28,7 @@ const QUICK_TOPICS = [
     id: 'admissions',
     label: 'Admission Dates',
     reply:
-      'AIOU Spring & Autumn admission schedules plus BISE Sargodha Matric 2027 dates (Single fee deadline: Dec 11, 2026) are available in our Calendar and Board portals.',
+      'AIOU Spring & Autumn admission schedules plus Revised PBCC / BISE Sargodha Matric 2027 dates (Single fee extended to Dec 21, 2026; Exam Mar 16; Result Jul 20, 2027) are updated in our Calendar and Board portals.',
     actionLabel: 'Open Academic Calendar',
     actionTab: 'academic-calendar',
   },

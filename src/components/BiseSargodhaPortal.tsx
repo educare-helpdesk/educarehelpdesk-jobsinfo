@@ -66,18 +66,19 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
   const [verificationUrgency, setVerificationUrgency] = useState<'normal' | 'urgent'>('normal');
   const [copiesCount, setCopiesCount] = useState<number>(1);
 
-  // Admission Fee Calculator State (aligned with Press Note No. 24)
+  // Admission Fee Calculator State (aligned with PBCC Revised Notification 11-12-2026 & Press Note No. 24)
   const [calcLevel, setCalcLevel] = useState<'matric' | 'inter'>('matric');
   const [calcPart, setCalcPart] = useState<'part1' | 'part2' | 'combined'>('part1');
   const [calcCategory, setCalcCategory] = useState<'regular' | 'private'>('private');
   const [calcGroup, setCalcGroup] = useState<'science' | 'arts'>('science');
-  const [calcTiming, setCalcTiming] = useState<'single' | 'double' | 'triple'>('double');
+  const [calcTiming, setCalcTiming] = useState<'single' | 'double' | 'triple'>('single');
   const [isFirstTimePrivate, setIsFirstTimePrivate] = useState<boolean>(true);
   const [isSanadRequired, setIsSanadRequired] = useState<boolean>(false);
   const [isGovtSchoolRegular, setIsGovtSchoolRegular] = useState<boolean>(false);
 
-  // Official Press Note No. 24 Image Modal
+  // Official Press Note & Revised PBCC Notification Modal
   const [showPressNoteModal, setShowPressNoteModal] = useState<boolean>(false);
+  const [activeNoticeImage, setActiveNoticeImage] = useState<'bise-revised' | 'pbcc-letter' | 'press-note-24'>('bise-revised');
 
   // Handle Result Search
   const handleSearchRoll = (roll: string) => {
@@ -622,84 +623,132 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
       {/* ==================== TAB 2: ONLINE ADMISSIONS 2027 ==================== */}
       {activeSubTab === 'admissions' && (
         <div className="space-y-6">
-          {/* Official Press Note No. 24 Highlight + Embedded Notice Image */}
+          {/* Official PBCC Revised Schedule (11-12-2026) & BISE Sargodha Embedded Official Images */}
           <div className="bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 text-white rounded-3xl p-5 sm:p-7 border-2 border-amber-400/70 shadow-lg">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div className="lg:col-span-8 space-y-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="bg-amber-400 text-slate-950 font-black text-[11px] uppercase tracking-wider px-3 py-1 rounded-full">
-                    Press Note No. 24 • Dated 16-11-2026
+              <div className="lg:col-span-7 space-y-4">
+                <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                  <span className="bg-amber-400 text-slate-950 font-black uppercase tracking-wider px-3 py-1 rounded-lg">
+                    REVISED SCHEDULE · Dated 11-12-2026
                   </span>
-                  <span className="bg-emerald-800/90 text-emerald-100 border border-emerald-600 text-[11px] font-bold px-3 py-1 rounded-full">
-                    PBCC Ref: SO(Boards)Meeting/PBCC/2026 (10-11-2026)
+                  <span className="text-emerald-200 font-mono">
+                    Ref: SO(Boards)Meetings/PBCC/2026
                   </span>
                 </div>
 
                 <div className="space-y-1.5">
                   <h2 className="text-2xl sm:text-3xl font-bold font-serif text-white">
-                    SSC (9th & 10th) 1st Annual Examination 2027 — Official Schedule
+                    SSC (9th &amp; 10th) 1st Annual Examination 2027 — Single Fee Extended
                   </h2>
                   <p className="text-emerald-100/90 text-xs sm:text-sm leading-relaxed">
-                    Exams commence on <strong className="text-amber-300">March 16, 2027 (16-03-2027)</strong>. Verify all details on your <strong>Proofread Slip</strong>, pay ONLY the linked challan at any <strong>UBL branch</strong> or via <strong>QR Code Scan & Pay</strong> (JazzCash, EasyPaisa, UBL Digital), then print & attest your Finalized Form.
+                    Per PBCC Notification dated <strong className="text-amber-300">11-12-2026</strong>, Single Fee has been extended through <strong className="text-amber-300">December 21, 2026</strong> across all Punjab BISEs. Exams commence on <strong className="text-amber-300">16-03-2027</strong> and SSC (10th Class) Result will be declared on <strong className="text-amber-300">20-07-2027</strong>.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-                  <div className="bg-slate-900/80 p-3 rounded-xl border border-emerald-700/70">
-                    <span className="text-[10px] font-bold text-emerald-300 uppercase block">1. Single Fee</span>
-                    <span className="font-extrabold text-white">10-11-2026 to 11-12-2026</span>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs font-mono tabular-nums">
+                  <div className="bg-slate-900/85 p-3 rounded-xl border border-amber-400">
+                    <span className="text-[10px] font-sans font-bold text-amber-300 uppercase block">1. Single Fee (Active)</span>
+                    <span className="font-extrabold text-white">10-11-2026 to 21-12-2026</span>
                   </div>
-                  <div className="bg-slate-900/80 p-3 rounded-xl border border-amber-400">
-                    <span className="text-[10px] font-bold text-amber-300 uppercase block">2. Double Fee (Active)</span>
-                    <span className="font-extrabold text-white">12-12-2026 to 28-12-2026</span>
+                  <div className="bg-slate-900/85 p-3 rounded-xl border border-emerald-700/70">
+                    <span className="text-[10px] font-sans font-bold text-emerald-300 uppercase block">2. Double Fee</span>
+                    <span className="font-extrabold text-white">22-12-2026 to 28-12-2026</span>
                   </div>
-                  <div className="bg-slate-900/80 p-3 rounded-xl border border-rose-500/50">
-                    <span className="text-[10px] font-bold text-rose-300 uppercase block">3. Triple Fee</span>
+                  <div className="bg-slate-900/85 p-3 rounded-xl border border-rose-500/60">
+                    <span className="text-[10px] font-sans font-bold text-rose-300 uppercase block">3. Triple Fee</span>
                     <span className="font-extrabold text-white">29-12-2026 to 11-01-2027</span>
                   </div>
-                  <div className="bg-slate-900/80 p-3 rounded-xl border border-red-500/60">
-                    <span className="text-[10px] font-bold text-red-300 uppercase block">4. After 11-01-2027</span>
-                    <span className="font-extrabold text-white">Triple + PKR 500/day</span>
+                  <div className="bg-slate-900/85 p-3 rounded-xl border border-emerald-600/70">
+                    <span className="text-[10px] font-sans font-bold text-emerald-300 uppercase block">Exam Commencement</span>
+                    <span className="font-extrabold text-amber-300">16-03-2027</span>
+                  </div>
+                  <div className="bg-slate-900/85 p-3 rounded-xl border border-emerald-600/70">
+                    <span className="text-[10px] font-sans font-bold text-emerald-300 uppercase block">10th Result Date</span>
+                    <span className="font-extrabold text-amber-300">20-07-2027</span>
+                  </div>
+                  <div className="bg-slate-900/85 p-3 rounded-xl border border-red-500/60">
+                    <span className="text-[10px] font-sans font-bold text-red-300 uppercase block">After 11-01-2027</span>
+                    <span className="font-extrabold text-white">Triple + Rs. 500/day</span>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 pt-1">
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
                   <button
                     type="button"
-                    onClick={() => setShowPressNoteModal(true)}
-                    className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-xs transition-all shadow-md flex items-center gap-1.5"
+                    onClick={() => {
+                      setActiveNoticeImage('bise-revised');
+                      setShowPressNoteModal(true);
+                    }}
+                    className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-3.5 py-2 rounded-xl text-xs transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
                   >
-                    <Maximize2 className="w-4 h-4" />
-                    <span>View Official Press Note Image</span>
+                    <Maximize2 className="w-3.5 h-3.5" />
+                    <span>View BISE Schedule Poster</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveNoticeImage('pbcc-letter');
+                      setShowPressNoteModal(true);
+                    }}
+                    className="bg-slate-800 hover:bg-slate-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition-all border border-slate-600 flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <FileCheck className="w-3.5 h-3.5 text-amber-300" />
+                    <span>View PBCC Notification (11-12-2026)</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setActiveSubTab('fee-calculator')}
-                    className="bg-emerald-700 hover:bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl text-xs transition-all border border-emerald-500"
+                    className="bg-emerald-700 hover:bg-emerald-600 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition-all border border-emerald-500 cursor-pointer"
                   >
-                    Calculate Exact 2027 Fee →
+                    Calculate Exact 2027 Fee &rarr;
                   </button>
                 </div>
               </div>
 
-              {/* Embedded Official Press Note Image Preview */}
-              <div className="lg:col-span-4">
+              {/* Embedded Official Revised Schedule & PBCC Notification Previews */}
+              <div className="lg:col-span-5 grid grid-cols-2 gap-3">
                 <button
                   type="button"
-                  onClick={() => setShowPressNoteModal(true)}
-                  className="group relative w-full bg-white rounded-2xl p-2 border-2 border-amber-400/80 shadow-xl overflow-hidden text-left transition-transform hover:scale-[1.01]"
-                  title="Click to enlarge BISE Sargodha Press Note No. 24"
+                  onClick={() => {
+                    setActiveNoticeImage('bise-revised');
+                    setShowPressNoteModal(true);
+                  }}
+                  className="group relative w-full bg-white rounded-2xl p-2 border-2 border-amber-400/80 shadow-xl overflow-hidden text-left transition-transform hover:scale-[1.01] cursor-pointer"
+                  title="Click to enlarge BISE Sargodha SSC 1st Annual 2027 Revised Admission Schedule"
                 >
                   <img
-                    src="/assets/aistudio/NBISE_db32f838.PNG"
-                    alt="BISE Sargodha Official Press Note No. 24 Dated 16-11-2026 SSC 1st Annual Exam 2027"
-                    className="w-full h-56 object-cover object-top rounded-xl"
+                    src="/assets/aistudio/928408076_1196875906329640_6377925953978257594_n_18e5dfcf.jpg"
+                    alt="BISE Sargodha SSC Matric 1st Annual Examination 2027 Revised Admission Schedule"
+                    className="w-full h-48 object-cover object-top rounded-xl"
                   />
                   <div className="mt-2 px-1 flex items-center justify-between text-[11px] font-bold text-slate-800">
-                    <span>BISE Sargodha Press Note #24</span>
-                    <span className="text-emerald-800 flex items-center gap-1">
-                      <Maximize2 className="w-3.5 h-3.5" />
-                      Enlarge
+                    <span>BISE Sargodha Schedule</span>
+                    <span className="text-emerald-800 flex items-center gap-0.5 shrink-0">
+                      <Maximize2 className="w-3 h-3" />
+                      Zoom
+                    </span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveNoticeImage('pbcc-letter');
+                    setShowPressNoteModal(true);
+                  }}
+                  className="group relative w-full bg-white rounded-2xl p-2 border-2 border-emerald-400/80 shadow-xl overflow-hidden text-left transition-transform hover:scale-[1.01] cursor-pointer"
+                  title="Click to enlarge PBCC Official Notification Dated 11-12-2026"
+                >
+                  <img
+                    src="/assets/aistudio/937446996_1489500266711050_2485837177680372175_n_2dd133f8.jpg"
+                    alt="Punjab Boards Committee of Chairmen PBCC Notification SO(Boards)Meetings/PBCC/2026 Dated 11-12-2026"
+                    className="w-full h-48 object-cover object-top rounded-xl"
+                  />
+                  <div className="mt-2 px-1 flex items-center justify-between text-[11px] font-bold text-slate-800">
+                    <span>PBCC Official Notice</span>
+                    <span className="text-emerald-800 flex items-center gap-0.5 shrink-0">
+                      <Maximize2 className="w-3 h-3" />
+                      Zoom
                     </span>
                   </div>
                 </button>
@@ -763,12 +812,16 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                   </div>
 
                   {sched.examStartDate && (
-                    <div className="bg-emerald-900 text-white rounded-xl px-4 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+                    <div className="bg-emerald-900 text-white rounded-xl px-4 py-2.5 text-xs flex flex-wrap items-center justify-between gap-3">
                       <span className="font-bold flex items-center gap-1.5">
                         <Calendar className="w-4 h-4 text-amber-300" />
-                        Examination Commencement Date:
+                        Exam Starts: <strong className="text-amber-300 font-extrabold">{sched.examStartDate}</strong>
                       </span>
-                      <strong className="text-amber-300 font-extrabold">{sched.examStartDate}</strong>
+                      {sched.resultDeclarationDate && (
+                        <span className="font-bold flex items-center gap-1.5">
+                          Result (10th): <strong className="text-amber-300 font-extrabold">{sched.resultDeclarationDate}</strong>
+                        </span>
+                      )}
                     </div>
                   )}
 
@@ -776,15 +829,15 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                   <div className="bg-white rounded-xl border border-slate-200 p-3 text-xs space-y-2 font-medium">
                     <div className="flex justify-between items-center py-1 border-b border-slate-100">
                       <span className="text-slate-600">Single Fee Deadline:</span>
-                      <span className="font-extrabold text-emerald-800">{sched.singleFeeDate}</span>
+                      <span className="font-extrabold text-emerald-800 font-mono tabular-nums">{sched.singleFeeDate}</span>
                     </div>
                     <div className="flex justify-between items-center py-1 border-b border-slate-100">
                       <span className="text-slate-600">Double Fee Deadline:</span>
-                      <span className="font-extrabold text-amber-700">{sched.doubleFeeDate}</span>
+                      <span className="font-extrabold text-amber-700 font-mono tabular-nums">{sched.doubleFeeDate}</span>
                     </div>
                     <div className={`flex justify-between items-center py-1 ${sched.lateTripleFeeDate ? 'border-b border-slate-100' : ''}`}>
                       <span className="text-slate-600">Triple Fee Deadline:</span>
-                      <span className="font-extrabold text-red-700">{sched.tripleFeeDate}</span>
+                      <span className="font-extrabold text-red-700 font-mono tabular-nums">{sched.tripleFeeDate}</span>
                     </div>
                     {sched.lateTripleFeeDate && (
                       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1 gap-1 text-red-800">
@@ -802,7 +855,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                           <span>Official SSC Examination Fee Schedule (PKR — Includes Dev Fund & Scholarship Fee)</span>
                           {sched.govtSchoolTotalFee && (
                             <span className="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-md text-[10px] font-black">
-                              Govt School Regular (up to 11-12-2026): PKR {sched.govtSchoolTotalFee.toLocaleString()}
+                              Govt School Regular (up to 21-12-2026): PKR {sched.govtSchoolTotalFee.toLocaleString()}
                             </span>
                           )}
                         </div>
@@ -1344,7 +1397,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      Single Fee (up to 11-12)
+                      Single Fee (up to 21-12)
                     </button>
                     <button
                       onClick={() => setCalcTiming('double')}
@@ -1354,7 +1407,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      Double Fee (2x)
+                      Double Fee (22–28 Dec)
                     </button>
                     <button
                       onClick={() => setCalcTiming('triple')}
@@ -1364,7 +1417,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      Triple Fee (3x)
+                      Triple Fee (29 Dec–11 Jan)
                     </button>
                   </div>
                 </div>
@@ -1414,7 +1467,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                       <span>
                         <strong>Punjab Govt School Regular Concession (PKR 1,830 total)</strong>
                         <span className="block text-[11px] text-slate-500">
-                          Valid ONLY up to Single Fee cutoff (11-12-2026): Dev Fund Rs. 350 + Processing Rs. 1,000 + Scholarship Rs. 180 + Sports Rs. 300. Standard Double/Triple rates apply after cutoff.
+                          Valid up to extended Single Fee cutoff (21-12-2026): Dev Fund Rs. 350 + Processing Rs. 1,000 + Scholarship Rs. 180 + Sports Rs. 300. Standard Double/Triple rates apply after cutoff.
                         </span>
                       </span>
                     </label>
@@ -1433,8 +1486,8 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                   </div>
                   <p className="text-xs text-slate-300">
                     {feeBreakdown.isGovtConcessionApplied
-                      ? 'Punjab Govt School Regular Student concession applied (valid up to 11-12-2026).'
-                      : 'Includes Dev Fund & Scholarship Fee per BISE Sargodha Press Note No. 24 (16-11-2026).'}
+                      ? 'Punjab Govt School Regular Student concession applied (valid up to 21-12-2026).'
+                      : 'Includes Dev Fund & Scholarship Fee per PBCC Revised Notification (11-12-2026) & Press Note No. 24.'}
                   </p>
                 </div>
 
@@ -1568,7 +1621,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
         </div>
       )}
 
-      {/* Official Press Note No. 24 Enlarge Modal */}
+      {/* Official Revised Schedule & PBCC Notification Enlarge Modal */}
       {showPressNoteModal && (
         <div
           className="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4"
@@ -1581,25 +1634,82 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
             <div className="bg-emerald-950 text-white px-5 py-3 flex items-center justify-between gap-3">
               <div>
                 <span className="text-[11px] font-bold text-amber-300 uppercase tracking-wider block">
-                  BISE Sargodha Official Notice • 16-11-2026
+                  {activeNoticeImage === 'bise-revised'
+                    ? 'BISE Sargodha Revised Schedule • Dec 11, 2026'
+                    : activeNoticeImage === 'pbcc-letter'
+                    ? 'PBCC Official Notification • Ref SO(Boards)Meetings/PBCC/2026 (11-12-2026)'
+                    : 'BISE Sargodha Official Notice • Press Note No. 24 (16-11-2026)'}
                 </span>
                 <h3 className="text-sm sm:text-base font-bold font-serif">
-                  Press Note No. 24 — SSC (9th & 10th) 1st Annual Examination 2027
+                  {activeNoticeImage === 'bise-revised'
+                    ? 'SSC (Matric) 1st Annual Examination 2027 — Revised Admission Schedule'
+                    : activeNoticeImage === 'pbcc-letter'
+                    ? 'PBCC Notification — Revised Matric 2027 Schedule for All Punjab BISEs'
+                    : 'Press Note No. 24 — SSC (9th & 10th) Fee Structure'}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowPressNoteModal(false)}
-                className="bg-slate-800 hover:bg-slate-700 text-white p-2 rounded-lg transition-colors"
-                aria-label="Close Press Note modal"
+                className="bg-slate-800 hover:bg-slate-700 text-white p-2 rounded-lg transition-colors cursor-pointer"
+                aria-label="Close Official Notice modal"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
+
+            <div className="bg-slate-900 px-5 py-2.5 flex flex-wrap gap-2 border-t border-emerald-900/70">
+              <button
+                type="button"
+                onClick={() => setActiveNoticeImage('bise-revised')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                  activeNoticeImage === 'bise-revised'
+                    ? 'bg-amber-400 text-slate-950'
+                    : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+                }`}
+              >
+                1. BISE Sargodha Revised Schedule
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveNoticeImage('pbcc-letter')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                  activeNoticeImage === 'pbcc-letter'
+                    ? 'bg-amber-400 text-slate-950'
+                    : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+                }`}
+              >
+                2. PBCC Notification (11-12-2026)
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveNoticeImage('press-note-24')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                  activeNoticeImage === 'press-note-24'
+                    ? 'bg-amber-400 text-slate-950'
+                    : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+                }`}
+              >
+                3. Press Note #24 Fee Chart
+              </button>
+            </div>
+
             <div className="p-4 overflow-y-auto bg-slate-100 flex justify-center">
               <img
-                src="/assets/aistudio/NBISE_db32f838.PNG"
-                alt="BISE Sargodha Press Note No. 24 Full Official Schedule and Fee Structure"
+                src={
+                  activeNoticeImage === 'bise-revised'
+                    ? '/assets/aistudio/928408076_1196875906329640_6377925953978257594_n_18e5dfcf.jpg'
+                    : activeNoticeImage === 'pbcc-letter'
+                    ? '/assets/aistudio/937446996_1489500266711050_2485837177680372175_n_2dd133f8.jpg'
+                    : '/assets/aistudio/NBISE_db32f838.PNG'
+                }
+                alt={
+                  activeNoticeImage === 'bise-revised'
+                    ? 'BISE Sargodha SSC Matric 1st Annual Examination 2027 Revised Admission Schedule'
+                    : activeNoticeImage === 'pbcc-letter'
+                    ? 'Punjab Boards Committee of Chairmen Official Notification Dated 11-12-2026'
+                    : 'BISE Sargodha Press Note No. 24 Full Official Schedule and Fee Structure'
+                }
                 className="max-w-full h-auto rounded-lg border border-slate-300 shadow-sm"
               />
             </div>

@@ -8,10 +8,10 @@ export const AIOU_NEWS_ALERTS: AiouNewsAlert[] = [
   {
     id: 'news-pbcc-matric-2027',
     category: 'PBCC',
-    tagText: 'PBCC DOUBLE FEE LIVE',
-    headline: 'PBCC & Punjab Boards Matric 2027: Double Fee Open (Dec 12–28) • Exam Starts Mar 16',
-    detail: 'Per PBCC Notification & BISE Press Note No. 24: Single Fee closed Dec 11. Online admission & registration with Double Fee runs Dec 12–28, 2026 (Triple Fee: Dec 29–Jan 11) across all 9 Punjab BISEs (Sargodha, Lahore, Rawalpindi, Faisalabad, Multan, Gujranwala, Bahawalpur, DG Khan, Sahiwal).',
-    date: 'Dec 12 – Dec 28, 2026',
+    tagText: 'PBCC SINGLE FEE EXTENDED',
+    headline: 'PBCC & BISEs Revised Matric 2027: Single Fee Extended to Dec 21 • Exam Mar 16 • Result Jul 20',
+    detail: 'Per PBCC Notification No. SO(Boards)Meetings/PBCC/2026 (11-12-2026): Single Fee extended to Dec 21, 2026; Double Fee runs Dec 22–28; Triple Fee Dec 29–Jan 11 across all 9 Punjab BISEs. SSC Exam starts 16-03-2027 & 10th Result declares 20-07-2027.',
+    date: 'Dec 11 – Dec 21, 2026 (Single Fee)',
     isUrgent: true,
     actionTab: 'bise-sargodha',
     linkUrl: 'https://bisesargodha.edu.pk'

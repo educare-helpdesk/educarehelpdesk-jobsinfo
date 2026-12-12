@@ -1551,22 +1551,22 @@ export const PAKISTAN_JOB_UPDATES: JobItem[] = [
 export const PUNJAB_GOV_NOTIFICATIONS: PunjabGovNotification[] = [
   {
     id: 'notif-pbcc-2027',
-    title: 'PBCC & 9 Punjab BISEs Matric 2027 Double Fee Admission & Exam Schedule Notification',
-    notificationNumber: 'SO(Boards)Meeting/PBCC/2026 • Press Note 24',
+    title: 'PBCC & 9 Punjab BISEs Matric 2027 Revised Admission Schedule Notification (Single Fee Extended Dec 21)',
+    notificationNumber: 'No. SO(Boards)Meetings/PBCC/2026 • Dated 11-12-2026',
     department: 'Punjab Boards Committee of Chairmen (PBCC) & BISEs Punjab',
     category: 'PBCC & Board Schedules',
-    dateIssued: 'December 12, 2026',
-    summary: 'Per PBCC unified schedule: Single Fee for SSC (9th & 10th) 1st Annual Exam 2027 closed Dec 11. Online admission and registration with Double Fee is open Dec 12–28, 2026 (Triple Fee: Dec 29–Jan 11, 2027). Exams begin March 16, 2027.',
+    dateIssued: 'December 11, 2026',
+    summary: 'Per PBCC Notification SO(Boards)Meetings/PBCC/2026 (11-12-2026) & BISE Sargodha Revised Schedule: Single Fee for SSC (9th & 10th) 1st Annual Exam 2027 is extended to Dec 21, 2026. Double Fee runs Dec 22–28, 2026; Triple Fee Dec 29–Jan 11, 2027. Exam commences March 16, 2027; Result declares July 20, 2027.',
     keyDirectives: [
-      'Double Fee Window Active: 12-12-2026 to 28-12-2026 | Triple Fee: 29-12-2026 to 11-01-2027 (+Rs. 500/day fine afterward).',
+      'Single Fee Extended: 10-11-2026 to 21-12-2026 | Double Fee: 22-12-2026 to 28-12-2026 | Triple Fee: 29-12-2026 to 11-01-2027 (+Rs. 500/day fine afterward).',
+      'SSC Part-II (10th Class) 1st Annual Exam 2027 commences on 16-03-2027; Declaration of Result on 20-07-2027.',
       'Applicable uniformly across Sargodha, Lahore, Rawalpindi, Faisalabad, Multan, Gujranwala, Bahawalpur, DG Khan, and Sahiwal boards.',
-      'Pay ONLY the linked challan downloaded with the Proofread Form via UBL or QR Scan & Pay (JazzCash, EasyPaisa, UBL Digital).',
-      'HSSC (11th & 12th) 1st Annual 2027 online admission registration opens January 20, 2027.'
+      'Pay ONLY the linked challan downloaded with the Proofread Form via UBL or QR Scan & Pay (JazzCash, EasyPaisa, UBL Digital).'
     ],
     applicableTo: 'All Regular & Private 9th, 10th, 11th & 12th Candidates across all 9 Punjab Boards',
     downloadUrl: 'https://www.bisesargodha.edu.pk',
     verified: true,
-    tags: ['PBCC', 'BISE Schedule', 'Double Fee', 'Matric 2027', 'Online Registration']
+    tags: ['PBCC', 'BISE Schedule', 'Single Fee Extended', 'Matric 2027', 'Online Registration']
   },
   {
     id: 'notif-sed-postpone-winter',

@@ -35,18 +35,18 @@ export const AIOU_EXAM_SESSIONS: ExamSession[] = [
   },
   {
     id: 'bise-matric-single-fee',
-    level: 'BISE Sargodha Matric 2027 (Single Fee)',
-    sessionName: 'SSC (9th & 10th) 1st Annual 2027 Admission Deadline',
-    targetDateISO: '2026-12-11T23:59:59',
+    level: 'BISE Sargodha Matric 2027 (Single Fee Extended)',
+    sessionName: 'SSC (9th & 10th) 1st Annual 2027 Revised Admission Deadline',
+    targetDateISO: '2026-12-21T23:59:59',
     status: 'Urgent',
-    rollNumberSlipStatus: 'Press Note No. 24 (Dated: 16-11-2026)',
-    dateSheetStatus: 'Exam Starts: March 16, 2027',
-    description: 'Single Fee deadline for BISE Sargodha Matric (9th & 10th) 1st Annual Examination 2027. Double Fee runs Dec 12–28 and Triple Fee Dec 29–Jan 11.',
+    rollNumberSlipStatus: 'PBCC Notification (11-12-2026) & Press Note 24',
+    dateSheetStatus: 'Exam: 16-03-2027 · Result: 20-07-2027',
+    description: 'Revised Single Fee deadline extended to Dec 21, 2026 for all Punjab BISEs Matric (9th & 10th) 1st Annual Exam 2027. Double Fee runs Dec 22–28 and Triple Fee Dec 29–Jan 11.',
     keyPreparationSteps: [
       'Review Proofread Slip carefully before paying; pay linked challan at UBL or via QR Code (JazzCash / EasyPaisa / UBL Digital).',
       'First-time private candidates include PKR 3,330 registration fee; 10th/Combined candidates include PKR 1,000 Sanad fee.',
-      'Punjab Govt school regular students pay PKR 1,830 total before Dec 11 cutoff.',
-      'Print Finalized Form after payment, attest from affiliated school, and submit at 49-Tail Sargodha Facilitation Center.'
+      'Punjab Govt school regular students pay PKR 1,830 total before Dec 21, 2026 Single Fee cutoff.',
+      'Print Finalized Form after payment, attest from affiliated school, and submit via post or 49-Tail Facilitation Center.'
     ]
   },
   {

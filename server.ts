@@ -206,11 +206,11 @@ app.post("/api/inquiry", (req, res) => {
 const FALLBACK_AIOU_NEWS = [
   {
     id: 'alert-pbcc-matric-2027',
-    headline: 'PBCC & Punjab BISEs Matric 2027: Double Fee Open (Dec 12–28) • Exam Starts Mar 16',
+    headline: 'PBCC & BISEs Revised Matric 2027: Single Fee Extended Dec 21 • Exam Mar 16 • Result Jul 20',
     category: 'PBCC',
-    tagText: 'PBCC DOUBLE FEE LIVE',
-    date: 'Dec 12 – Dec 28, 2026',
-    detail: 'Per PBCC Notification & BISE Press Note No. 24: Single Fee closed Dec 11. Online admission & registration with Double Fee runs Dec 12–28, 2026 (Triple Fee: Dec 29–Jan 11) across all 9 Punjab BISEs (Sargodha, Lahore, Rawalpindi, Faisalabad, Multan, Gujranwala, Bahawalpur, DG Khan, Sahiwal).',
+    tagText: 'PBCC SINGLE FEE EXTENDED',
+    date: 'Dec 11 – Dec 21, 2026 (Single Fee)',
+    detail: 'Per PBCC Notification No. SO(Boards)Meetings/PBCC/2026 (11-12-2026): Single Fee extended to Dec 21, 2026; Double Fee runs Dec 22–28; Triple Fee Dec 29–Jan 11 across all 9 Punjab BISEs (Sargodha, Lahore, Rawalpindi, Faisalabad, Multan, Gujranwala, Bahawalpur, DG Khan, Sahiwal). SSC Exam starts 16-03-2027 & 10th Result declares 20-07-2027.',
     isUrgent: true,
     actionTab: 'bise-sargodha',
     linkUrl: 'https://www.bisesargodha.edu.pk'
@@ -287,24 +287,24 @@ const FALLBACK_AIOU_NEWS = [
 const FALLBACK_ACADEMIC_UPDATES = [
   {
     id: 'acad-pbcc-matric-2027',
-    title: 'PBCC & 9 Punjab BISEs SSC (9th/10th) Annual 2027: Double Fee Open (Dec 12–28)',
+    title: 'PBCC Revised Schedule: SSC (9th/10th) Annual 2027 Single Fee Extended to Dec 21',
     category: 'BISE & Punjab Boards',
-    badge: 'PBCC DOUBLE FEE LIVE',
+    badge: 'SINGLE FEE EXTENDED',
     badgeType: 'urgent',
     publishedDate: 'December 12, 2026',
-    source: 'PBCC & BISE Sargodha / Punjab Boards',
-    summary: 'Per PBCC Notification & BISE Press Note No. 24: Single Fee closed Dec 11, 2026. Online admission and registration with Double Fee is NOW OPEN from Dec 12 to Dec 28, 2026 across all 9 Punjab Boards (Sargodha, Lahore, Rawalpindi, Faisalabad, Multan, Gujranwala, Bahawalpur, DG Khan, Sahiwal). Annual exams start March 16, 2027.',
+    source: 'PBCC (No. SO(Boards)Meetings/PBCC/2026) & BISE Sargodha',
+    summary: 'Per PBCC Official Notification Dated 11-12-2026 & BISE Sargodha Revised Admission Schedule: Single Fee for SSC (9th & 10th) 1st Annual Examination 2027 has been EXTENDED from 10-11-2026 to 21-12-2026 across all 9 Punjab Boards (Sargodha, Lahore, Rawalpindi, Faisalabad, Multan, Gujranwala, Bahawalpur, DG Khan, Sahiwal). SSC (10th) exams commence 16-03-2027 and Result will be declared on 20-07-2027.',
     keyHighlights: [
-      'Fee Timeline: Single (Closed Dec 11), Double (Dec 12–28, 2026), Triple (Dec 29–Jan 11, 2027), +PKR 500/day fine afterward.',
+      'Revised Fee Timeline: Single Fee Extended (10-11-2026 to 21-12-2026), Double Fee (22-12-2026 to 28-12-2026), Triple Fee (29-12-2026 to 11-01-2027, +PKR 500/day from 12-01-2027).',
+      'Commencement of SSC Part-II (10th Class) 1st Annual Exam 2027: 16-03-2027 · Declaration of SSC (10th Class) Result: 20-07-2027.',
       'Pay ONLY the linked challan generated with your Proofread Form via UBL or QR Scan & Pay (JazzCash, EasyPaisa, UBL Digital).',
-      'HSSC (11th/12th) 1st Annual 2027 online admission schedule opens in January 2027 per PBCC calendar.',
       'Educare Help Desk (03451291610) assists with proofread forms, challan generation & private admissions.'
     ],
     actionLabel: 'Open BISE & PBCC Portal',
     actionUrl: 'https://www.bisesargodha.edu.pk',
     actionTab: 'bise-sargodha',
     isUrgent: true,
-    tags: ['PBCC', 'BISE Sargodha', 'Matric 2027', 'Online Registration', 'Schedule', 'Double Fee'],
+    tags: ['PBCC', 'BISE Sargodha', 'Matric 2027', 'Revised Schedule', 'Single Fee Extended', 'Result Date'],
     groundingSources: [
       { title: 'BISE Sargodha Official Portal', uri: 'https://www.bisesargodha.edu.pk' },
       { title: 'Punjab Boards Committee of Chairmen', uri: 'https://pbcc.punjab.gov.pk' }
@@ -370,7 +370,7 @@ const FALLBACK_ACADEMIC_UPDATES = [
     source: 'PBCC Boards, AIOU Regional Services & Punjab HED',
     summary: 'Multiple official online registration portals are active for students, private candidates, and teachers: Punjab BISEs 9th/11th late registration returns & Matric 2027 admission forms, AIOU Part-Time Tutor / Resource Person e-registration, and CM Honhaar / Free Laptop merit portals.',
     keyHighlights: [
-      'PBCC / BISE Online Admission & Registration: Submit private/regular Matric 2027 forms before Double Fee closes Dec 28, 2026.',
+      'PBCC / BISE Online Admission & Registration: Submit private/regular Matric 2027 forms with Extended Single Fee until Dec 21, 2026 (Double Fee Dec 22–28).',
       'AIOU Tutor Portal (tutor.aiou.edu.pk): Register as Course Tutor / Aaghi Workshop Resource Person using CNIC and PKR 1,000 1Link challan.',
       'AIOU Spring 2027 Phase I Online Registration (Matric/FA/I.Com) opens January 15, 2027 on oas.aiou.edu.pk.',
       'HEC ETC & University BS 4-Year Spring admission registrations active across public sector campuses.'
