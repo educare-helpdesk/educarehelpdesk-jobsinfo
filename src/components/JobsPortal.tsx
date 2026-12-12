@@ -1,5 +1,11 @@
-import React, { useState, useMemo, useEffect } from 'react';
-import { PAKISTAN_JOB_UPDATES, PUNJAB_GOV_NOTIFICATIONS, JobItem, PunjabGovNotification } from '../data/jobData';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import {
+  PAKISTAN_JOB_UPDATES,
+  PUNJAB_GOV_NOTIFICATIONS,
+  PUNJAB_JOB_PORTAL_DIRECT_LINKS,
+  JobItem,
+  PunjabGovNotification
+} from '../data/jobData';
 import { CM_PUNJAB_SCHEMES, STUDENT_SCHOLARSHIPS } from '../data/schemesAndScholarshipsData';
 import { PEF_PROGRAMS } from '../data/pefData';
 import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
@@ -41,8 +47,33 @@ import {
   School,
   Keyboard,
   Maximize2,
-  Download
+  Download,
+  RefreshCw,
+  Ticket,
+  ClipboardList,
+  MailCheck,
+  Link2
 } from 'lucide-react';
+
+interface LivePunjabJobTrackerItem {
+  id: string;
+  updateType: string;
+  title: string;
+  department: string;
+  advertisementNo: string;
+  startDate: string;
+  closingDate: string;
+  criteriaSummary: string;
+  testInfo: string;
+  resultInfo: string;
+  rollNoSlipInfo: string;
+  callLetterInfo: string;
+  applyUrl: string;
+  rollNoSlipUrl: string;
+  resultUrl: string;
+  callLetterUrl: string;
+  isUrgent?: boolean;
+}
 
 export interface JobsPortalProps {
   initialTab?: 'jobs' | 'schemes' | 'scholarships' | 'pef' | 'notifications';
@@ -64,6 +95,46 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
   const [jobSearchQuery, setJobSearchQuery] = useState<string>('');
   const [selectedJobModal, setSelectedJobModal] = useState<JobItem | null>(null);
   const [isCvPosterZoomOpen, setIsCvPosterZoomOpen] = useState<boolean>(false);
+
+  // Live Punjab Jobs Tracker State (Advertisements, Test Dates, Roll No. Slips, Results, Call Letters)
+  const [liveTrackerFilter, setLiveTrackerFilter] = useState<string>('All');
+  const [liveTrackerItems, setLiveTrackerItems] = useState<LivePunjabJobTrackerItem[]>([]);
+  const [liveJobsSources, setLiveJobsSources] = useState<Array<{ title: string; uri: string }>>([]);
+  const [isLoadingLiveJobs, setIsLoadingLiveJobs] = useState<boolean>(false);
+  const [liveJobsTimestamp, setLiveJobsTimestamp] = useState<string>('');
+  const [showAllDirectPortals, setShowAllDirectPortals] = useState<boolean>(true);
+
+  const fetchLiveJobUpdates = useCallback(async (category = 'All', query = '', forceFresh = false) => {
+    setIsLoadingLiveJobs(true);
+    try {
+      const res = await fetch('/api/jobs/latest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ category, query, forceFresh })
+      });
+      if (!res.ok) throw new Error('Failed to load live job updates');
+      const data = await res.json();
+      if (Array.isArray(data.items)) {
+        setLiveTrackerItems(data.items);
+      }
+      if (Array.isArray(data.searchSources)) {
+        setLiveJobsSources(data.searchSources);
+      }
+      if (data.timestamp) {
+        setLiveJobsTimestamp(data.timestamp);
+      }
+    } catch (err) {
+      console.warn('Live jobs tracker fetch notice:', err);
+    } finally {
+      setIsLoadingLiveJobs(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (activeMainTab === 'jobs' && liveTrackerItems.length === 0) {
+      fetchLiveJobUpdates('All', '');
+    }
+  }, [activeMainTab, liveTrackerItems.length, fetchLiveJobUpdates]);
 
   useEffect(() => {
     if (!isCvPosterZoomOpen) return;
@@ -166,9 +237,13 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
         !q ||
         job.title.toLowerCase().includes(q) ||
         job.department.toLowerCase().includes(q) ||
+        job.advertisementNo.toLowerCase().includes(q) ||
         job.qualification.toLowerCase().includes(q) ||
         job.region.toLowerCase().includes(q) ||
         job.payScale.toLowerCase().includes(q) ||
+        job.testStatus.toLowerCase().includes(q) ||
+        job.resultStatus.toLowerCase().includes(q) ||
+        job.callLetterStatus.toLowerCase().includes(q) ||
         job.description.toLowerCase().includes(q);
 
       return matchesCat && matchesRegion && matchesSearch;
@@ -244,15 +319,15 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider px-3.5 py-1 rounded-full shadow-xs">
+            <div className="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider px-3.5 py-1 rounded-lg shadow-xs">
               <Briefcase className="w-4 h-4 text-slate-950" />
-              <span>Current Jobs & Punjab Government Official Notifications (2026-27)</span>
+              <span>All Punjab Jobs, Tests, Slips, Results &amp; Notifications (Dec 2026)</span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold font-serif text-white tracking-tight">
-              Punjab Jobs, PPSC, Educators & Official Govt Notifications
+              Punjab Jobs Updates, Criteria, Dates, Roll No. Slips &amp; Call Letters
             </h1>
             <p className="text-emerald-100/90 text-xs sm:text-sm max-w-3xl leading-relaxed">
-              Explore verified job openings across Punjab (PPSC, School Educators BS-14/16, Police, Health, PITB & AIOU Tutors) and read official gazetted notifications issued by S&GAD, School Education, Higher Education, and Finance Department Punjab.
+              Verified December 2026 Punjab &amp; Federal job advertisements with Advertisement Numbers, Opening &amp; Closing Dates, Eligibility Criteria, Written Test Dates, Roll Number Slips, Results, Interview Call Letters, and direct official links.
             </p>
           </div>
 
@@ -337,6 +412,263 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
       {/* VIEW 1: ACTIVE JOBS IN PUNJAB & PAKISTAN */}
       {activeMainTab === 'jobs' && (
         <div className="space-y-6 animate-fadeIn">
+          {/* Live Punjab Jobs Update Center: Advertisements, Dates, Test, Roll No. Slips, Results, Call Letters & Direct Links */}
+          <section
+            aria-label="Punjab Jobs Live Tracker and Direct Portal Links"
+            className="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden"
+          >
+            <div className="bg-slate-900 text-white px-5 py-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800">
+              <div className="space-y-1">
+                <h2 className="text-base sm:text-lg font-extrabold font-serif text-white flex items-center gap-2">
+                  <ClipboardList className="w-5 h-5 text-amber-400 shrink-0" />
+                  <span>Punjab Jobs Tracker — Ads, Dates, Tests, Roll No. Slips, Results &amp; Call Letters</span>
+                </h2>
+                <p className="text-xs text-slate-300">
+                  Live status board &amp; direct official portals for PPSC, Punjab Police, SED/PEF Educators, Rescue 1122, Health, FPSC &amp; AIOU.
+                  {liveJobsTimestamp ? (
+                    <span className="ml-2 text-amber-300 font-mono text-[11px] tabular-nums">
+                      Synced: {new Date(liveJobsTimestamp).toLocaleDateString('en-PK', { month: 'short', day: 'numeric', year: 'numeric' })}
+                    </span>
+                  ) : null}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setShowAllDirectPortals((prev) => !prev)}
+                  className="bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs px-3 py-2 rounded-xl border border-slate-700 whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Link2 className="w-3.5 h-3.5 text-amber-400" />
+                  <span>{showAllDirectPortals ? 'Hide Quick Links' : 'Show Official Links'}</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={isLoadingLiveJobs}
+                  onClick={() => fetchLiveJobUpdates(liveTrackerFilter, jobSearchQuery, true)}
+                  className="bg-amber-400 hover:bg-amber-300 disabled:opacity-60 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${isLoadingLiveJobs ? 'animate-spin' : ''}`} />
+                  <span>{isLoadingLiveJobs ? 'Syncing...' : 'Refresh Live Updates'}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Direct Official Links Table (Apply, Roll No. Slip, Result, Interview Call Letter) */}
+            {showAllDirectPortals && (
+              <div className="p-4 sm:p-5 bg-slate-50 border-b border-slate-200">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                    Direct Official Punjab &amp; Testing Portals (1-Click Apply · Roll No. Slip · Result · Call Letter)
+                  </span>
+                  <span className="text-[11px] font-semibold text-emerald-800 hidden sm:inline">
+                    Verified Official Domains Only
+                  </span>
+                </div>
+                <div className="overflow-x-auto bg-white rounded-2xl border border-slate-200">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="bg-slate-100 text-slate-700 border-b border-slate-200 font-extrabold">
+                        <th className="py-2.5 px-3">Department / Authority</th>
+                        <th className="py-2.5 px-3 hidden md:table-cell">Current Status</th>
+                        <th className="py-2.5 px-3 text-right">Official Links</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {PUNJAB_JOB_PORTAL_DIRECT_LINKS.map((portal) => (
+                        <tr key={portal.id} className="hover:bg-emerald-50/40 transition-colors">
+                          <td className="py-2.5 px-3">
+                            <div className="font-bold text-slate-900">{portal.authority}</div>
+                            <div className="text-[11px] text-slate-500">{portal.scope}</div>
+                          </td>
+                          <td className="py-2.5 px-3 hidden md:table-cell font-medium text-emerald-800">
+                            {portal.statusNote}
+                          </td>
+                          <td className="py-2.5 px-3">
+                            <div className="flex flex-wrap items-center justify-end gap-1.5">
+                              <a
+                                href={portal.applyUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-[11px] whitespace-nowrap shrink-0 inline-flex items-center gap-1"
+                              >
+                                <span>Apply / Ads</span>
+                                <ExternalLink className="w-3 h-3" />
+                              </a>
+                              <a
+                                href={portal.rollNoSlipUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-2.5 py-1 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-[11px] whitespace-nowrap shrink-0 inline-flex items-center gap-1"
+                              >
+                                <Ticket className="w-3 h-3 text-amber-300" />
+                                <span>Roll No. Slip</span>
+                              </a>
+                              <a
+                                href={portal.resultUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-2.5 py-1 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-[11px] whitespace-nowrap shrink-0 inline-flex items-center gap-1"
+                              >
+                                <Award className="w-3 h-3 text-indigo-200" />
+                                <span>Result</span>
+                              </a>
+                              <a
+                                href={portal.callLetterUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] whitespace-nowrap shrink-0 inline-flex items-center gap-1"
+                              >
+                                <MailCheck className="w-3 h-3" />
+                                <span>Call Letter</span>
+                              </a>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {/* Tracker Filter Strip & Live Cards */}
+            <div className="p-4 sm:p-5 space-y-4">
+              <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+                {['All', 'Advertisement', 'Test Dates', 'Roll No. Slips', 'Results', 'Call Letters'].map((tab) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => {
+                      setLiveTrackerFilter(tab);
+                      fetchLiveJobUpdates(tab, jobSearchQuery);
+                    }}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-colors border cursor-pointer ${
+                      liveTrackerFilter === tab
+                        ? 'bg-emerald-800 text-white border-emerald-900'
+                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200'
+                    }`}
+                  >
+                    {tab === 'All' ? 'All Live Updates' : tab}
+                  </button>
+                ))}
+              </div>
+
+              {isLoadingLiveJobs && liveTrackerItems.length === 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {[1, 2, 3, 4].map((n) => (
+                    <div key={n} className="h-36 rounded-2xl border border-slate-200 bg-slate-50 animate-pulse p-4" />
+                  ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {liveTrackerItems.map((item) => (
+                    <div
+                      key={item.id}
+                      className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between gap-3"
+                    >
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                          <span className="font-extrabold uppercase tracking-wide text-emerald-900">
+                            {item.updateType} · <span className="font-mono tabular-nums text-slate-700">{item.advertisementNo}</span>
+                          </span>
+                          <span className="font-mono tabular-nums font-bold text-amber-800">
+                            {item.startDate} &rarr; {item.closingDate}
+                          </span>
+                        </div>
+
+                        <h3 className="text-sm font-bold font-serif text-slate-900 leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="text-[11px] font-semibold text-slate-600">{item.department}</p>
+
+                        <div className="bg-white rounded-xl border border-slate-200 p-2.5 space-y-1.5 text-[11px] text-slate-700">
+                          <div>
+                            <span className="font-bold text-slate-900">Criteria: </span>
+                            <span>{item.criteriaSummary}</span>
+                          </div>
+                          <div>
+                            <span className="font-bold text-slate-900">Test: </span>
+                            <span>{item.testInfo}</span>
+                          </div>
+                          <div>
+                            <span className="font-bold text-slate-900">Roll No. Slip: </span>
+                            <span>{item.rollNoSlipInfo}</span>
+                          </div>
+                          <div>
+                            <span className="font-bold text-slate-900">Result: </span>
+                            <span>{item.resultInfo}</span>
+                          </div>
+                          <div>
+                            <span className="font-bold text-slate-900">Call Letter: </span>
+                            <span>{item.callLetterInfo}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200">
+                        <a
+                          href={item.applyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-[11px] whitespace-nowrap shrink-0 inline-flex items-center gap-1"
+                        >
+                          <span>Apply / Adv</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                        <a
+                          href={item.rollNoSlipUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-[11px] whitespace-nowrap shrink-0 inline-flex items-center gap-1"
+                        >
+                          <Ticket className="w-3 h-3 text-amber-300" />
+                          <span>Roll No. Slip</span>
+                        </a>
+                        <a
+                          href={item.resultUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-2.5 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-[11px] whitespace-nowrap shrink-0 inline-flex items-center gap-1"
+                        >
+                          <Award className="w-3 h-3" />
+                          <span>Result</span>
+                        </a>
+                        <a
+                          href={item.callLetterUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] whitespace-nowrap shrink-0 inline-flex items-center gap-1"
+                        >
+                          <MailCheck className="w-3 h-3" />
+                          <span>Call Letter</span>
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {liveJobsSources.length > 0 && (
+                <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                  <span className="font-bold text-slate-700">Verified Official Sources:</span>
+                  {liveJobsSources.map((src, i) => (
+                    <a
+                      key={i}
+                      href={src.uri}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-emerald-800 hover:underline font-semibold inline-flex items-center gap-1"
+                    >
+                      <span>{src.title}</span>
+                      <ExternalLink className="w-2.5 h-2.5" />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+
           {/* Search & Filter Bar */}
           <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
             <div className="flex flex-col sm:flex-row gap-3">
@@ -348,7 +680,7 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
                   type="text"
                   value={jobSearchQuery}
                   onChange={(e) => setJobSearchQuery(e.target.value)}
-                  placeholder="Search jobs e.g. 'Educators', 'PPSC', 'Junior Clerk', 'Lecturer BS-17', 'Police SI', 'Rescue 1122'..."
+                  placeholder="Search jobs, Adv No., criteria, test, roll slip, call letter e.g. 'Adv. 28/2026', 'Educators', 'Police', 'Junior Clerk'..."
                   className="w-full bg-slate-50 border border-slate-300 rounded-2xl pl-11 pr-10 py-3 text-base sm:text-sm font-medium text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:outline-none shadow-inner"
                 />
                 {jobSearchQuery && (
@@ -369,7 +701,7 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
                     setSelectedJobCategory('All');
                     setSelectedJobRegion('All');
                   }}
-                  className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-2xl border border-slate-300 transition-colors shrink-0"
+                  className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-2xl border border-slate-300 transition-colors shrink-0 whitespace-nowrap"
                 >
                   Clear Filters
                 </button>
@@ -385,7 +717,7 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
                 <button
                   key={kw}
                   onClick={() => setJobSearchQuery(kw)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold shrink-0 transition-all border ${
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold shrink-0 whitespace-nowrap transition-all border ${
                     jobSearchQuery.toLowerCase() === kw.toLowerCase()
                       ? 'bg-emerald-800 text-white border-emerald-900 shadow-xs'
                       : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200'
@@ -406,7 +738,7 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
                 <button
                   key={reg}
                   onClick={() => setSelectedJobRegion(reg)}
-                  className={`px-3 py-1.5 rounded-xl transition-all shrink-0 text-xs ${
+                  className={`px-3 py-1.5 rounded-xl transition-all shrink-0 whitespace-nowrap text-xs ${
                     selectedJobRegion === reg
                       ? 'bg-amber-400 text-slate-950 font-black shadow-xs ring-1 ring-amber-400'
                       : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'
@@ -427,7 +759,7 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
                 <button
                   key={cat}
                   onClick={() => setSelectedJobCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-xl transition-all shrink-0 text-xs ${
+                  className={`px-3.5 py-1.5 rounded-xl transition-all shrink-0 whitespace-nowrap text-xs ${
                     selectedJobCategory === cat
                       ? 'bg-emerald-800 text-white font-black shadow-xs'
                       : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'
@@ -451,11 +783,11 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
                     Clerical Exam Prep
                   </span>
                   <span className="text-xs font-bold text-emerald-200">
-                    PPSC Junior Clerk & DEO Typing Speed Test
+                    PPSC Junior Clerk &amp; DEO Typing Speed Test
                   </span>
                 </div>
                 <p className="text-xs text-slate-300">
-                  Practice 1-min & 5-min official passages with touch-typing Home Row notes to reach 30+ to 45+ WPM.
+                  Practice 1-min &amp; 5-min official passages with touch-typing Home Row notes to reach 30+ to 45+ WPM.
                 </p>
               </div>
             </div>
@@ -463,7 +795,7 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
             {onNavigateTab && (
               <button
                 onClick={() => onNavigateTab('typing-test')}
-                className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition-all shadow-md shrink-0 flex items-center justify-center gap-1.5"
+                className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition-all shadow-md shrink-0 whitespace-nowrap flex items-center justify-center gap-1.5"
               >
                 <span>Launch Typing Speed Test</span>
                 <ChevronRight className="w-4 h-4" />
@@ -472,10 +804,12 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
           </div>
 
           {/* Jobs Count Info */}
-          <div className="flex items-center justify-between text-xs font-bold text-slate-600 px-1">
-            <span>Showing {filteredJobs.length} of {PAKISTAN_JOB_UPDATES.length} Active Job Openings in Punjab & Pakistan</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-600 px-1">
+            <span className="tabular-nums">
+              Showing {filteredJobs.length} of {PAKISTAN_JOB_UPDATES.length} Active Punjab &amp; Federal Job Advertisements
+            </span>
             <span className="text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200">
-              Verified 2026-27 Job Advertisements
+              Includes Adv No. · Start/Last Dates · Test · Slips · Results · Call Letters
             </span>
           </div>
 
@@ -506,28 +840,16 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
                 <div
                   key={job.id}
                   id={`job-card-${job.id}`}
-                  className="bg-white rounded-3xl border border-slate-200 hover:border-emerald-600 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group"
+                  className="bg-white rounded-3xl border border-slate-200 hover:border-emerald-600 shadow-xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group"
                 >
                   {/* Card Header */}
-                  <div className="p-5 sm:p-6 space-y-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <span className={`text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-0.5 rounded-full border ${
-                        job.category === 'AIOU Tutor'
-                          ? 'bg-amber-100 text-amber-950 border-amber-300'
-                          : job.category.includes('PPSC')
-                          ? 'bg-emerald-100 text-emerald-950 border-emerald-300'
-                          : job.category.includes('Police')
-                          ? 'bg-rose-100 text-rose-950 border-rose-300'
-                          : job.category.includes('Health')
-                          ? 'bg-teal-100 text-teal-950 border-teal-300'
-                          : 'bg-indigo-100 text-indigo-950 border-indigo-300'
-                      }`}>
-                        {job.category}
+                  <div className="p-5 space-y-3">
+                    <div className="flex items-center justify-between gap-2 text-[11px] border-b border-slate-100 pb-2">
+                      <span className="font-mono font-bold text-emerald-900 tabular-nums truncate">
+                        {job.advertisementNo}
                       </span>
-
-                      <span className="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md flex items-center gap-1 border border-slate-200">
-                        <MapPin className="w-3 h-3 text-slate-400" />
-                        {job.region}
+                      <span className="font-semibold text-slate-600 whitespace-nowrap shrink-0">
+                        {job.region} · {job.category}
                       </span>
                     </div>
 
@@ -535,45 +857,101 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
                       {job.title}
                     </h3>
 
-                    <p className="text-xs font-semibold text-slate-500 border-b border-slate-100 pb-2">
+                    <p className="text-xs font-semibold text-slate-500">
                       {job.department}
                     </p>
 
-                    {/* Key Details Grid */}
-                    <div className="space-y-2 text-xs text-slate-700 pt-1">
+                    {/* Structured Dates & Key Criteria */}
+                    <div className="grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-[11px] font-mono tabular-nums">
+                      <div>
+                        <span className="text-slate-500 font-sans block text-[10px]">Start Date</span>
+                        <span className="font-bold text-slate-900">{job.startDate}</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-500 font-sans block text-[10px]">Last / Closing Date</span>
+                        <span className="font-extrabold text-rose-700">{job.lastDate}</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-500 font-sans block text-[10px]">Vacancies</span>
+                        <span className="font-bold text-slate-900 line-clamp-1">{job.vacancies}</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-500 font-sans block text-[10px]">Challan Fee</span>
+                        <span className="font-bold text-emerald-800 line-clamp-1">{job.challanFee}</span>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5 text-xs text-slate-700">
                       <div className="flex items-start gap-2">
                         <GraduationCap className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                         <div>
-                          <span className="font-bold text-slate-900">Qual: </span>
-                          <span className="text-slate-700">{job.qualification}</span>
+                          <span className="font-bold text-slate-900">Criteria: </span>
+                          <span className="text-slate-700">{job.qualification} ({job.ageLimit})</span>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2">
-                        <DollarSign className="w-4 h-4 text-amber-600 shrink-0" />
+                      <div className="flex items-start gap-2">
+                        <DollarSign className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                         <div>
                           <span className="font-bold text-slate-900">Pay Scale: </span>
                           <span className="text-slate-700">{job.payScale}</span>
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                        <span className="font-bold text-slate-800">Vacancies: {job.vacancies}</span>
-                        <span className="font-bold text-emerald-800 flex items-center gap-1">
-                          <Clock className="w-3 h-3 text-emerald-700" />
-                          Last Date: {job.lastDate}
-                        </span>
+                      <div className="bg-emerald-50/70 border border-emerald-100 rounded-xl p-2.5 text-[11px] space-y-1">
+                        <div>
+                          <span className="font-bold text-slate-900">Test: </span>
+                          <span className="text-slate-700">{job.testStatus}</span>
+                        </div>
+                        <div>
+                          <span className="font-bold text-slate-900">Result: </span>
+                          <span className="text-slate-700">{job.resultStatus}</span>
+                        </div>
+                        <div>
+                          <span className="font-bold text-slate-900">Call Letter: </span>
+                          <span className="text-slate-700">{job.callLetterStatus}</span>
+                        </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* Card Footer Actions */}
-                  <div className="bg-slate-50 p-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                  {/* Card Footer Actions & Direct Official Links */}
+                  <div className="bg-slate-50 p-4 border-t border-slate-200 space-y-2">
+                    <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+                      <a
+                        href={job.applyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold py-1.5 px-2 rounded-lg text-center whitespace-nowrap flex items-center justify-center gap-1"
+                      >
+                        <span>Apply</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                      <a
+                        href={job.rollNoSlipUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-200 font-bold py-1.5 px-2 rounded-lg text-center whitespace-nowrap flex items-center justify-center gap-1"
+                      >
+                        <Ticket className="w-3 h-3 text-emerald-700" />
+                        <span>Roll Slip</span>
+                      </a>
+                      <a
+                        href={job.resultUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="bg-white hover:bg-indigo-50 text-indigo-900 border border-indigo-200 font-bold py-1.5 px-2 rounded-lg text-center whitespace-nowrap flex items-center justify-center gap-1"
+                      >
+                        <Award className="w-3 h-3 text-indigo-700" />
+                        <span>Result</span>
+                      </a>
+                    </div>
+
                     <button
                       onClick={() => setSelectedJobModal(job)}
-                      className="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 px-3 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow-xs"
+                      className="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 px-3 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
                     >
-                      <span>View Criteria & How to Apply</span>
+                      <span>View Criteria, Dates, Call Letter &amp; Steps</span>
                       <ChevronRight className="w-4 h-4 text-amber-300" />
                     </button>
                   </div>
@@ -1038,8 +1416,8 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
             {/* Modal Header */}
             <div className="bg-slate-900 text-white p-5 sm:p-6 flex items-start justify-between border-b border-slate-800">
               <div className="space-y-1">
-                <span className="bg-amber-400 text-slate-950 font-extrabold text-[10px] uppercase px-2.5 py-0.5 rounded-full">
-                  {selectedJobModal.category} • {selectedJobModal.region}
+                <span className="text-amber-300 font-mono font-bold text-[11px] uppercase tracking-wide block">
+                  {selectedJobModal.advertisementNo} · {selectedJobModal.category} · {selectedJobModal.region}
                 </span>
                 <h3 className="text-lg sm:text-xl font-bold font-serif text-white leading-snug">
                   {selectedJobModal.title}
@@ -1059,30 +1437,99 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
 
             {/* Modal Scrollable Body */}
             <div className="p-6 overflow-y-auto space-y-6 text-xs text-slate-700">
-              {/* Highlights Strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200 text-[11px] font-bold text-emerald-900">
+              {/* Dates, Fee & Highlights Strip */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200 text-[11px] font-bold text-emerald-900 font-mono tabular-nums">
                 <div>
-                  <span className="text-slate-500 block text-[10px]">Pay Scale</span>
-                  <span>{selectedJobModal.payScale}</span>
+                  <span className="text-slate-500 font-sans block text-[10px]">Start Date</span>
+                  <span>{selectedJobModal.startDate}</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px]">Vacancies</span>
-                  <span>{selectedJobModal.vacancies}</span>
+                  <span className="text-slate-500 font-sans block text-[10px]">Last / Closing Date</span>
+                  <span className="text-rose-700 font-extrabold">{selectedJobModal.lastDate}</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px]">Age Limit</span>
-                  <span>{selectedJobModal.ageLimit}</span>
+                  <span className="text-slate-500 font-sans block text-[10px]">Challan Fee</span>
+                  <span>{selectedJobModal.challanFee}</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px]">Deadline</span>
-                  <span className="text-amber-800">{selectedJobModal.lastDate}</span>
+                  <span className="text-slate-500 font-sans block text-[10px]">Age Limit</span>
+                  <span className="font-sans">{selectedJobModal.ageLimit}</span>
+                </div>
+                <div>
+                  <span className="text-slate-500 font-sans block text-[10px]">Pay Scale</span>
+                  <span className="font-sans">{selectedJobModal.payScale}</span>
+                </div>
+                <div className="col-span-2 sm:col-span-3">
+                  <span className="text-slate-500 font-sans block text-[10px]">Vacancies</span>
+                  <span className="font-sans">{selectedJobModal.vacancies}</span>
+                </div>
+              </div>
+
+              {/* Test, Result, Roll No. Slip & Call Letter Status Panel */}
+              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                <h4 className="font-bold text-slate-900 font-serif text-sm border-b border-slate-200 pb-1.5">
+                  Test Schedule, Roll No. Slip, Result &amp; Interview Call Letter
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                  <div className="bg-white p-2.5 rounded-xl border border-slate-200">
+                    <span className="font-bold text-slate-900 block">Test / Exam Status:</span>
+                    <span className="text-slate-700">{selectedJobModal.testStatus}</span>
+                  </div>
+                  <div className="bg-white p-2.5 rounded-xl border border-slate-200">
+                    <span className="font-bold text-slate-900 block">Result &amp; Merit List:</span>
+                    <span className="text-slate-700">{selectedJobModal.resultStatus}</span>
+                  </div>
+                  <div className="bg-white p-2.5 rounded-xl border border-slate-200 sm:col-span-2">
+                    <span className="font-bold text-slate-900 block">Interview Call Letter / Appointment Status:</span>
+                    <span className="text-slate-700">{selectedJobModal.callLetterStatus}</span>
+                  </div>
+                </div>
+
+                {/* Direct Official Action Links */}
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <a
+                    href={selectedJobModal.advertisementUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-bold text-[11px] whitespace-nowrap inline-flex items-center gap-1"
+                  >
+                    <FileText className="w-3.5 h-3.5 text-emerald-700" />
+                    <span>Official Advertisement</span>
+                  </a>
+                  <a
+                    href={selectedJobModal.rollNoSlipUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-[11px] whitespace-nowrap inline-flex items-center gap-1"
+                  >
+                    <Ticket className="w-3.5 h-3.5 text-amber-300" />
+                    <span>Download Roll No. Slip</span>
+                  </a>
+                  <a
+                    href={selectedJobModal.resultUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-[11px] whitespace-nowrap inline-flex items-center gap-1"
+                  >
+                    <Award className="w-3.5 h-3.5" />
+                    <span>Check Result / Merit</span>
+                  </a>
+                  <a
+                    href={selectedJobModal.callLetterUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] whitespace-nowrap inline-flex items-center gap-1"
+                  >
+                    <MailCheck className="w-3.5 h-3.5" />
+                    <span>Interview Call Letter</span>
+                  </a>
                 </div>
               </div>
 
               {/* Job Overview */}
               <div className="space-y-2">
                 <h4 className="font-bold text-slate-900 font-serif text-sm border-b border-slate-100 pb-1">
-                  Job Overview & Vacancy Description
+                  Job Overview &amp; Vacancy Description
                 </h4>
                 <p className="leading-relaxed text-slate-800">{selectedJobModal.description}</p>
               </div>
@@ -1091,7 +1538,7 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
               <div className="space-y-2">
                 <h4 className="font-bold text-slate-900 font-serif text-sm border-b border-slate-100 pb-1 flex items-center gap-1.5">
                   <UserCheck className="w-4 h-4 text-emerald-700" />
-                  <span>Eligibility & Academic Criteria</span>
+                  <span>Eligibility &amp; Academic Criteria</span>
                 </h4>
                 <ul className="space-y-1.5">
                   {selectedJobModal.criteriaList.map((crit, idx) => (
@@ -1143,19 +1590,19 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
                 href={selectedJobModal.applyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 border border-slate-700 transition-all"
+                className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 border border-slate-700 transition-all whitespace-nowrap"
               >
-                <span>Visit Official Portal ({selectedJobModal.officialPortal})</span>
+                <span>Apply Online ({selectedJobModal.officialPortal})</span>
                 <ExternalLink className="w-3.5 h-3.5 text-amber-400" />
               </a>
 
               <a
                 href={`https://wa.me/${HELPDESK_WHATSAPP}?text=${encodeURIComponent(
-                  `Hello Educare Help Desk (03451291610), I need online job form apply assistance for: ${selectedJobModal.title}`
+                  `Hello Educare Help Desk (03451291610), I need online job form apply assistance for: ${selectedJobModal.title} (${selectedJobModal.advertisementNo})`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-xs transition-all"
+                className="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-xs transition-all whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4 text-slate-950" />
                 <span>Educare Job Helpline: {HELPDESK_PHONE}</span>

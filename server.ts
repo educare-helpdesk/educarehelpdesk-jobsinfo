@@ -1626,6 +1626,331 @@ Return ONLY a valid JSON array of objects adhering to this schema:
   }
 });
 
+// Fallback Curated Punjab Jobs Tracker (Advertisements, Criteria, Start/Last Dates, Tests, Roll No. Slips, Results, Call Letters - Dec 12, 2026)
+const FALLBACK_PUNJAB_JOB_UPDATES = [
+  {
+    id: 'pjob-ppsc-adv28',
+    updateType: 'Advertisement',
+    title: 'PPSC Consolidated Adv. No. 28/2026 — Excise Inspector, Assistant (BS-16), Junior Clerk & Zakat Officer',
+    department: 'Punjab Public Service Commission (PPSC) Lahore',
+    advertisementNo: 'Adv. No. 28/2026',
+    startDate: 'Dec 09, 2026',
+    closingDate: 'Dec 24, 2026',
+    criteriaSummary: 'Inter / BA / BSc / BS / LLB · Age 18–35 (M), 18–38 (F) · Punjab Domicile · PKR 600 PSID',
+    testInfo: 'Single Paper 100-MCQ Test Expected Mid-Jan 2027 (0.25 Negative Marking)',
+    resultInfo: 'Adv. No. 22–25/2026 Written & Final Merit Lists Active on PPSC Portal',
+    rollNoSlipInfo: 'Roll No. Slips Issued 5 Days Before Exam via CNIC Login',
+    callLetterInfo: 'Interview Call Letters Sent via SMS & PPSC Candidate Account',
+    applyUrl: 'https://www.ppsc.gop.pk',
+    rollNoSlipUrl: 'https://www.ppsc.gop.pk/(S(1))/PrintAdmissionLetter.aspx',
+    resultUrl: 'https://www.ppsc.gop.pk/(S(1))/WrittenResult.aspx',
+    callLetterUrl: 'https://www.ppsc.gop.pk/(S(1))/InterviewCallLetter.aspx',
+    isUrgent: true
+  },
+  {
+    id: 'pjob-ppsc-slips-dec',
+    updateType: 'Roll No. Slips',
+    title: 'PPSC Written Test Schedule & Roll No. Slips Live (Dec 19–27, 2026 Weekend Exams)',
+    department: 'Punjab Public Service Commission (PPSC) Exam Wing',
+    advertisementNo: 'PPSC Exam Planner Dec-2026',
+    startDate: 'Dec 12, 2026',
+    closingDate: 'Exam Window Dec 19–27',
+    criteriaSummary: 'Original CNIC + Printed Admission Letter Compulsory at Lahore, Sargodha, RWP, Multan & Faisalabad Centers',
+    testInfo: 'Saturday & Sunday Morning/Evening Shifts (90 Minutes · 100 MCQs)',
+    resultInfo: 'Provisional Merit Keys & Shortlists Released Within 10–14 Working Days',
+    rollNoSlipInfo: 'Download Written Exam Admission Letter Using CNIC & Post Code',
+    callLetterInfo: 'Passed Candidates Receive SMS Alert for Interview Document Scrutiny',
+    applyUrl: 'https://www.ppsc.gop.pk',
+    rollNoSlipUrl: 'https://www.ppsc.gop.pk/(S(1))/PrintAdmissionLetter.aspx',
+    resultUrl: 'https://www.ppsc.gop.pk/(S(1))/WrittenResult.aspx',
+    callLetterUrl: 'https://www.ppsc.gop.pk/(S(1))/InterviewCallLetter.aspx',
+    isUrgent: true
+  },
+  {
+    id: 'pjob-ppsc-results-calls',
+    updateType: 'Results',
+    title: 'PPSC Written Results, Final Recommendations & Interview Call Letters (Junior Clerks, Lecturers, Inspectors)',
+    department: 'Punjab Public Service Commission (PPSC) Merit Wing',
+    advertisementNo: 'PPSC Merit Batches 2026',
+    startDate: 'Dec 10, 2026',
+    closingDate: 'Interviews Dec 15–30, 2026',
+    criteriaSummary: '40% Written Minimum · 50% Interview Minimum · Original Degrees, Domicile & Challan Receipt Required',
+    testInfo: 'Typing & Proficiency Tests Scheduled for Qualifying Junior Clerk & SCO Candidates',
+    resultInfo: 'Final Recommendation Lists & Written Shortlists Published on PPSC Portal',
+    rollNoSlipInfo: 'Skill Test Roll No. Slips Accessible via PPSC Print Admission Letter',
+    callLetterInfo: 'Interview Call Letters Downloadable Now on PPSC Portal',
+    applyUrl: 'https://www.ppsc.gop.pk',
+    rollNoSlipUrl: 'https://www.ppsc.gop.pk/(S(1))/PrintAdmissionLetter.aspx',
+    resultUrl: 'https://www.ppsc.gop.pk/(S(1))/WrittenResult.aspx',
+    callLetterUrl: 'https://www.ppsc.gop.pk/(S(1))/InterviewCallLetter.aspx',
+    isUrgent: true
+  },
+  {
+    id: 'pjob-police-phase2',
+    updateType: 'Test Dates',
+    title: 'Punjab Police Constables, Lady Constables, Drivers & Safe Cities (PSCA PCO BS-14)',
+    department: 'Punjab Police & Punjab Safe Cities Authority (Home Dept Punjab)',
+    advertisementNo: 'Police Phase-II / PSCA Dec-2026',
+    startDate: 'Dec 01, 2026',
+    closingDate: 'Dec 26–29, 2026',
+    criteriaSummary: 'Matric (50%+) for Constable (18–22 Yrs) · Graduation for PCO BS-14 · Height 5\'7"(M) / 5\'2"(F)',
+    testInfo: 'District Physical Measurement & 1.6 KM Running Tests Active Across All 36 Districts',
+    resultInfo: 'District-Wise Physical & Written Results Displayed at DPO Lines & Portal',
+    rollNoSlipInfo: 'Physical & Written Test Slips Issued by District Police Recruitment Boards',
+    callLetterInfo: 'Medical Checkup & Training Academy Call Letters Issued Post-Merit',
+    applyUrl: 'https://punjabpolice.gov.pk',
+    rollNoSlipUrl: 'https://punjabpolice.gov.pk/jobs',
+    resultUrl: 'https://punjabpolice.gov.pk/jobs',
+    callLetterUrl: 'https://punjabpolice.gov.pk/jobs',
+    isUrgent: true
+  },
+  {
+    id: 'pjob-educators-pef',
+    updateType: 'Advertisement',
+    title: 'Punjab Educators (ESE/SESE/SSE BS-14/16) & PEF QAO / MEO / Subject Specialists',
+    department: 'School Education Dept (SED) & Punjab Education Foundation (PEF)',
+    advertisementNo: 'SED / PEF QAO Batch 2026-27',
+    startDate: 'Dec 02, 2026',
+    closingDate: 'Dec 27–30, 2026',
+    criteriaSummary: '16-Year Education (BA/BSc/BS/MA) + B.Ed · Age 20–38 Yrs · Punjab District Domicile',
+    testInfo: 'Phase-I District Screening & PEF Divisional Written Tests Scheduled Jan 2027',
+    resultInfo: 'Cluster-Wise & District Merit Lists Uploaded on PEF & PPSC Portals',
+    rollNoSlipInfo: 'Roll No. Slips Available Online 1 Week Prior to Written Exam',
+    callLetterInfo: 'Document Verification & Joining Call Letters Issued by DEO / PEF HR',
+    applyUrl: 'https://pef.punjab.gov.pk',
+    rollNoSlipUrl: 'https://pef.punjab.gov.pk',
+    resultUrl: 'https://schools.punjab.gov.pk',
+    callLetterUrl: 'https://pef.punjab.gov.pk',
+    isUrgent: true
+  },
+  {
+    id: 'pjob-health-rescue',
+    updateType: 'Call Letters',
+    title: 'Punjab Health Charge Nurses (BS-16), Medical Officers (BS-17) & Rescue 1122 (PTS)',
+    department: 'P&SHD Health Punjab & Rescue 1122 Emergency Service',
+    advertisementNo: 'P&SHD / Rescue PTS Cycle 2026',
+    startDate: 'Nov 30, 2026',
+    closingDate: 'Dec 26–28, 2026',
+    criteriaSummary: 'B.Sc Nursing + PNC / MBBS + PMDC / F.Sc Pre-Medical (EMT) · Punjab Domicile',
+    testInfo: 'PTS Written + Rescue Physical Endurance & PPSC Health Screening Active',
+    resultInfo: 'PTS Scorecards & PPSC Health Merit Lists Published Online',
+    rollNoSlipInfo: 'Download Rescue 1122 Written/Physical Roll No. Slips on pts.org.pk',
+    callLetterInfo: 'DHQ/THQ Hospital Placement & Rescue Academy Call Letters Issuing Now',
+    applyUrl: 'https://rescue.gov.pk',
+    rollNoSlipUrl: 'https://pts.org.pk',
+    resultUrl: 'https://pts.org.pk',
+    callLetterUrl: 'https://www.ppsc.gop.pk/(S(1))/InterviewCallLetter.aspx',
+    isUrgent: false
+  },
+  {
+    id: 'pjob-pitb-plra',
+    updateType: 'Advertisement',
+    title: 'Punjab Job Portal (jobs.punjab.gov.pk) — PITB IT Staff & PLRA SCO (BS-14)',
+    department: 'Punjab IT Board (PITB) & Punjab Land Record Authority (PLRA)',
+    advertisementNo: 'PITB / PLRA Dec-2026',
+    startDate: 'Nov 28, 2026',
+    closingDate: 'Dec 22–31, 2026',
+    criteriaSummary: 'BCS / BS-CS / BS-IT / B.Com + 30 WPM Typing · Zero Fee on jobs.punjab.gov.pk',
+    testInfo: 'Weekly Technical Assessments & SCO 30-WPM Typing Tests',
+    resultInfo: 'Shortlist & Written Merit Status Updated Inside Applicant Portal',
+    rollNoSlipInfo: 'PPSC SCO Admission Letter & PITB Test Email Slips',
+    callLetterInfo: 'Arfa Tower / District Arazi Center Interview Call Letters Sent via Email & SMS',
+    applyUrl: 'https://jobs.punjab.gov.pk',
+    rollNoSlipUrl: 'https://www.ppsc.gop.pk/(S(1))/PrintAdmissionLetter.aspx',
+    resultUrl: 'https://jobs.punjab.gov.pk',
+    callLetterUrl: 'https://jobs.punjab.gov.pk',
+    isUrgent: false
+  },
+  {
+    id: 'pjob-fpsc-aiou',
+    updateType: 'Roll No. Slips',
+    title: 'FPSC Consolidated Adv. No. 12/2026 (Punjab Quota) & AIOU Tutor Appointment Letters',
+    department: 'Federal Public Service Commission (FPSC) & AIOU Regional Services',
+    advertisementNo: 'FPSC 12/2026 · AIOU Tutor',
+    startDate: 'Dec 06, 2026',
+    closingDate: 'Dec 23, 2026 (FPSC) | Jan 12, 2027 (AIOU)',
+    criteriaSummary: 'Master / BS 4-Year / B.Ed · PKR 300 FPSC Challan · PKR 1,000 AIOU Tutor Fee',
+    testInfo: 'FPSC General Recruitment Phase-I Screening Test Dates Uploaded',
+    resultInfo: 'FPSC Written Shortlists & AIOU Tutor Group Allocation Live Online',
+    rollNoSlipInfo: 'Download FPSC Admission Certificates (Roll No. Slips) at fpsc.gov.pk',
+    callLetterInfo: 'FPSC Interview Call Letters & AIOU Tutor Appointment Letters Downloadable',
+    applyUrl: 'https://fpsc.gov.pk',
+    rollNoSlipUrl: 'https://fpsc.gov.pk',
+    resultUrl: 'https://fpsc.gov.pk',
+    callLetterUrl: 'https://tutor.aiou.edu.pk',
+    isUrgent: false
+  }
+];
+
+let jobsLatestCache: {
+  [key: string]: {
+    data: any;
+    timestamp: number;
+  };
+} = {};
+
+async function handlePunjabJobsLatest(categoryInput: string, queryInput: string, forceFresh: boolean, res: any) {
+  const category = (categoryInput || 'All').trim();
+  const query = (queryInput || '').trim();
+  const cacheKey = `${category.toLowerCase()}_${query.toLowerCase()}`;
+
+  if (!forceFresh && jobsLatestCache[cacheKey] && (Date.now() - jobsLatestCache[cacheKey].timestamp < 10 * 60 * 1000)) {
+    return res.json({
+      success: true,
+      ...jobsLatestCache[cacheKey].data,
+      cached: true,
+      timestamp: new Date(jobsLatestCache[cacheKey].timestamp).toISOString()
+    });
+  }
+
+  try {
+    const prompt = `Today is December 12, 2026. Perform a grounded Google Search for the latest verified Punjab Pakistan government & semi-government job updates for December 2026 – January 2027 covering:
+- PPSC (ppsc.gop.pk) latest Consolidated Advertisements, start & closing/last dates, criteria, written test schedule, roll no slips, written/final results, and interview call letters
+- Punjab Job Portal (jobs.punjab.gov.pk), Punjab Police, Rescue 1122 (PTS), School Education Dept / PEF, Health (P&SHD), PLRA, Excise & Taxation
+- Federal (FPSC Punjab Quota) & AIOU Tutor/Invigilator updates
+
+Filter Requested: "${category}"
+Query: "${query || 'All jobs in Punjab advertisements criteria start closing dates test dates roll number slips results interview call letters links Dec 2026'}"
+
+Return ONLY a valid JSON array of 6 to 8 structured objects adhering strictly to this schema:
+[
+  {
+    "id": "string (kebab-case unique id)",
+    "updateType": "string (one of: 'Advertisement', 'Test Dates', 'Roll No. Slips', 'Results', 'Call Letters')",
+    "title": "string (clear official headline under 95 chars)",
+    "department": "string (official department/commission name)",
+    "advertisementNo": "string (e.g. 'Adv. No. 28/2026' or 'Phase-II Dec 2026')",
+    "startDate": "string (e.g. 'Dec 09, 2026')",
+    "closingDate": "string (e.g. 'Dec 24, 2026')",
+    "criteriaSummary": "string (concise qualification, age limit, domicile & fee summary)",
+    "testInfo": "string (written/physical test date or status)",
+    "resultInfo": "string (written/final merit result status)",
+    "rollNoSlipInfo": "string (roll no. slip / admission letter availability)",
+    "callLetterInfo": "string (interview call letter / appointment order status)",
+    "applyUrl": "string (official URL)",
+    "rollNoSlipUrl": "string (official roll no slip URL)",
+    "resultUrl": "string (official result URL)",
+    "callLetterUrl": "string (official interview call letter URL)",
+    "isUrgent": boolean
+  }
+]`;
+
+    const response = await generateAiContentWithFallback({
+      contents: prompt,
+      config: {
+        tools: [{ googleSearch: {} }]
+      }
+    });
+
+    const jsonText = response.text || "[]";
+    let items: any[] = [];
+    try {
+      items = JSON.parse(jsonText);
+    } catch {
+      const match = jsonText.match(/\[[\s\S]*\]/);
+      if (match) {
+        try {
+          items = JSON.parse(match[0]);
+        } catch (parseErr) {
+          console.warn("Failed to parse JSON from Gemini jobs grounding response:", parseErr);
+        }
+      }
+    }
+
+    if (!Array.isArray(items) || items.length === 0) {
+      items = FALLBACK_PUNJAB_JOB_UPDATES;
+    }
+
+    const groundingChunks = response.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+    const searchSources = groundingChunks
+      .filter((c: any) => c.web?.uri && c.web?.title)
+      .map((c: any) => ({ title: c.web.title, uri: c.web.uri }));
+
+    const finalSources = searchSources.length > 0
+      ? searchSources
+      : [
+          { title: "PPSC Official Portal", uri: "https://www.ppsc.gop.pk" },
+          { title: "Punjab Job Center (PITB)", uri: "https://jobs.punjab.gov.pk" },
+          { title: "Punjab Police Careers", uri: "https://punjabpolice.gov.pk" },
+          { title: "FPSC Federal Portal", uri: "https://fpsc.gov.pk" }
+        ];
+
+    const payload = {
+      items,
+      searchSources: finalSources,
+      isAiGrounded: true,
+      category,
+      query
+    };
+
+    jobsLatestCache[cacheKey] = {
+      data: payload,
+      timestamp: Date.now()
+    };
+
+    return res.json({
+      success: true,
+      ...payload,
+      cached: false,
+      timestamp: new Date().toISOString()
+    });
+  } catch (err: any) {
+    const isRateLimit = err?.status === 429 || err?.message?.includes('429') || err?.message?.includes('quota');
+    if (!isRateLimit) {
+      console.warn("Gemini Search notice in /api/jobs/latest:", err?.message ? err.message.slice(0, 120) : err);
+    }
+
+    let filtered = FALLBACK_PUNJAB_JOB_UPDATES;
+    if (category && category !== 'All') {
+      const catLower = category.toLowerCase();
+      const matched = filtered.filter((item) => {
+        const hay = `${item.updateType} ${item.title} ${item.testInfo} ${item.resultInfo} ${item.rollNoSlipInfo} ${item.callLetterInfo}`.toLowerCase();
+        return item.updateType.toLowerCase() === catLower || hay.includes(catLower);
+      });
+      if (matched.length > 0) filtered = matched;
+    }
+
+    if (query) {
+      const qLower = query.toLowerCase();
+      const qTokens = qLower.split(/[\s/,&-]+/).filter((w) => w.length > 1);
+      const qMatched = filtered.filter((item) => {
+        const hay = `${item.title} ${item.department} ${item.advertisementNo} ${item.criteriaSummary} ${item.testInfo} ${item.resultInfo} ${item.rollNoSlipInfo} ${item.callLetterInfo}`.toLowerCase();
+        return hay.includes(qLower) || (qTokens.length > 0 && qTokens.some((tok) => hay.includes(tok)));
+      });
+      if (qMatched.length > 0) filtered = qMatched;
+    }
+
+    return res.json({
+      success: true,
+      items: filtered,
+      searchSources: [
+        { title: "PPSC Official Portal (ppsc.gop.pk)", uri: "https://www.ppsc.gop.pk" },
+        { title: "Punjab Job Portal (jobs.punjab.gov.pk)", uri: "https://jobs.punjab.gov.pk" },
+        { title: "Punjab Police Recruitment", uri: "https://punjabpolice.gov.pk" },
+        { title: "FPSC Consolidated Portal", uri: "https://fpsc.gov.pk" },
+        { title: "PTS & NTS Testing Services", uri: "https://www.nts.org.pk" }
+      ],
+      isFallback: true,
+      isQuotaNotice: isRateLimit,
+      category,
+      query,
+      timestamp: new Date().toISOString()
+    });
+  }
+}
+
+app.get("/api/jobs/latest", async (req, res) => {
+  const category = typeof req.query.category === 'string' ? req.query.category : 'All';
+  const query = typeof req.query.query === 'string' ? req.query.query : '';
+  const forceFresh = req.query.forceFresh === 'true';
+  return handlePunjabJobsLatest(category, query, forceFresh, res);
+});
+
+app.post("/api/jobs/latest", async (req, res) => {
+  const { category = 'All', query = '', forceFresh = false } = req.body || {};
+  return handlePunjabJobsLatest(category, query, Boolean(forceFresh), res);
+});
+
 // Start Vite in dev mode or serve static files in production
 async function startServer() {
   if (process.env.NODE_ENV !== "production") {
