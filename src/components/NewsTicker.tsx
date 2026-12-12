@@ -46,7 +46,14 @@ export const NewsTicker: React.FC<NewsTickerProps> = ({ onSelectTab }) => {
 
   const filteredAlerts = selectedCategory === 'All'
     ? alertsList
-    : alertsList.filter(a => a.category.toLowerCase() === selectedCategory.toLowerCase() || a.tagText.toLowerCase().includes(selectedCategory.toLowerCase()));
+    : alertsList.filter((a) => {
+        const sel = selectedCategory.toLowerCase();
+        return (
+          a.category.toLowerCase().includes(sel) ||
+          a.tagText.toLowerCase().includes(sel) ||
+          a.headline.toLowerCase().includes(sel)
+        );
+      });
 
   // Auto-advance slider mode if not paused
   useEffect(() => {
@@ -78,7 +85,7 @@ export const NewsTicker: React.FC<NewsTickerProps> = ({ onSelectTab }) => {
           <span className="font-extrabold text-amber-300 uppercase tracking-wider text-[10px] sm:text-[11px] flex items-center gap-1 font-serif whitespace-nowrap">
             <Bell className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 shrink-0" />
             <span className="sm:hidden">Alerts</span>
-            <span className="hidden sm:inline">AIOU News &amp; Exam Alerts</span>
+            <span className="hidden sm:inline">Education, PBCC, HEC &amp; Exam Alerts</span>
           </span>
 
           <div className="flex items-center gap-1 md:hidden">
@@ -86,8 +93,8 @@ export const NewsTicker: React.FC<NewsTickerProps> = ({ onSelectTab }) => {
               onClick={fetchLiveNews}
               disabled={isFetchingLive}
               className="p-1 bg-emerald-900 text-amber-300 rounded border border-emerald-700"
-              aria-label="Refresh AIOU news"
-              title="Refresh AIOU news using Google Search"
+              aria-label="Refresh education alerts"
+              title="Refresh education, PBCC, HEC & exam alerts"
             >
               <RefreshCw className={`w-3 h-3 ${isFetchingLive ? 'animate-spin' : ''}`} />
             </button>
@@ -186,11 +193,11 @@ export const NewsTicker: React.FC<NewsTickerProps> = ({ onSelectTab }) => {
           )}
 
           <span className="text-slate-400 uppercase tracking-wider">Filter:</span>
-          {['All', 'Admission', 'Deadline', 'Workshop'].map((cat) => (
+          {['All', 'PBCC', 'HEC', 'Postpone', 'Exam', 'Result', 'Registration'].map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-2 py-0.5 rounded transition-all ${
+              className={`px-1.5 py-0.5 rounded whitespace-nowrap transition-all ${
                 selectedCategory === cat
                   ? 'bg-amber-400 text-slate-950 font-extrabold'
                   : 'text-slate-300 hover:text-white hover:bg-slate-800'
@@ -203,11 +210,11 @@ export const NewsTicker: React.FC<NewsTickerProps> = ({ onSelectTab }) => {
           <button
             onClick={fetchLiveNews}
             disabled={isFetchingLive}
-            className="flex items-center gap-1 bg-emerald-900 hover:bg-emerald-800 text-amber-300 px-2 py-0.5 rounded border border-emerald-700 transition-all text-[10px]"
-            title="Fetch live news from Google Search API"
+            className="flex items-center gap-1 bg-emerald-900 hover:bg-emerald-800 text-amber-300 px-2 py-0.5 rounded border border-emerald-700 transition-all text-[10px] whitespace-nowrap"
+            title="Fetch latest education alerts"
           >
             <RefreshCw className={`w-3 h-3 ${isFetchingLive ? 'animate-spin' : ''}`} />
-            <span>{isFetchingLive ? 'Searching...' : 'Search Live'}</span>
+            <span>{isFetchingLive ? 'Searching...' : 'Refresh'}</span>
           </button>
         </div>
       </div>
@@ -294,7 +301,7 @@ export const NewsTicker: React.FC<NewsTickerProps> = ({ onSelectTab }) => {
                   rel="noopener noreferrer"
                   className="w-full bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all border border-slate-300"
                 >
-                  <span>Visit Official AIOU Portal</span>
+                  <span>Visit Official Portal</span>
                   <ExternalLink className="w-3.5 h-3.5 text-emerald-700" />
                 </a>
 

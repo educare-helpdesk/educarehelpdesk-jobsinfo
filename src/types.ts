@@ -68,7 +68,19 @@ export interface ServiceInquiry {
 
 export interface AiouNewsAlert {
   id: string;
-  category: 'Admission' | 'Deadline' | 'Workshop' | 'LMS' | 'HelpDesk';
+  category:
+    | 'Admission'
+    | 'Exam'
+    | 'Result'
+    | 'Postpone'
+    | 'Registration'
+    | 'PBCC'
+    | 'HEC'
+    | 'Education Dept'
+    | 'Deadline'
+    | 'Workshop'
+    | 'LMS'
+    | 'HelpDesk';
   tagText: string;
   headline: string;
   detail: string;
@@ -95,7 +107,18 @@ export interface GroundingSource {
 export interface AcademicUpdateItem {
   id: string;
   title: string;
-  category: 'Admissions' | 'Exams & Date Sheets' | 'Results & Gazettes' | 'LMS & Workshops' | 'Tutors & Assignments' | 'BISE & Punjab Boards' | 'HEC & Policies' | 'General';
+  category:
+    | 'Admissions'
+    | 'Exams & Date Sheets'
+    | 'Results & Gazettes'
+    | 'Postponed & Alerts'
+    | 'Online Registration'
+    | 'BISE & Punjab Boards'
+    | 'HEC & Policies'
+    | 'Education Dept (SED/HED)'
+    | 'LMS & Workshops'
+    | 'Tutors & Assignments'
+    | 'General';
   badge: string;
   badgeType?: 'urgent' | 'verified' | 'new' | 'info';
   publishedDate: string;

@@ -43,7 +43,7 @@ import {
   downloadPunjabPaperPDF,
 } from '../utils/punjabPaperExports';
 
-const STORAGE_KEY = 'educare_punjab_paper_draft_v2';
+const STORAGE_KEY = 'educare_punjab_paper_draft_v3';
 
 type WorkspaceTab = 'setup' | 'editor' | 'preview';
 
@@ -65,28 +65,58 @@ function getDefaultChaptersForMode(
   return [];
 }
 
+function loadInitialPaperDraft(): GeneratedPaperData {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && parsed.boardName && Array.isArray(parsed.mcqs)) {
+        return parsed;
+      }
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  const initChapters = getChaptersForSubject('9th', 'Mathematics (Science)');
+  return buildPresetBoardPaper({
+    boardName: 'BISE Sargodha',
+    instituteName: 'Educare Help Desk Model Test Academy',
+    classLevel: '9th',
+    subject: 'Mathematics (Science)',
+    paperType: 'full-board',
+    syllabusMode: 'full-book',
+    selectedChapters: initChapters,
+    medium: 'Both (Urdu & English)',
+    syllabusScope: 'Full Book (100% Complete PCTB Curriculum)',
+    groupShift: 'Group-I (Morning)',
+  });
+}
+
 export const PunjabPaperMaker: React.FC = () => {
   const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('setup');
+  const [paper, setPaper] = useState<GeneratedPaperData>(() => loadInitialPaperDraft());
 
-  // Paper Configuration
-  const [boardName, setBoardName] = useState<PunjabBoardName>('BISE Sargodha');
-  const [classLevel, setClassLevel] = useState<BoardClassLevel>('9th');
-  const [subject, setSubject] = useState<string>('Physics');
-  const [paperType, setPaperType] = useState<QuestionPaperType>('full-board');
-  const [syllabusMode, setSyllabusMode] = useState<SyllabusMode>('full-book');
+  // Paper Configuration (initialized in sync with active paper draft)
+  const [boardName, setBoardName] = useState<PunjabBoardName>(() => paper.boardName || 'BISE Sargodha');
+  const [classLevel, setClassLevel] = useState<BoardClassLevel>(() => paper.classLevel || '9th');
+  const [subject, setSubject] = useState<string>(() => paper.subject || 'Mathematics (Science)');
+  const [paperType, setPaperType] = useState<QuestionPaperType>(() => paper.paperType || 'full-board');
+  const [syllabusMode, setSyllabusMode] = useState<SyllabusMode>(() => paper.syllabusMode || 'full-book');
   const [selectedChapters, setSelectedChapters] = useState<string[]>(() =>
-    getChaptersForSubject('9th', 'Physics')
+    Array.isArray(paper.selectedChapters) && paper.selectedChapters.length > 0
+      ? paper.selectedChapters
+      : getChaptersForSubject(paper.classLevel || '9th', paper.subject || 'Mathematics (Science)')
   );
-  const [medium, setMedium] = useState<PaperMedium>('Both (Urdu & English)');
+  const [medium, setMedium] = useState<PaperMedium>(() => paper.medium || 'Both (Urdu & English)');
   const [instituteName, setInstituteName] = useState<string>(
-    'Educare Help Desk Model Test Academy'
+    () => paper.instituteName || 'Educare Help Desk Model Test Academy'
   );
   const [syllabusScope, setSyllabusScope] = useState<string>(
-    'Full Book (100% Complete PCTB Curriculum)'
+    () => paper.syllabusScope || 'Full Book (100% Complete PCTB Curriculum)'
   );
   const [groupShift, setGroupShift] = useState<
     'Group-I (Morning)' | 'Group-II (Evening)' | 'Test Series'
-  >('Group-I (Morning)');
+  >(() => paper.groupShift || 'Group-I (Morning)');
   const [difficulty, setDifficulty] = useState<string>('Board Standard (PBCC + SLO)');
 
   // Render Options
@@ -96,34 +126,6 @@ export const PunjabPaperMaker: React.FC = () => {
     includeAnswerKey: true,
     showHeaderRollSlip: true,
     fontSizePt: 11,
-  });
-
-  // Active Paper Document
-  const [paper, setPaper] = useState<GeneratedPaperData>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && parsed.boardName && Array.isArray(parsed.mcqs)) {
-          return parsed;
-        }
-      }
-    } catch {
-      // Ignore storage read errors
-    }
-    const initChapters = getChaptersForSubject('9th', 'Physics');
-    return buildPresetBoardPaper({
-      boardName: 'BISE Sargodha',
-      instituteName: 'Educare Help Desk Model Test Academy',
-      classLevel: '9th',
-      subject: 'Physics',
-      paperType: 'full-board',
-      syllabusMode: 'full-book',
-      selectedChapters: initChapters,
-      medium: 'Both (Urdu & English)',
-      syllabusScope: 'Full Book (100% Complete PCTB Curriculum)',
-      groupShift: 'Group-I (Morning)',
-    });
   });
 
   const [generatingAi, setGeneratingAi] = useState<boolean>(false);
@@ -145,57 +147,131 @@ export const PunjabPaperMaker: React.FC = () => {
     [classLevel, subject]
   );
 
-  const syncChaptersAndScope = (
-    nextClass: BoardClassLevel,
-    nextSubject: string,
-    nextMode: SyllabusMode
-  ) => {
-    const chList = getChaptersForSubject(nextClass, nextSubject);
-    const nextSel = getDefaultChaptersForMode(nextMode, chList);
-    setSelectedChapters(nextSel);
-    const nextLabel = computeSyllabusScopeLabel(nextMode, nextSel, syllabusScope);
-    setSyllabusScope(nextLabel);
+  const rebuildPaperFromConfig = (overrides: {
+    boardName?: PunjabBoardName;
+    classLevel?: BoardClassLevel;
+    subject?: string;
+    paperType?: QuestionPaperType;
+    syllabusMode?: SyllabusMode;
+    selectedChapters?: string[];
+    medium?: PaperMedium;
+    syllabusScope?: string;
+    groupShift?: 'Group-I (Morning)' | 'Group-II (Evening)' | 'Test Series';
+  }) => {
+    const nextBoard = overrides.boardName ?? boardName;
+    const nextClass = overrides.classLevel ?? classLevel;
+    const nextSubj = overrides.subject ?? subject;
+    const nextType = overrides.paperType ?? paperType;
+    const nextMode = overrides.syllabusMode ?? syllabusMode;
+    const nextCh = overrides.selectedChapters ?? selectedChapters;
+    const nextMed = overrides.medium ?? medium;
+    const nextScope = overrides.syllabusScope ?? syllabusScope;
+    const nextShift = overrides.groupShift ?? groupShift;
+
+    const built = buildPresetBoardPaper({
+      boardName: nextBoard,
+      instituteName,
+      classLevel: nextClass,
+      subject: nextSubj,
+      paperType: nextType,
+      syllabusMode: nextMode,
+      selectedChapters: nextCh,
+      medium: nextMed,
+      syllabusScope: nextScope,
+      groupShift: nextShift,
+    });
+    setPaper(built);
+  };
+
+  const handleBoardChange = (nextBoard: PunjabBoardName) => {
+    setBoardName(nextBoard);
+    setPaper((prev) => ({ ...prev, boardName: nextBoard }));
   };
 
   const handleClassChange = (nextClass: BoardClassLevel) => {
     setClassLevel(nextClass);
     const list = SUBJECTS_BY_CLASS[nextClass];
-    const nextSubj = list.includes(subject) ? subject : list[0];
+    let nextSubj = list.includes(subject) ? subject : list[0];
+    if (!list.includes(subject) && subject.toLowerCase().startsWith('mathematics')) {
+      const mathMatch = list.find((item) => item.toLowerCase().startsWith('mathematics'));
+      if (mathMatch) nextSubj = mathMatch;
+    }
     setSubject(nextSubj);
-    syncChaptersAndScope(nextClass, nextSubj, syllabusMode);
+    const chList = getChaptersForSubject(nextClass, nextSubj);
+    const nextSel = getDefaultChaptersForMode(syllabusMode, chList);
+    setSelectedChapters(nextSel);
+    const nextLabel = computeSyllabusScopeLabel(syllabusMode, nextSel, syllabusScope);
+    setSyllabusScope(nextLabel);
+    rebuildPaperFromConfig({
+      classLevel: nextClass,
+      subject: nextSubj,
+      selectedChapters: nextSel,
+      syllabusScope: nextLabel,
+    });
   };
 
   const handleSubjectChange = (nextSubj: string) => {
     setSubject(nextSubj);
-    syncChaptersAndScope(classLevel, nextSubj, syllabusMode);
+    const chList = getChaptersForSubject(classLevel, nextSubj);
+    const nextSel = getDefaultChaptersForMode(syllabusMode, chList);
+    setSelectedChapters(nextSel);
+    const nextLabel = computeSyllabusScopeLabel(syllabusMode, nextSel, syllabusScope);
+    setSyllabusScope(nextLabel);
+    rebuildPaperFromConfig({
+      subject: nextSubj,
+      selectedChapters: nextSel,
+      syllabusScope: nextLabel,
+    });
+    showTempStatus(`Loaded Class ${classLevel} ${nextSubj} paper.`);
+  };
+
+  const handleMediumChange = (nextMedium: PaperMedium) => {
+    setMedium(nextMedium);
+    rebuildPaperFromConfig({ medium: nextMedium });
+  };
+
+  const handlePaperTypeChange = (nextType: QuestionPaperType) => {
+    setPaperType(nextType);
+    rebuildPaperFromConfig({ paperType: nextType });
   };
 
   const handleSyllabusModeChange = (nextMode: SyllabusMode) => {
     setSyllabusMode(nextMode);
+    let nextType = paperType;
     if (nextMode === 'half-book-1' || nextMode === 'half-book-2') {
+      nextType = 'half-book';
       setPaperType('half-book');
     } else if (nextMode === 'chapter-wise' || nextMode === 'two-chapter') {
+      nextType = 'chapter-test';
       setPaperType('chapter-test');
     } else if (nextMode === 'full-book') {
+      nextType = 'full-board';
       setPaperType('full-board');
     }
-    syncChaptersAndScope(classLevel, subject, nextMode);
+    const chList = getChaptersForSubject(classLevel, subject);
+    const nextSel = getDefaultChaptersForMode(nextMode, chList);
+    setSelectedChapters(nextSel);
+    const nextLabel = computeSyllabusScopeLabel(nextMode, nextSel, syllabusScope);
+    setSyllabusScope(nextLabel);
+    rebuildPaperFromConfig({
+      syllabusMode: nextMode,
+      paperType: nextType,
+      selectedChapters: nextSel,
+      syllabusScope: nextLabel,
+    });
   };
 
   const toggleChapter = (chapterTitle: string) => {
-    setSelectedChapters((prev) => {
-      const exists = prev.includes(chapterTitle);
-      const nextSel = exists
-        ? prev.filter((c) => c !== chapterTitle)
-        : [...prev, chapterTitle];
-      const nextLabel = computeSyllabusScopeLabel(syllabusMode, nextSel, syllabusScope);
-      setSyllabusScope(nextLabel);
-      setPaper((p) => ({
-        ...p,
-        selectedChapters: nextSel,
-        syllabusScope: nextLabel,
-      }));
-      return nextSel;
+    const exists = selectedChapters.includes(chapterTitle);
+    const nextSel = exists
+      ? selectedChapters.filter((c) => c !== chapterTitle)
+      : [...selectedChapters, chapterTitle];
+    setSelectedChapters(nextSel);
+    const nextLabel = computeSyllabusScopeLabel(syllabusMode, nextSel, syllabusScope);
+    setSyllabusScope(nextLabel);
+    rebuildPaperFromConfig({
+      selectedChapters: nextSel,
+      syllabusScope: nextLabel,
     });
   };
 
@@ -714,7 +790,7 @@ export const PunjabPaperMaker: React.FC = () => {
                   <button
                     key={b.name}
                     type="button"
-                    onClick={() => setBoardName(b.name)}
+                    onClick={() => handleBoardChange(b.name)}
                     className={`min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border text-left transition-colors cursor-pointer ${
                       boardName === b.name
                         ? 'bg-emerald-900 text-white border-emerald-950'
@@ -782,7 +858,7 @@ export const PunjabPaperMaker: React.FC = () => {
                   <button
                     key={m.id}
                     type="button"
-                    onClick={() => setMedium(m.id)}
+                    onClick={() => handleMediumChange(m.id)}
                     className={`min-h-[44px] px-3 py-2 rounded-xl border text-left transition-colors cursor-pointer ${
                       medium === m.id
                         ? 'bg-slate-900 text-white border-slate-950'
@@ -823,11 +899,14 @@ export const PunjabPaperMaker: React.FC = () => {
                 <label className="block font-bold text-slate-700 mb-1">Group / Shift:</label>
                 <select
                   value={groupShift}
-                  onChange={(e) =>
-                    setGroupShift(
-                      e.target.value as 'Group-I (Morning)' | 'Group-II (Evening)' | 'Test Series'
-                    )
-                  }
+                  onChange={(e) => {
+                    const nextShift = e.target.value as
+                      | 'Group-I (Morning)'
+                      | 'Group-II (Evening)'
+                      | 'Test Series';
+                    setGroupShift(nextShift);
+                    setPaper((prev) => ({ ...prev, groupShift: nextShift }));
+                  }}
                   className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-semibold text-slate-900"
                 >
                   <option value="Group-I (Morning)">Group-I (Morning)</option>
@@ -870,13 +949,18 @@ export const PunjabPaperMaker: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => {
-                        setSelectedChapters([...availableChapters]);
+                        const all = [...availableChapters];
+                        setSelectedChapters(all);
                         const lbl = computeSyllabusScopeLabel(
                           syllabusMode,
-                          availableChapters,
+                          all,
                           syllabusScope
                         );
                         setSyllabusScope(lbl);
+                        rebuildPaperFromConfig({
+                          selectedChapters: all,
+                          syllabusScope: lbl,
+                        });
                       }}
                       className="text-[11px] font-bold text-emerald-800 hover:underline cursor-pointer"
                     >
@@ -887,7 +971,12 @@ export const PunjabPaperMaker: React.FC = () => {
                       type="button"
                       onClick={() => {
                         setSelectedChapters([]);
-                        setSyllabusScope(computeSyllabusScopeLabel(syllabusMode, [], syllabusScope));
+                        const lbl = computeSyllabusScopeLabel(syllabusMode, [], syllabusScope);
+                        setSyllabusScope(lbl);
+                        rebuildPaperFromConfig({
+                          selectedChapters: [],
+                          syllabusScope: lbl,
+                        });
                       }}
                       className="text-[11px] font-bold text-slate-600 hover:underline cursor-pointer"
                     >
@@ -969,7 +1058,7 @@ export const PunjabPaperMaker: React.FC = () => {
                   <button
                     key={pt.id}
                     type="button"
-                    onClick={() => setPaperType(pt.id)}
+                    onClick={() => handlePaperTypeChange(pt.id)}
                     className={`w-full text-left p-3 rounded-xl border transition-colors cursor-pointer ${
                       paperType === pt.id
                         ? 'bg-emerald-50 border-emerald-700 text-slate-950'

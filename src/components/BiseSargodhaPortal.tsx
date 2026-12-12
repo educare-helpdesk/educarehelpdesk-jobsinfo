@@ -71,7 +71,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
   const [calcPart, setCalcPart] = useState<'part1' | 'part2' | 'combined'>('part1');
   const [calcCategory, setCalcCategory] = useState<'regular' | 'private'>('private');
   const [calcGroup, setCalcGroup] = useState<'science' | 'arts'>('science');
-  const [calcTiming, setCalcTiming] = useState<'single' | 'double' | 'triple'>('single');
+  const [calcTiming, setCalcTiming] = useState<'single' | 'double' | 'triple'>('double');
   const [isFirstTimePrivate, setIsFirstTimePrivate] = useState<boolean>(true);
   const [isSanadRequired, setIsSanadRequired] = useState<boolean>(false);
   const [isGovtSchoolRegular, setIsGovtSchoolRegular] = useState<boolean>(false);
@@ -649,8 +649,8 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                     <span className="text-[10px] font-bold text-emerald-300 uppercase block">1. Single Fee</span>
                     <span className="font-extrabold text-white">10-11-2026 to 11-12-2026</span>
                   </div>
-                  <div className="bg-slate-900/80 p-3 rounded-xl border border-amber-500/50">
-                    <span className="text-[10px] font-bold text-amber-300 uppercase block">2. Double Fee</span>
+                  <div className="bg-slate-900/80 p-3 rounded-xl border border-amber-400">
+                    <span className="text-[10px] font-bold text-amber-300 uppercase block">2. Double Fee (Active)</span>
                     <span className="font-extrabold text-white">12-12-2026 to 28-12-2026</span>
                   </div>
                   <div className="bg-slate-900/80 p-3 rounded-xl border border-rose-500/50">

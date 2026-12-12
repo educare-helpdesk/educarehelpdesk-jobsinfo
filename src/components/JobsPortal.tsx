@@ -77,7 +77,7 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
   // Notification Filter State
   const [selectedNotifCategory, setSelectedNotifCategory] = useState<string>('All');
   const [notifSearchQuery, setNotifSearchQuery] = useState<string>('');
-  const [expandedNotifId, setExpandedNotifId] = useState<string | null>('notif-1');
+  const [expandedNotifId, setExpandedNotifId] = useState<string | null>('notif-pbcc-2027');
   const [copiedNotifId, setCopiedNotifId] = useState<string | null>(null);
 
   const jobCategories = [
@@ -102,6 +102,10 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
 
   const notifCategories = [
     'All',
+    'PBCC & Board Schedules',
+    'Exams, Results & Postponements',
+    'HEC & University Policies',
+    'Admissions & Online Registration',
     'Recruitment & Age Relaxation',
     'Student Schemes & Scholarships',
     'Pay & Allowances',
@@ -134,16 +138,16 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
   ];
 
   const quickNotifSearches = [
+    'PBCC',
+    'Postpone Alert',
+    'HEC',
+    'Online Registration',
+    'Result Gazette',
+    'Winter Vacations',
     'Age Relaxation',
     'Honhaar Scholarship',
-    '3% Disability Quota',
-    'e-Rozgaar 2.0',
-    '25% Allowance',
     'e-Transfer SIS',
-    'Clerk Upgradation',
-    'Regularization',
-    'Negative Marking',
-    'E-Bikes'
+    '25% Allowance'
   ];
 
   // Filtered Jobs
@@ -203,6 +207,14 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
 
   const getCategoryBadgeColor = (cat: string) => {
     switch (cat) {
+      case 'PBCC & Board Schedules':
+        return 'bg-amber-100 text-amber-950 border-amber-300';
+      case 'HEC & University Policies':
+        return 'bg-indigo-100 text-indigo-950 border-indigo-300';
+      case 'Exams, Results & Postponements':
+        return 'bg-rose-100 text-rose-950 border-rose-300';
+      case 'Admissions & Online Registration':
+        return 'bg-teal-100 text-teal-950 border-teal-300';
       case 'Recruitment & Age Relaxation':
         return 'bg-emerald-100 text-emerald-950 border-emerald-300';
       case 'Student Schemes & Scholarships':

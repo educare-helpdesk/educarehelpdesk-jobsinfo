@@ -64,7 +64,7 @@ const ai = new GoogleGenAI({
 // Candidate models for graceful fallback during high demand spikes (503 / 429)
 const CANDIDATE_MODELS = [
   "gemini-4-hydrogen",
-  "gemini-3.1-flash-lite"
+  "gemini-3.5-flash-lite"
 ];
 
 async function generateAiContentWithFallback(options: {
@@ -202,107 +202,284 @@ app.post("/api/inquiry", (req, res) => {
   });
 });
 
-// Fallback curated news items when API quota is reached
+// Fallback curated news & education alerts when search quota is reached (Updated: Dec 12, 2026)
 const FALLBACK_AIOU_NEWS = [
   {
-    id: 'aiou-fallback-1',
-    headline: 'AIOU Autumn 2026 Roll No. Slips & Date Sheets Live on CMS (BA, BS, B.Ed)',
-    category: 'Admission',
-    tagText: 'EXAMS DEC 2026',
-    date: 'November - December 2026',
-    detail: 'Allama Iqbal Open University Islamabad has started uploading Roll Number Slips and Date Sheets for Autumn 2026 BA, Associate Degree, BS 4-Year, and B.Ed examinations on CMS. Spring 2027 Phase I admissions open in January 2027.',
+    id: 'alert-pbcc-matric-2027',
+    headline: 'PBCC & Punjab BISEs Matric 2027: Double Fee Open (Dec 12–28) • Exam Starts Mar 16',
+    category: 'PBCC',
+    tagText: 'PBCC DOUBLE FEE LIVE',
+    date: 'Dec 12 – Dec 28, 2026',
+    detail: 'Per PBCC Notification & BISE Press Note No. 24: Single Fee closed Dec 11. Online admission & registration with Double Fee runs Dec 12–28, 2026 (Triple Fee: Dec 29–Jan 11) across all 9 Punjab BISEs (Sargodha, Lahore, Rawalpindi, Faisalabad, Multan, Gujranwala, Bahawalpur, DG Khan, Sahiwal).',
     isUrgent: true,
+    actionTab: 'bise-sargodha',
+    linkUrl: 'https://www.bisesargodha.edu.pk'
+  },
+  {
+    id: 'alert-postpone-sed-winter',
+    headline: 'Education Dept (SED/HED): Winter Vacations, Timings & Exam Reschedule Alert',
+    category: 'Postpone',
+    tagText: 'POSTPONE & WEATHER ALERT',
+    date: 'December 12, 2026',
+    detail: 'Punjab School Education Department (SED) & HED issued Dec 2026–Jan 2027 winter timing, smog/fog precaution, and winter vacation directives. Any district-level exam or practical postponement is notified officially by BISE Controllers / SED.',
+    isUrgent: true,
+    actionTab: 'academic-updates',
+    linkUrl: 'https://schools.punjab.gov.pk'
+  },
+  {
+    id: 'alert-hec-reg-attest',
+    headline: 'HEC Online Registration (LAT / USAT / HAT) & Degree Attestation Schedule Open',
+    category: 'HEC',
+    tagText: 'HEC ONLINE REGISTRATION',
+    date: 'Dec 2026 – Jan 2027',
+    detail: 'Higher Education Commission (HEC) opens online registration for LAT, USAT & HAT on etc.hec.gov.pk alongside priority walk-in & courier Degree Attestation appointments on eservices.hec.gov.pk.',
+    isUrgent: true,
+    actionTab: 'academic-updates',
+    linkUrl: 'https://etc.hec.gov.pk'
+  },
+  {
+    id: 'alert-aiou-exams-dec',
+    headline: 'AIOU Autumn 2026 Date Sheets & Roll No. Slips Live • Spring 2027 Opens Jan 15',
+    category: 'Exam',
+    tagText: 'EXAMS & ADMISSIONS',
+    date: 'December 2026',
+    detail: 'AIOU Roll Number Slips and Date Sheets for BA/AD, BS 4-Year, and B.Ed examinations are active on CMS (enrollment.aiou.edu.pk). Spring 2027 Phase I (Matric/FA/I.Com) admissions open Jan 15, 2027.',
+    isUrgent: true,
+    actionTab: 'exam-countdown',
     linkUrl: 'https://enrollment.aiou.edu.pk'
   },
   {
-    id: 'aiou-fallback-2',
-    headline: 'Autumn 2026 Assignment #2 Deadlines & AAGHI LMS Upload Alert',
-    category: 'Deadline',
-    tagText: 'DEADLINE DEC 08',
-    date: 'November - December 2026',
-    detail: 'AIOU Assignment No. 2 submission cutoff is approaching (December 08, 2026 for postal/LMS batches). BS, B.Ed, and Master students must upload typed PDF files under 5MB on AAGHI LMS before portal lock.',
-    isUrgent: true,
-    linkUrl: 'https://aaghi.aiou.edu.pk'
-  },
-  {
-    id: 'aiou-fallback-3',
-    headline: 'Online LMS Workshop Batches & Microsoft Teams Schedule Active',
-    category: 'Workshop',
-    tagText: 'LMS WORKSHOP',
-    date: 'November - December 2026',
-    detail: 'Online workshops for B.Ed, BS, and Master level courses are underway on AAGHI LMS via Microsoft Teams. Minimum 70% online attendance is compulsory to qualify for final examinations.',
+    id: 'alert-results-gazette',
+    headline: 'AIOU Semester Results & BISE 2nd Annual Verification / Rechecking Active',
+    category: 'Result',
+    tagText: 'RESULTS & RECHECKING',
+    date: 'December 2026',
+    detail: 'AIOU Result Gazettes and provisional DMCs are updated on CMS. Punjab Boards 2nd Annual verification, IBCC sealing, and paper rechecking applications remain active online.',
     isUrgent: false,
-    linkUrl: 'https://aaghi.aiou.edu.pk'
+    actionTab: 'bise-sargodha',
+    linkUrl: 'https://enrollment.aiou.edu.pk'
   },
   {
-    id: 'aiou-fallback-4',
-    headline: 'Spring 2027 Admissions Preparation: Matric, FA, BS & B.Ed Prospectuses',
-    category: 'HelpDesk',
-    tagText: 'SPRING 2027 ALERT',
-    date: 'December 2026 - January 2027',
-    detail: 'Prepare scanned CNIC, B-Form, and previous academic certificates for AIOU Spring 2027 Phase I admissions opening January 15, 2027. Contact Educare Help Desk at 03451291610 for advance fee calculation.',
+    id: 'alert-online-reg-2027',
+    headline: 'Online Registration: PBCC 9th/11th Late Returns, HSSC 2027 & AIOU Tutor E-Reg',
+    category: 'Registration',
+    tagText: 'ONLINE REGISTRATION',
+    date: 'Dec 2026 – Jan 2027',
+    detail: 'Online registration windows are active for PBCC/BISE Class 9 & 11 late registration returns, Inter Annual 2027 preparatory schedules, and AIOU Tutor E-Registration (tutor.aiou.edu.pk).',
     isUrgent: true,
-    linkUrl: 'https://oas.aiou.edu.pk'
-  },
-  {
-    id: 'aiou-fallback-5',
-    headline: 'Part-Time Tutor & Workshop Resource Person Portal Verification',
-    category: 'Admission',
-    tagText: 'TUTOR PORTAL',
-    date: 'November 2026',
-    detail: 'AIOU tutors and resource persons across Pakistan can check active student allocations and grading deadlines on the Aaghi Tutor Portal (tutor.aiou.edu.pk).',
-    isUrgent: false,
+    actionTab: 'academic-updates',
     linkUrl: 'https://tutor.aiou.edu.pk'
+  },
+  {
+    id: 'alert-assign-lms',
+    headline: 'AIOU Assignment #2 (Dec 20 / Jan 25) & MS Teams Online Workshops Active',
+    category: 'Deadline',
+    tagText: 'ASSIGNMENTS & LMS',
+    date: 'Dec 2026 – Jan 2027',
+    detail: 'Matric/FA Assignment #2 postal deadline is Dec 20, 2026; BS/B.Ed LMS typed PDF uploads run through Dec 20 / Jan 25, 2027. Maintain 70%+ online MS Teams workshop attendance.',
+    isUrgent: true,
+    actionTab: 'solved-assignments',
+    linkUrl: 'https://aaghi.aiou.edu.pk'
   }
 ];
 
-// Rich Fallback Academic Updates for AIOU, BISE & Higher Education
+// Rich Fallback Academic Updates for AIOU, PBCC, HEC, Education Dept, Exams, Results & Postponement Alerts (Updated: Dec 12, 2026)
 const FALLBACK_ACADEMIC_UPDATES = [
   {
-    id: 'acad-up-1',
-    title: 'AIOU Semester Final Examination Date Sheet & Roll No Slips Issued on CMS',
-    category: 'Exams & Date Sheets',
-    badge: 'DATE SHEET 2026',
+    id: 'acad-pbcc-matric-2027',
+    title: 'PBCC & 9 Punjab BISEs SSC (9th/10th) Annual 2027: Double Fee Open (Dec 12–28)',
+    category: 'BISE & Punjab Boards',
+    badge: 'PBCC DOUBLE FEE LIVE',
     badgeType: 'urgent',
-    publishedDate: 'November - December 2026',
-    source: 'AIOU Examination Department (aiou.edu.pk)',
-    summary: 'Allama Iqbal Open University has officially notified the December 2026 semester examination schedule for BA/Associate Degree, BS 4-Year, and B.Ed programs. Examination centers have been designated across all regional campuses in Punjab, Sindh, KPK, Balochistan, and AJK.',
+    publishedDate: 'December 12, 2026',
+    source: 'PBCC & BISE Sargodha / Punjab Boards',
+    summary: 'Per PBCC Notification & BISE Press Note No. 24: Single Fee closed Dec 11, 2026. Online admission and registration with Double Fee is NOW OPEN from Dec 12 to Dec 28, 2026 across all 9 Punjab Boards (Sargodha, Lahore, Rawalpindi, Faisalabad, Multan, Gujranwala, Bahawalpur, DG Khan, Sahiwal). Annual exams start March 16, 2027.',
     keyHighlights: [
-      'Download roll number slips from student CMS portal under "Examinations & Grades".',
+      'Fee Timeline: Single (Closed Dec 11), Double (Dec 12–28, 2026), Triple (Dec 29–Jan 11, 2027), +PKR 500/day fine afterward.',
+      'Pay ONLY the linked challan generated with your Proofread Form via UBL or QR Scan & Pay (JazzCash, EasyPaisa, UBL Digital).',
+      'HSSC (11th/12th) 1st Annual 2027 online admission schedule opens in January 2027 per PBCC calendar.',
+      'Educare Help Desk (03451291610) assists with proofread forms, challan generation & private admissions.'
+    ],
+    actionLabel: 'Open BISE & PBCC Portal',
+    actionUrl: 'https://www.bisesargodha.edu.pk',
+    actionTab: 'bise-sargodha',
+    isUrgent: true,
+    tags: ['PBCC', 'BISE Sargodha', 'Matric 2027', 'Online Registration', 'Schedule', 'Double Fee'],
+    groundingSources: [
+      { title: 'BISE Sargodha Official Portal', uri: 'https://www.bisesargodha.edu.pk' },
+      { title: 'Punjab Boards Committee of Chairmen', uri: 'https://pbcc.punjab.gov.pk' }
+    ]
+  },
+  {
+    id: 'acad-postpone-winter-alert',
+    title: 'Alert: Education Dept Winter Schedule, Smog Advisories & Exam Postponement SOPs',
+    category: 'Postponed & Alerts',
+    badge: 'POSTPONE & SCHEDULE ALERT',
+    badgeType: 'urgent',
+    publishedDate: 'December 12, 2026',
+    source: 'Punjab School & Higher Education Departments (SED / HED)',
+    summary: 'Official winter schedule and postponement verification advisory for Dec 2026 – Jan 2027: Punjab SED and HED enforce winter school timings, smog/fog protective restrictions, and December winter break circulars. Students are advised to verify any district-level test postponement or revised practical dates strictly from official BISE/SED notifications rather than unverified social media rumors.',
+    keyHighlights: [
+      'Winter Vacations & Timings: Follow official SED/HED district circulars (Dec 20, 2026 – early Jan 2027 window).',
+      'Exam Postponement Policy: If weather, dense fog, or public holidays affect any paper, BISE/AIOU Controllers issue a revised Date Sheet & Roll No Slip notice.',
+      'Practical / Internal Assessment reschedules are announced at center/tehsil level via board portals.',
+      'Confirm authentic postponement alerts on Educare Help Desk (03451291610) before skipping any exam.'
+    ],
+    actionLabel: 'Check Official Portal Alerts',
+    actionUrl: 'https://schools.punjab.gov.pk',
+    actionTab: 'academic-calendar',
+    isUrgent: true,
+    tags: ['Postpone', 'Alert', 'Winter Vacations', 'Education Dept', 'SED Punjab', 'Schedule'],
+    groundingSources: [
+      { title: 'School Education Department Punjab', uri: 'https://schools.punjab.gov.pk' },
+      { title: 'Higher Education Department Punjab', uri: 'https://hed.punjab.gov.pk' }
+    ]
+  },
+  {
+    id: 'acad-hec-reg-attest-2027',
+    title: 'HEC Online Registration (LAT / USAT / HAT) & E-Services Degree Attestation Alert',
+    category: 'HEC & Policies',
+    badge: 'HEC REGISTRATION & ATTEST',
+    badgeType: 'urgent',
+    publishedDate: 'December 2026',
+    source: 'Higher Education Commission (HEC) Pakistan',
+    summary: 'HEC Pakistan Education Testing Council (ETC) has opened online registration windows for upcoming LAT (Law Admission Test), USAT (Undergraduate Studies Admission Test), and HAT sessions, alongside expedited Online Degree Attestation & Equivalence processing at eservices.hec.gov.pk.',
+    keyHighlights: [
+      'Register online at etc.hec.gov.pk for LAT (5-year LLB mandatory test) and USAT/HAT schedules.',
+      'Submit degree attestation & foreign/2-year BA-BSc equivalence requests via eservices.hec.gov.pk (walk-in urgent or TCS courier mode).',
+      'All AIOU degrees (BA/AD, BS, B.Ed, M.Phil, Ph.D) remain 100% recognized and accredited by HEC & NACTE.',
+      'Educare Help Desk (03451291610) helps prepare IBCC + HEC attestation document checklists.'
+    ],
+    actionLabel: 'HEC E-Services & ETC Portal',
+    actionUrl: 'https://eservices.hec.gov.pk',
+    actionTab: 'portals',
+    isUrgent: true,
+    tags: ['HEC Pakistan', 'Online Registration', 'LAT', 'USAT', 'Degree Attestation', 'Equivalence'],
+    groundingSources: [
+      { title: 'HEC E-Services Degree Attestation', uri: 'https://eservices.hec.gov.pk' },
+      { title: 'HEC Education Testing Council (ETC)', uri: 'https://etc.hec.gov.pk' }
+    ]
+  },
+  {
+    id: 'acad-online-registration-hub',
+    title: 'Online Registration Roundup: PBCC 9th/11th Returns, AIOU Tutor E-Reg & Spring 2027',
+    category: 'Online Registration',
+    badge: 'REGISTRATION OPEN',
+    badgeType: 'new',
+    publishedDate: 'Dec 2026 – Jan 2027',
+    source: 'PBCC Boards, AIOU Regional Services & Punjab HED',
+    summary: 'Multiple official online registration portals are active for students, private candidates, and teachers: Punjab BISEs 9th/11th late registration returns & Matric 2027 admission forms, AIOU Part-Time Tutor / Resource Person e-registration, and CM Honhaar / Free Laptop merit portals.',
+    keyHighlights: [
+      'PBCC / BISE Online Admission & Registration: Submit private/regular Matric 2027 forms before Double Fee closes Dec 28, 2026.',
+      'AIOU Tutor Portal (tutor.aiou.edu.pk): Register as Course Tutor / Aaghi Workshop Resource Person using CNIC and PKR 1,000 1Link challan.',
+      'AIOU Spring 2027 Phase I Online Registration (Matric/FA/I.Com) opens January 15, 2027 on oas.aiou.edu.pk.',
+      'HEC ETC & University BS 4-Year Spring admission registrations active across public sector campuses.'
+    ],
+    actionLabel: 'Open AIOU & Board Registration',
+    actionUrl: 'https://oas.aiou.edu.pk',
+    actionTab: 'academic-calendar',
+    isUrgent: true,
+    tags: ['Online Registration', 'PBCC', 'AIOU Tutor', 'Admissions', 'Spring 2027'],
+    groundingSources: [
+      { title: 'AIOU Online Admission System (OAS)', uri: 'https://oas.aiou.edu.pk' },
+      { title: 'AIOU Aaghi Tutor Registration', uri: 'https://tutor.aiou.edu.pk' }
+    ]
+  },
+  {
+    id: 'acad-edu-dept-sed-hed',
+    title: 'Punjab Education Dept (SED & HED): e-Transfer SIS, Educators & College Circulars',
+    category: 'Education Dept (SED/HED)',
+    badge: 'EDUCATION DEPT',
+    badgeType: 'verified',
+    publishedDate: 'December 2026',
+    source: 'School Education Dept & Higher Education Dept Punjab',
+    summary: 'School Education Department (SED) and Higher Education Department (HED) Punjab have issued updated circulars covering School Information System (SIS) e-Transfer rounds, PPSC Educator (BS-14/16) & College Lecturer (BS-17) recruitment updates, and PEF QAT 2026-27 school quality testing schedules.',
+    keyHighlights: [
+      'All school teacher transfers (Wedlock, Hardship, Mutual, Open Merit) run strictly via SIS Punjab mobile portal.',
+      'HED Punjab Zero-Fee Vouchers & Honhaar Scholarship compliance directives enforced across 68 public universities & 131 colleges.',
+      'General age relaxation (5 Years Male, 8 Years Female) remains active for SED/HED & PPSC vacancies.',
+      'View full Punjab Education Dept Gazette Notifications inside the Educare Jobs & Notifications tab.'
+    ],
+    actionLabel: 'View Education Dept Notices',
+    actionUrl: 'https://schools.punjab.gov.pk',
+    actionTab: 'jobs',
+    isUrgent: false,
+    tags: ['Education Dept', 'SED Punjab', 'HED Punjab', 'SIS e-Transfer', 'Educators'],
+    groundingSources: [
+      { title: 'School Education Department Punjab', uri: 'https://schools.punjab.gov.pk' },
+      { title: 'Higher Education Department Punjab', uri: 'https://hed.punjab.gov.pk' }
+    ]
+  },
+  {
+    id: 'acad-up-1',
+    title: 'AIOU Semester Examination Date Sheets & Roll No Slips Issued on CMS',
+    category: 'Exams & Date Sheets',
+    badge: 'EXAMS & DATE SHEET',
+    badgeType: 'urgent',
+    publishedDate: 'December 2026',
+    source: 'AIOU Examination Department (aiou.edu.pk)',
+    summary: 'Allama Iqbal Open University has issued semester examination schedules, date sheets, and Roll Number Slips for BA/Associate Degree, BS 4-Year, and B.Ed programs on student CMS portals across all regional campuses.',
+    keyHighlights: [
+      'Download Roll Number Slips from student CMS portal (enrollment.aiou.edu.pk) under "Examinations & Grades".',
       'Original CNIC / B-Form and printed Roll Number Slip are strictly mandatory at exam centers.',
       'Morning shift timings: 08:30 AM to 11:30 AM; Afternoon shift: 02:00 PM to 05:00 PM.',
-      'Educare Help Desk (03451291610) provides instant roll number slip retrieval assistance.'
+      'Educare Help Desk (03451291610) provides instant roll number slip retrieval & past paper support.'
     ],
     actionLabel: 'Check Roll Number Slip on CMS',
     actionUrl: 'https://enrollment.aiou.edu.pk',
     actionTab: 'exam-countdown',
     isUrgent: true,
-    tags: ['AIOU Exam', 'Date Sheet', 'Roll No Slip', 'CMS Portal', 'B.Ed', 'BA/BS'],
+    tags: ['AIOU Exam', 'Date Sheet', 'Roll No Slip', 'CMS Portal', 'Schedule'],
     groundingSources: [
       { title: 'AIOU Official Examination Directorate', uri: 'https://aiou.edu.pk' },
       { title: 'AIOU CMS Student Enrollment Portal', uri: 'https://enrollment.aiou.edu.pk' }
     ]
   },
   {
-    id: 'acad-up-2',
-    title: 'Spring 2027 Admissions Pre-Schedule (Matric, FA, BS, B.Ed & Postgraduate)',
-    category: 'Admissions',
-    badge: 'SPRING 2027 PREP',
+    id: 'acad-up-5',
+    title: 'Results & Gazettes: AIOU Semester Results, DMC & BISE Rechecking / Verification',
+    category: 'Results & Gazettes',
+    badge: 'RESULTS ANNOUNCED',
     badgeType: 'verified',
-    publishedDate: 'November 2026',
-    source: 'AIOU Directorate of Admissions',
-    summary: 'With Autumn 2026 admissions concluded, AIOU is gearing up for Spring 2027 Phase I (Matric & FA opening January 15, 2027) and Phase II (BS, B.Ed, Associate Degree & Master opening March 01, 2027).',
+    publishedDate: 'December 2026',
+    source: 'Controller of Examinations (AIOU & Punjab BISEs)',
+    summary: 'Semester Result Gazettes and provisional Detailed Marks Certificates (DMCs) are live on AIOU CMS, while Punjab BISEs (Sargodha, Lahore, Rawalpindi, Multan, Faisalabad) continue 2nd Annual result verification, duplicate sanad, and rechecking applications.',
     keyHighlights: [
-      'Fee deposit available through 1-Link, JazzCash, EasyPaisa, U-Paisa, ABL, MCB, FWBL, and NBP.',
-      'Overseas Pakistani international students can apply year-round through the International Students Portal.',
-      'Continuing students should complete CMS course registration promptly once Spring 2027 opens.',
-      'Educare Helpline (03451291610) guides admission form submission and challan verification.'
+      'Access AIOU provisional transcripts & DMCs by logging into CMS with your Student ID.',
+      'Apply for exam answer-sheet rechecking within the prescribed 15–30 day post-result window.',
+      'Fast-track degree issuance tracking via AIOU DTS (dts.aiou.edu.pk) and BISE IBCC verification counters.',
+      'For uncredited assignment marks or result corrections, call Educare Help Desk at 03451291610.'
+    ],
+    actionLabel: 'Check Result & Verification',
+    actionUrl: 'https://enrollment.aiou.edu.pk',
+    actionTab: 'bise-sargodha',
+    isUrgent: false,
+    tags: ['Result', 'Result Gazette', 'DMC', 'Rechecking', 'Verification'],
+    groundingSources: [
+      { title: 'AIOU Online Result Gazette', uri: 'https://aiou.edu.pk' },
+      { title: 'AIOU Degree Tracking System', uri: 'https://dts.aiou.edu.pk' }
+    ]
+  },
+  {
+    id: 'acad-up-2',
+    title: 'Admissions 2027 Schedule: AIOU Spring 2027 (Phase I & II) & PBCC HSSC Annual 2027',
+    category: 'Admissions',
+    badge: 'ADMISSIONS 2027',
+    badgeType: 'verified',
+    publishedDate: 'December 2026 – January 2027',
+    source: 'AIOU Directorate of Admissions & Punjab Boards',
+    summary: 'Admission calendars for early 2027 are finalized: AIOU Spring 2027 Phase I (Matric/FA/I.Com) opens January 15, 2027 and Phase II (BS, B.Ed, AD, Master) opens March 01, 2027, while PBCC Inter (11th/12th) 1st Annual 2027 admission opens January 20, 2027.',
+    keyHighlights: [
+      'AIOU fee payments accepted via 1-Link, JazzCash, EasyPaisa, U-Paisa, ABL, MCB, FWBL, and NBP.',
+      'Continuing AIOU students complete course selection directly on CMS Enrollment Portal.',
+      'Overseas Pakistani students can apply year-round via AIOU International Portal.',
+      'Educare Helpline (03451291610) guides prospectus selection, fee challans, and form filing.'
     ],
     actionLabel: 'Apply Online via OAS Portal',
     actionUrl: 'https://oas.aiou.edu.pk',
     actionTab: 'programs',
     isUrgent: false,
-    tags: ['Admissions 2027', 'Prospectus', 'OAS Portal', 'B.Ed Admissions', 'Fee Challan'],
+    tags: ['Admissions 2027', 'Spring 2027', 'OAS Portal', 'HSSC 2027', 'Online Registration'],
     groundingSources: [
       { title: 'AIOU Online Admission System (OAS)', uri: 'https://oas.aiou.edu.pk' },
       { title: 'AIOU Official Prospectus Download', uri: 'https://aiou.edu.pk' }
@@ -310,24 +487,24 @@ const FALLBACK_ACADEMIC_UPDATES = [
   },
   {
     id: 'acad-up-3',
-    title: 'Aaghi LMS Online Workshop Schedule & Mandatory Attendance Directive',
+    title: 'Aaghi LMS Online Workshop Schedule & Mandatory 70% Attendance Alert',
     category: 'LMS & Workshops',
     badge: 'LMS WORKSHOP',
     badgeType: 'new',
-    publishedDate: 'November - December 2026',
+    publishedDate: 'Dec 2026 – Feb 2027',
     source: 'AIOU Computer & ICT Directorate',
-    summary: 'Online workshop batches for B.Ed, BS, MA Education, and M.Sc programs are being conducted via Aaghi LMS integrated with Microsoft Teams. Students must attend all 6 days of each course workshop to qualify for final exams.',
+    summary: 'Online workshop batches for B.Ed, BS, MA Education, and M.Sc programs are actively running on Aaghi LMS integrated with Microsoft Teams. Students must attend their 6-day scheduled sessions and complete workshop quizzes.',
     keyHighlights: [
-      'A minimum of 70% to 80% attendance is strictly compulsory for course clearance.',
-      'Workshop passwords are SMS-dispatched and synchronized with student @aiou.edu.pk Microsoft 365 accounts.',
-      'Workshop date-sheets and resource person links are displayed under the LMS "Workshop Schedule" tab.',
-      'Need login troubleshooting or technical support? Contact Educare Help Desk at 03451291610.'
+      'A minimum of 70% attendance in MS Teams sessions is compulsory to clear the workshop component.',
+      'Workshop passwords are SMS-dispatched and linked with @aiou.edu.pk Microsoft 365 credentials.',
+      'Check daily batch timings and quiz deadlines inside Aaghi LMS under "Workshop Schedule".',
+      'Need login troubleshooting? Contact Educare Help Desk at 03451291610.'
     ],
     actionLabel: 'Open Aaghi LMS Portal',
     actionUrl: 'https://aaghi.aiou.edu.pk',
     actionTab: 'portals',
-    isUrgent: true,
-    tags: ['Aaghi LMS', 'Microsoft Teams', 'B.Ed Workshop', 'Workshop Attendance', 'ICT Support'],
+    isUrgent: false,
+    tags: ['Aaghi LMS', 'Microsoft Teams', 'B.Ed Workshop', 'Schedule'],
     groundingSources: [
       { title: 'Aaghi LMS Workshop Portal', uri: 'https://aaghi.aiou.edu.pk' },
       { title: 'AIOU Workshop Schedule Verification', uri: 'https://aiou.edu.pk' }
@@ -335,102 +512,27 @@ const FALLBACK_ACADEMIC_UPDATES = [
   },
   {
     id: 'acad-up-4',
-    title: 'Solved Assignments #2 Deadlines & Regional Tutor Directory Updated',
+    title: 'Autumn Assignment #2 Active Deadlines (Dec 20 / Jan 25) & Tutor Directory',
     category: 'Tutors & Assignments',
-    badge: 'ASSIGNMENT DEADLINE',
+    badge: 'DEADLINE ACTIVE',
     badgeType: 'urgent',
-    publishedDate: 'November - December 2026',
+    publishedDate: 'Dec 2026 – Jan 2027',
     source: 'AIOU Assignment Section',
-    summary: 'AIOU has finalized tutor allocations on student CMS profiles for Autumn 2026. Matric and FA students must dispatch handwritten assignments to assigned tutors, while BS, B.Ed, and Master students must upload typed PDF copies on LMS by December 08, 2026.',
+    summary: 'Tutor allocations are live on CMS. Matric and FA students must dispatch handwritten Assignment #2 to assigned tutors by December 20, 2026, while BS, B.Ed, and Master students upload typed PDF files on Aaghi LMS through Dec 20 / Jan 25, 2027.',
     keyHighlights: [
-      'Assignment #2 submission deadlines are active through December 2026 & January 2027 depending on level.',
-      'Check allocated tutor postal addresses and phone numbers under "Tutor Information" on CMS.',
-      'Plagiarism checks and 20-mark evaluation rubrics apply to all postgraduate submissions.',
-      'Educare Help Desk (03451291610) provides verified solved assignments, keybooks, and handwritten copies.'
+      'Upload typed PDF files strictly under 5MB on Aaghi LMS and confirm status shows "Submitted for Grading".',
+      'Check tutor postal addresses and contact numbers under "Tutor Information" on CMS.',
+      'Always keep courier dispatch slips for manual Matric/FA submissions.',
+      'Educare Help Desk (03451291610) provides verified solved assignments and keybooks.'
     ],
     actionLabel: 'Get Solved Assignments',
-    actionUrl: 'https://aiou.edu.pk',
+    actionUrl: 'https://aaghi.aiou.edu.pk',
     actionTab: 'solved-assignments',
     isUrgent: true,
-    tags: ['Solved Assignments', 'Tutor Allocation', 'LMS Upload', 'Assignment Deadlines'],
+    tags: ['Solved Assignments', 'Tutor Allocation', 'LMS Upload', 'Deadline'],
     groundingSources: [
       { title: 'AIOU Assignment Schedule & Tutor Portal', uri: 'https://aiou.edu.pk' },
       { title: 'CMS Tutor Allocation Directory', uri: 'https://enrollment.aiou.edu.pk' }
-    ]
-  },
-  {
-    id: 'acad-up-5',
-    title: 'AIOU Semester Result Gazette & Online DMC Download on CMS Portal',
-    category: 'Results & Gazettes',
-    badge: 'RESULT ANNOUNCED',
-    badgeType: 'verified',
-    publishedDate: 'November 2026',
-    source: 'Controller of Examinations AIOU',
-    summary: 'Results for Matric, FA, BA / Associate Degree, B.Ed, and Postgraduate programs are updated on the student CMS portal with complete course-wise grade point breakdown.',
-    keyHighlights: [
-      'Access provisional result cards & Detailed Marks Certificates (DMC) by logging into CMS with Student ID.',
-      'Application for rechecking of exam answer sheets is open within 30 days of result declaration.',
-      'Degree issuance tracking available via the Online Degree Tracking System (DTS).',
-      'For uncredited assignment marks or result corrections, call Educare Help Desk at 03451291610.'
-    ],
-    actionLabel: 'Check Result on CMS',
-    actionUrl: 'https://enrollment.aiou.edu.pk',
-    actionTab: 'bise-sargodha',
-    isUrgent: false,
-    tags: ['Result Gazette', 'DMC', 'Rechecking', 'CMS Result', 'Degree Tracking DTS'],
-    groundingSources: [
-      { title: 'AIOU Online Result Gazette', uri: 'https://aiou.edu.pk' },
-      { title: 'AIOU Degree Tracking System', uri: 'https://dts.aiou.edu.pk' }
-    ]
-  },
-  {
-    id: 'acad-up-6',
-    title: 'BISE Sargodha SSC (9th/10th) 1st Annual 2027 Schedule — Press Note No. 24',
-    category: 'BISE & Punjab Boards',
-    badge: 'PRESS NOTE 24',
-    badgeType: 'urgent',
-    publishedDate: 'November 16, 2026',
-    source: 'PBCC / BISE Sargodha (49-Tail)',
-    summary: 'Per BISE Sargodha Press Note No. 24 (16-11-2026) & PBCC Notification SO(Boards)Meeting/PBCC/2026: SSC (9th & 10th) 1st Annual Exam 2027 begins 16-03-2027. Single Fee forms run 10-11-2026 to 11-12-2026.',
-    keyHighlights: [
-      'Fee Slabs: Single (10 Nov–11 Dec 2026), Double (12–28 Dec 2026), Triple (29 Dec–11 Jan 2027), +PKR 500/day fine afterward.',
-      'Arts fee starts PKR 2,680 (Reg) / 2,730 (Pvt); Science/Practical fee starts PKR 2,730 (Reg) / 2,780 (Pvt).',
-      'Pay linked challan at UBL or via QR Scan & Pay (JazzCash, EasyPaisa, UBL Digital); then Print Finalized Form & attest.',
-      'Educare Help Desk (03451291610) provides one-on-one assistance for Sargodha Board admission & verification.'
-    ],
-    actionLabel: 'Open BISE Sargodha Portal',
-    actionUrl: 'https://www.bisesargodha.edu.pk',
-    actionTab: 'bise-sargodha',
-    isUrgent: true,
-    tags: ['BISE Sargodha', 'PBCC', 'Matric Inter Exam', 'NOC Migration', 'Result Verification'],
-    groundingSources: [
-      { title: 'BISE Sargodha Official Portal', uri: 'https://www.bisesargodha.edu.pk' },
-      { title: 'Punjab Boards Committee of Chairmen', uri: 'https://pbcc.punjab.gov.pk' }
-    ]
-  },
-  {
-    id: 'acad-up-7',
-    title: 'HEC Pakistan Policy Updates on Distance Learning & Equivalence Verification',
-    category: 'HEC & Policies',
-    badge: 'HEC GUIDELINES',
-    badgeType: 'verified',
-    publishedDate: 'November 2026',
-    source: 'Higher Education Commission (HEC) Pakistan',
-    summary: 'HEC Pakistan has re-affirmed that all distance learning and online degrees awarded by AIOU Islamabad are fully accredited and recognized on par with regular university degrees across federal and provincial institutions.',
-    keyHighlights: [
-      'Online degree attestation through HEC e-portal (eservices.hec.gov.pk) requires verified transcripts and DMCs.',
-      'B.Ed (1.5, 2.5, and 4-Year) degrees are approved by National Accreditation Council for Teacher Education (NACTE).',
-      'Equivalence certificate application procedures for foreign and religious madrassa certificates updated.',
-      'Educare Help Desk (03451291610) assists with HEC attestation document readiness.'
-    ],
-    actionLabel: 'HEC E-Services Portal',
-    actionUrl: 'https://eservices.hec.gov.pk',
-    actionTab: 'portals',
-    isUrgent: false,
-    tags: ['HEC Pakistan', 'Degree Attestation', 'Equivalence', 'NACTE', 'Distance Learning'],
-    groundingSources: [
-      { title: 'HEC Pakistan E-Services Portal', uri: 'https://eservices.hec.gov.pk' },
-      { title: 'HEC Degree Attestation System', uri: 'https://hec.gov.pk' }
     ]
   }
 ];
@@ -1236,17 +1338,22 @@ app.get("/api/news/latest", async (req, res) => {
   }
 
   try {
-    const prompt = `Find the latest official announcements, exam date sheets, admission deadlines, result alerts, tutor allocations, and LMS workshop schedules from Allama Iqbal Open University (AIOU) Islamabad for late 2026 and Spring 2027.
-Return 5 to 6 recent, accurate, and official news items or exam alerts.
+    const prompt = `Today is December 12, 2026. Find the latest verified official notifications, alerts, admissions, exam schedules, results, postponement/rescheduled paper notices, and online registration deadlines across Pakistan for December 2026 and early 2027 covering:
+1. PBCC (Punjab Boards Committee of Chairmen) & 9 Punjab BISEs (Sargodha, Lahore, Rawalpindi, Multan, Faisalabad, etc.) Matric/Inter 2027 schedules & double/triple fee registration.
+2. HEC Pakistan (LAT/USAT/HAT online registration, degree attestation, scholarships).
+3. Punjab Education Department (SED & HED) winter timings, winter vacations, smog/weather advisories, and exam postponement/rescheduling alerts.
+4. Allama Iqbal Open University (AIOU) exam date sheets, roll no slips, results, Spring 2027 admissions, and LMS deadlines.
+
+Return 6 to 8 recent, accurate news alerts.
 Return ONLY a valid JSON array of objects with these exact properties:
-- "id": string (unique identifier like "aiou-news-1")
-- "headline": string (concise, clear headline under 80 characters)
-- "category": string (one of: "Admission", "Deadline", "Workshop", "LMS", "HelpDesk")
-- "tagText": string (e.g. "EXAM ALERT", "SPRING 2027", "LMS WORKSHOP", "TUTOR UPDATE", "DEADLINE")
-- "date": string (e.g. "November 2026" or "Latest Official")
-- "detail": string (2-3 sentences explaining the announcement, requirements, or dates)
+- "id": string (unique identifier like "edu-alert-1")
+- "headline": string (concise, clear headline under 85 characters)
+- "category": string (one of: "PBCC", "HEC", "Education Dept", "Admission", "Exam", "Result", "Postpone", "Registration", "Deadline", "Workshop", "LMS", "HelpDesk")
+- "tagText": string (short uppercase label like "PBCC 2027", "HEC ONLINE REG", "POSTPONE ALERT", "EDUCATION DEPT", "EXAM SCHEDULE", "RESULT GAZETTE")
+- "date": string (e.g. "December 12, 2026" or "Dec 2026 - Jan 2027")
+- "detail": string (2-3 sentences explaining the official announcement, key dates, or action required)
 - "isUrgent": boolean
-- "linkUrl": string (URL if available from search grounding, default to "https://aiou.edu.pk")`;
+- "linkUrl": string (official URL if available, default to "https://aiou.edu.pk")`;
 
     const response = await generateAiContentWithFallback({
       contents: prompt,
@@ -1282,7 +1389,14 @@ Return ONLY a valid JSON array of objects with these exact properties:
     // Cache the successful result
     newsCache = {
       alerts,
-      searchSources: searchSources.length > 0 ? searchSources : [{ title: "AIOU Official Portal", uri: "https://aiou.edu.pk" }],
+      searchSources: searchSources.length > 0
+        ? searchSources
+        : [
+            { title: "AIOU Official Portal", uri: "https://aiou.edu.pk" },
+            { title: "BISE Sargodha / PBCC Portal", uri: "https://www.bisesargodha.edu.pk" },
+            { title: "HEC Pakistan E-Services", uri: "https://hec.gov.pk" },
+            { title: "Punjab School Education Dept", uri: "https://schools.punjab.gov.pk" }
+          ],
       timestamp: Date.now()
     };
 
@@ -1302,11 +1416,16 @@ Return ONLY a valid JSON array of objects with these exact properties:
     // Cache the fallback result for 15 mins so we don't repeatedly hit rate limits
     newsCache = {
       alerts: FALLBACK_AIOU_NEWS,
-      searchSources: [{ title: "AIOU Official Portal", uri: "https://aiou.edu.pk" }],
+      searchSources: [
+        { title: "AIOU Official Portal", uri: "https://aiou.edu.pk" },
+        { title: "BISE Sargodha / PBCC Portal", uri: "https://www.bisesargodha.edu.pk" },
+        { title: "HEC Pakistan", uri: "https://hec.gov.pk" },
+        { title: "Punjab School Education Dept", uri: "https://schools.punjab.gov.pk" }
+      ],
       timestamp: Date.now()
     };
 
-    console.log("[News API] Serving curated fallback AIOU news (API unavailable or rate limited).");
+    console.log("[News API] Serving curated fallback education/PBCC/HEC alerts (API unavailable or rate limited).");
 
     return res.json({
       success: true,
@@ -1334,22 +1453,26 @@ app.post("/api/academic-updates/search", async (req, res) => {
   }
 
   try {
-    const prompt = `Perform a grounded Google Search for the most up-to-date, verified official announcements and academic news from Allama Iqbal Open University (AIOU Islamabad), Higher Education Commission Pakistan (HEC), and Punjab Education Boards (BISE Sargodha / PBCC) for late 2026 and 2027.
+    const prompt = `Today is December 12, 2026. Perform a grounded Google Search for the latest verified official notifications and educational announcements across Pakistan for December 2026 and Spring 2027 covering:
+- PBCC (Punjab Boards Committee of Chairmen) & 9 Punjab BISEs (admissions, double/triple fee registration, date sheets, exams, results, rechecking)
+- HEC Pakistan (LAT/USAT/HAT online registration, degree attestation, scholarships, equivalence)
+- Punjab Education Department (SED & HED: winter timings, winter vacations, smog closures, exam postponement/rescheduling alerts, SIS e-Transfer, college notices)
+- Allama Iqbal Open University (AIOU Islamabad: date sheets, roll no slips, Spring 2027 admissions, results, LMS workshops, assignments)
 
 Category Filter Requested: "${category}"
-Specific Search Query: "${query || 'Latest AIOU November December 2026 Date Sheets, Assignment Deadlines, Spring 2027 Admissions, and LMS Workshop Updates'}"
+Specific Search Query: "${query || 'Latest Dec 2026 education, PBCC, HEC, Punjab Education Department admissions, exam schedule, results, postponement alerts, and online registration'}"
 
-Extract 5 to 7 accurate, structured, and informative academic updates.
+Extract 6 to 8 accurate, structured, and informative notifications.
 Return ONLY a valid JSON array of objects adhering to this schema:
 [
   {
-    "id": "string (unique kebab-case id like aiou-exam-2026)",
+    "id": "string (unique kebab-case id like pbcc-matric-2027)",
     "title": "string (clear, official headline under 95 characters)",
-    "category": "string (must be one of: 'Admissions', 'Exams & Date Sheets', 'Results & Gazettes', 'LMS & Workshops', 'Tutors & Assignments', 'BISE & Punjab Boards', 'HEC & Policies', 'General')",
-    "badge": "string (e.g. 'ADMISSION 2027', 'DATE SHEET', 'RESULT ALERT', 'LMS WORKSHOP', 'PUNJAB BOARDS', 'DEADLINE ALERT')",
+    "category": "string (must be one of: 'Admissions', 'Exams & Date Sheets', 'Results & Gazettes', 'Postponed & Alerts', 'Online Registration', 'BISE & Punjab Boards', 'HEC & Policies', 'Education Dept (SED/HED)', 'LMS & Workshops', 'Tutors & Assignments', 'General')",
+    "badge": "string (e.g. 'PBCC DOUBLE FEE', 'POSTPONE ALERT', 'HEC ONLINE REG', 'EDUCATION DEPT', 'ADMISSION 2027', 'DATE SHEET', 'RESULT ANNOUNCED')",
     "badgeType": "string (one of: 'urgent', 'verified', 'new', 'info')",
-    "publishedDate": "string (e.g. 'November 2026' or 'Latest Notification')",
-    "source": "string (e.g. 'AIOU Official (aiou.edu.pk)', 'HEC Pakistan', 'BISE Sargodha')",
+    "publishedDate": "string (e.g. 'December 12, 2026' or 'Dec 2026 - Jan 2027')",
+    "source": "string (e.g. 'PBCC / BISE Sargodha', 'HEC Pakistan', 'Punjab Education Dept (SED/HED)', 'AIOU Official')",
     "summary": "string (3-4 informative sentences explaining the notification, key dates, eligibility, and portal guidance)",
     "keyHighlights": [
       "string (Key takeaway bullet point 1)",
@@ -1357,9 +1480,9 @@ Return ONLY a valid JSON array of objects adhering to this schema:
       "string (Key takeaway bullet point 3)",
       "string (Key takeaway bullet point 4)"
     ],
-    "actionLabel": "string (e.g. 'Check Date Sheet on CMS', 'Apply Online OAS', 'Open Aaghi LMS', 'Verify Result')",
-    "actionUrl": "string (e.g. 'https://aiou.edu.pk' or official portal link)",
-    "actionTab": "string (e.g. 'exam-countdown', 'programs', 'portals', 'solved-assignments', 'bise-sargodha')",
+    "actionLabel": "string (e.g. 'Open BISE Portal', 'HEC E-Services', 'Check Date Sheet', 'Apply Online')",
+    "actionUrl": "string (official portal link)",
+    "actionTab": "string (e.g. 'bise-sargodha', 'exam-countdown', 'programs', 'portals', 'jobs', 'academic-calendar', 'solved-assignments')",
     "isUrgent": boolean,
     "tags": ["string", "string", "string"]
   }
@@ -1403,8 +1526,10 @@ Return ONLY a valid JSON array of objects adhering to this schema:
       ? searchSources
       : [
           { title: "AIOU Official Portal", uri: "https://aiou.edu.pk" },
-          { title: "AIOU CMS Student Enrollment Portal", uri: "https://enrollment.aiou.edu.pk" },
-          { title: "HEC Pakistan", uri: "https://hec.gov.pk" }
+          { title: "BISE Sargodha / PBCC Portal", uri: "https://www.bisesargodha.edu.pk" },
+          { title: "HEC Pakistan", uri: "https://hec.gov.pk" },
+          { title: "Punjab School Education Dept", uri: "https://schools.punjab.gov.pk" },
+          { title: "Punjab Higher Education Dept", uri: "https://hed.punjab.gov.pk" }
         ];
 
     // Attach verified grounding sources to items
@@ -1441,22 +1566,34 @@ Return ONLY a valid JSON array of objects adhering to this schema:
       console.warn("Gemini Search Grounding notice in /api/academic-updates/search:", err?.message ? err.message.slice(0, 120) : err);
     }
 
-    // Filter fallback data by category or query
+    // Filter fallback data intelligently by category and/or search query
     let filteredFallback = FALLBACK_ACADEMIC_UPDATES;
     if (category && category !== 'All') {
-      filteredFallback = filteredFallback.filter(u => u.category.toLowerCase().includes(category.toLowerCase()) || category.toLowerCase().includes(u.category.toLowerCase()));
-      if (filteredFallback.length === 0) {
-        filteredFallback = FALLBACK_ACADEMIC_UPDATES;
+      const catLower = category.toLowerCase();
+      const catKeywords = catLower
+        .split(/[\s/&(),-]+/)
+        .filter((w: string) => w.length > 2 && !['and', 'the'].includes(w));
+
+      const catMatched = filteredFallback.filter((u) => {
+        const hay = `${u.category} ${u.badge} ${u.source} ${u.title} ${u.tags.join(' ')}`.toLowerCase();
+        return (
+          u.category.toLowerCase() === catLower ||
+          hay.includes(catLower) ||
+          catKeywords.some((kw: string) => hay.includes(kw))
+        );
+      });
+      if (catMatched.length > 0) {
+        filteredFallback = catMatched;
       }
     }
 
     if (query && query.trim()) {
-      const qLower = query.toLowerCase();
-      const queryFiltered = filteredFallback.filter(u =>
-        u.title.toLowerCase().includes(qLower) ||
-        u.summary.toLowerCase().includes(qLower) ||
-        u.tags.some(t => t.toLowerCase().includes(qLower))
-      );
+      const qLower = query.toLowerCase().trim();
+      const qTokens = qLower.split(/[\s/,&-]+/).filter((w: string) => w.length > 1);
+      const queryFiltered = filteredFallback.filter((u) => {
+        const hay = `${u.title} ${u.summary} ${u.category} ${u.badge} ${u.source} ${u.tags.join(' ')} ${u.keyHighlights.join(' ')}`.toLowerCase();
+        return hay.includes(qLower) || (qTokens.length > 0 && qTokens.some((tok: string) => hay.includes(tok)));
+      });
       if (queryFiltered.length > 0) {
         filteredFallback = queryFiltered;
       }
@@ -1466,10 +1603,15 @@ Return ONLY a valid JSON array of objects adhering to this schema:
       updates: filteredFallback,
       searchSources: [
         { title: "AIOU Official Portal (aiou.edu.pk)", uri: "https://aiou.edu.pk" },
-        { title: "AIOU CMS Student Enrollment Portal", uri: "https://enrollment.aiou.edu.pk" },
-        { title: "BISE Sargodha Official Portal", uri: "https://www.bisesargodha.edu.pk" }
+        { title: "BISE Sargodha / PBCC Official Portal", uri: "https://www.bisesargodha.edu.pk" },
+        { title: "HEC Pakistan E-Services", uri: "https://eservices.hec.gov.pk" },
+        { title: "Punjab School Education Dept (SED)", uri: "https://schools.punjab.gov.pk" },
+        { title: "Punjab Higher Education Dept (HED)", uri: "https://hed.punjab.gov.pk" }
       ],
-      webSearchQueries: [`AIOU ${category} 2026 news`, `AIOU official updates ${query}`],
+      webSearchQueries: [
+        `PBCC HEC Education Dept ${category} Dec 2026`,
+        `AIOU BISE schedule result postpone online registration ${query}`
+      ],
       isFallback: true,
       isQuotaNotice: isRateLimit,
       category,

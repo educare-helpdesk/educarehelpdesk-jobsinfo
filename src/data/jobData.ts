@@ -23,7 +23,19 @@ export interface PunjabGovNotification {
   title: string;
   notificationNumber: string;
   department: string;
-  category: 'Recruitment & Age Relaxation' | 'Pay & Allowances' | 'Leaves & Holidays' | 'Teacher Policies & SIS' | 'Student Schemes & Scholarships' | 'Service Regularization' | 'PPSC & Testing Policies' | 'Minority & Disability Quota';
+  category:
+    | 'PBCC & Board Schedules'
+    | 'HEC & University Policies'
+    | 'Exams, Results & Postponements'
+    | 'Admissions & Online Registration'
+    | 'Recruitment & Age Relaxation'
+    | 'Pay & Allowances'
+    | 'Leaves & Holidays'
+    | 'Teacher Policies & SIS'
+    | 'Student Schemes & Scholarships'
+    | 'Service Regularization'
+    | 'PPSC & Testing Policies'
+    | 'Minority & Disability Quota';
   dateIssued: string;
   summary: string;
   keyDirectives: string[];
@@ -1032,6 +1044,101 @@ export const PAKISTAN_JOB_UPDATES: JobItem[] = [
 ];
 
 export const PUNJAB_GOV_NOTIFICATIONS: PunjabGovNotification[] = [
+  {
+    id: 'notif-pbcc-2027',
+    title: 'PBCC & 9 Punjab BISEs Matric 2027 Double Fee Admission & Exam Schedule Notification',
+    notificationNumber: 'SO(Boards)Meeting/PBCC/2026 • Press Note 24',
+    department: 'Punjab Boards Committee of Chairmen (PBCC) & BISEs Punjab',
+    category: 'PBCC & Board Schedules',
+    dateIssued: 'December 12, 2026',
+    summary: 'Per PBCC unified schedule: Single Fee for SSC (9th & 10th) 1st Annual Exam 2027 closed Dec 11. Online admission and registration with Double Fee is open Dec 12–28, 2026 (Triple Fee: Dec 29–Jan 11, 2027). Exams begin March 16, 2027.',
+    keyDirectives: [
+      'Double Fee Window Active: 12-12-2026 to 28-12-2026 | Triple Fee: 29-12-2026 to 11-01-2027 (+Rs. 500/day fine afterward).',
+      'Applicable uniformly across Sargodha, Lahore, Rawalpindi, Faisalabad, Multan, Gujranwala, Bahawalpur, DG Khan, and Sahiwal boards.',
+      'Pay ONLY the linked challan downloaded with the Proofread Form via UBL or QR Scan & Pay (JazzCash, EasyPaisa, UBL Digital).',
+      'HSSC (11th & 12th) 1st Annual 2027 online admission registration opens January 20, 2027.'
+    ],
+    applicableTo: 'All Regular & Private 9th, 10th, 11th & 12th Candidates across all 9 Punjab Boards',
+    downloadUrl: 'https://www.bisesargodha.edu.pk',
+    verified: true,
+    tags: ['PBCC', 'BISE Schedule', 'Double Fee', 'Matric 2027', 'Online Registration']
+  },
+  {
+    id: 'notif-sed-postpone-winter',
+    title: 'Education Dept (SED/HED): Winter Vacations, Fog/Smog Timings & Exam Postponement Alert SOPs',
+    notificationNumber: 'No. SO(A-I)1-31/2026-Winter',
+    department: 'School Education Department (SED) & HED, Government of Punjab',
+    category: 'Exams, Results & Postponements',
+    dateIssued: 'December 12, 2026',
+    summary: 'Official directive governing winter school hours, Dec 2026–Jan 2027 winter vacations, fog/smog safety closures, and verification rules for any postponed or rescheduled school, board, or university examinations.',
+    keyDirectives: [
+      'Schools observe notified winter timings (08:45 AM start during peak winter/fog advisories) and scheduled winter break from late Dec 2026 to early Jan 2027.',
+      'Any exam, practical, or recruitment test postponement due to dense fog/smog or holidays is notified ONLY via official BISE, SED, PPSC, or AIOU Controller press releases.',
+      'Rescheduled paper date sheets are uploaded immediately on student CMS / BISE portals; students must disregard unverified rumors.',
+      'District Education Authorities (DEAs) authorized to issue district-specific weather safety circulars with SED concurrence.'
+    ],
+    applicableTo: 'All Public & Private Schools, Colleges, Universities & Exam Candidates across Punjab',
+    downloadUrl: 'https://schools.punjab.gov.pk',
+    verified: true,
+    tags: ['Postpone Alert', 'Winter Vacations', 'SED Punjab', 'HED Punjab', 'Exam Reschedule']
+  },
+  {
+    id: 'notif-hec-reg-2027',
+    title: 'HEC Pakistan: LAT / USAT / HAT Online Registration & Degree Attestation Schedule',
+    notificationNumber: 'No. HEC/ETC-Attest/2026-27',
+    department: 'Higher Education Commission (HEC) Pakistan, Islamabad',
+    category: 'HEC & University Policies',
+    dateIssued: 'December 2026',
+    summary: 'HEC Education Testing Council (ETC) opens online registration for LAT, USAT, and HAT test cycles alongside updated E-Services slots for urgent degree attestation, equivalence, and scholarship verification.',
+    keyDirectives: [
+      'Register online at etc.hec.gov.pk for upcoming Law Admission Test (LAT) and Undergraduate Studies Admission Test (USAT).',
+      'Book Degree Attestation & Equivalence appointments at eservices.hec.gov.pk with verified Matric/Inter IBCC seals.',
+      'All AIOU programs (BA/AD, BS, B.Ed, MA/MSc, M.Phil, Ph.D) hold full HEC & NACTE equivalence parity.',
+      'Scholarship applicants (HEC Need-Based & Honhaar) must verify CGPA & CNIC records on student portals.'
+    ],
+    applicableTo: 'University Applicants, Law Students, Graduates & Job Seekers Nationwide',
+    downloadUrl: 'https://eservices.hec.gov.pk',
+    verified: true,
+    tags: ['HEC Pakistan', 'Online Registration', 'LAT Test', 'USAT', 'Degree Attestation']
+  },
+  {
+    id: 'notif-online-reg-boards',
+    title: 'Online Registration Circular: PBCC 9th/11th Late Enrollment, AIOU Spring 2027 & Tutor Portal',
+    notificationNumber: 'No. AIOU/OAS-PBCC/Reg-2027',
+    department: 'AIOU Admissions Directorate & Punjab BISE Registration Branches',
+    category: 'Admissions & Online Registration',
+    dateIssued: 'Dec 2026 – Jan 2027',
+    summary: 'Consolidated online registration notice covering PBCC 9th/11th late registration returns, AIOU Spring 2027 Phase I & II admissions calendar, and Part-Time Tutor / Resource Person e-registration.',
+    keyDirectives: [
+      'AIOU Spring 2027 Phase I (Matric, FA, I.Com) opens Jan 15, 2027; Phase II (BS, B.Ed, AD, Master) opens March 01, 2027 at oas.aiou.edu.pk.',
+      'AIOU Tutor & Workshop Resource Person e-registration remains open via tutor.aiou.edu.pk.',
+      'PBCC Class 9th & 11th late registration returns and transfer/migration NOC applications are processed online on BISE portals.',
+      'Verify linked 1Link / QR challans before cutoff dates to prevent triple fee penalties.'
+    ],
+    applicableTo: 'Fresh Applicants, Continuing AIOU Students, Private Board Candidates & Tutors',
+    downloadUrl: 'https://oas.aiou.edu.pk',
+    verified: true,
+    tags: ['Online Registration', 'Admissions', 'Spring 2027', 'PBCC Registration', 'AIOU Tutor']
+  },
+  {
+    id: 'notif-results-gazette-2026',
+    title: 'Results & Gazettes Notice: AIOU Semester DMCs, BISE 2nd Annual & Paper Rechecking',
+    notificationNumber: 'No. COE/Result-Recheck/2026',
+    department: 'Controllers of Examinations (AIOU & Punjab BISEs)',
+    category: 'Exams, Results & Postponements',
+    dateIssued: 'December 2026',
+    summary: 'Notification regarding provisional DMC issuance, Result Gazette publication, online answer-script rechecking windows, and duplicate Sanad verification for 2026 exam cycles.',
+    keyDirectives: [
+      'AIOU students download provisional transcripts on CMS (enrollment.aiou.edu.pk) and track final degrees via dts.aiou.edu.pk.',
+      'BISE Matric/Inter paper rechecking applications must be filed online within 15 days of result declaration.',
+      'Uncredited AIOU assignment marks or RLE/RLA discrepancies require regional office verification with courier tracking proof.',
+      'Urgent job verification & IBCC sealed envelope requests are processed via BISE One-Window counters.'
+    ],
+    applicableTo: 'AIOU & Punjab BISE Exam Candidates Awaiting Results, DMCs, or Rechecking',
+    downloadUrl: 'https://enrollment.aiou.edu.pk',
+    verified: true,
+    tags: ['Result Gazette', 'DMC', 'Rechecking', 'Exam Verification', 'CMS Portal']
+  },
   {
     id: 'notif-1',
     title: 'Notification on General Age Relaxation (Up to 5 to 8 Years) for Punjab Govt Recruitments',

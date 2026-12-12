@@ -129,9 +129,10 @@ export const BISE_ADMISSION_SCHEDULES: BiseAdmissionSchedule[] = [
       }
     ],
     additionalFeeNotes: [
+      'Current Window (As of Dec 12, 2026): Single Fee closed Dec 11; Double Fee is NOW ACTIVE from 12-12-2026 to 28-12-2026.',
       'First-time Private candidates must pay PKR 3,330 Registration Fee in addition to exam fee.',
       'First-time Class 10th / Combined candidates & Marks Improvement candidates must pay PKR 1,000 Sanad Fee.',
-      'Punjab Govt School regular students (up to Single Fee cutoff 11-12-2026) pay PKR 1,830 total (Dev Fund Rs. 350 + Processing Rs. 1,000 + Scholarship Rs. 180 + Sports Rs. 300).'
+      'Punjab Govt School regular students (Single Fee cutoff 11-12-2026) paid PKR 1,830 total; late Double/Triple rules follow PBCC schedule.'
     ],
     status: 'Open',
     guidelines: [

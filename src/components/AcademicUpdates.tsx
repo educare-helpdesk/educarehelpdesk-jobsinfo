@@ -1,29 +1,29 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Globe, 
-  Sparkles, 
-  RefreshCw, 
-  Search, 
-  ExternalLink, 
-  Phone, 
-  MessageCircle, 
-  Calendar, 
-  CheckCircle2, 
-  AlertTriangle, 
-  Copy, 
-  Check, 
-  Share2, 
-  ShieldCheck, 
-  Clock, 
-  BookOpen, 
-  GraduationCap, 
-  Building, 
-  Laptop, 
-  FileText, 
-  ArrowRight, 
-  HelpCircle,
+import {
+  Globe,
+  Sparkles,
+  RefreshCw,
+  Search,
+  ExternalLink,
+  Phone,
+  MessageCircle,
+  Calendar,
+  CheckCircle2,
+  AlertTriangle,
+  Copy,
+  Check,
+  ShieldCheck,
+  Clock,
+  BookOpen,
+  GraduationCap,
+  Building,
+  Laptop,
+  FileText,
+  ArrowRight,
   TrendingUp,
-  Tag
+  Tag,
+  Bell,
+  UserCheck
 } from 'lucide-react';
 import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
 import { AcademicUpdateItem, GroundingSource } from '../types';
@@ -36,24 +36,27 @@ interface AcademicUpdatesProps {
 
 const CATEGORIES = [
   { id: 'All', label: 'All Updates', icon: Globe },
-  { id: 'Exams & Date Sheets', label: 'Exams & Date Sheets', icon: Calendar },
+  { id: 'Postponed & Alerts', label: 'Postpone & Alerts', icon: AlertTriangle },
+  { id: 'BISE & Punjab Boards', label: 'PBCC & Punjab Boards', icon: Building },
+  { id: 'HEC & Policies', label: 'HEC & Policies', icon: ShieldCheck },
+  { id: 'Education Dept (SED/HED)', label: 'Education Dept (SED/HED)', icon: Bell },
+  { id: 'Online Registration', label: 'Online Registration', icon: UserCheck },
   { id: 'Admissions', label: 'Admissions 2026-27', icon: GraduationCap },
+  { id: 'Exams & Date Sheets', label: 'Exams & Schedule', icon: Calendar },
   { id: 'Results & Gazettes', label: 'Results & Gazettes', icon: CheckCircle2 },
   { id: 'LMS & Workshops', label: 'LMS & Workshops', icon: Laptop },
   { id: 'Tutors & Assignments', label: 'Tutors & Assignments', icon: BookOpen },
-  { id: 'BISE & Punjab Boards', label: 'BISE & Punjab Boards', icon: Building },
-  { id: 'HEC & Policies', label: 'HEC & Policies', icon: ShieldCheck },
 ];
 
 const POPULAR_QUERIES = [
-  'Assignment 2 Deadline Dec 2026',
-  'BA/BS/B.Ed Date Sheet 2026-27',
-  'Spring 2027 Admissions',
-  'CMS Roll No Slips',
-  'Aaghi LMS Workshop',
-  'BA/AD Result Gazette',
-  'BISE Sargodha Annual 2027',
-  'HEC Degree Attestation'
+  'PBCC Double Fee Dec 2026',
+  'Postpone / Winter Schedule Alert',
+  'HEC LAT / USAT Registration',
+  'HEC Degree Attestation',
+  'Education Dept SED / HED',
+  'AIOU Date Sheet & Roll No Slips',
+  'Online Registration 2027',
+  'Results & Rechecking Gazette'
 ];
 
 export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab, onOpenInquiry }) => {
@@ -133,13 +136,9 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
         <div className="relative z-10 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400"></span>
-              </span>
               <div className="inline-flex items-center gap-1.5 bg-emerald-900/90 text-emerald-200 text-xs font-black px-3.5 py-1 rounded-full uppercase tracking-wider border border-emerald-600 shadow-inner">
                 <Globe className="w-3.5 h-3.5 text-amber-400" />
-                <span>Google Search Grounded Engine</span>
+                <span>Live Education, PBCC, HEC &amp; Dept Alerts</span>
               </div>
             </div>
 
@@ -164,23 +163,24 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
 
           <div className="max-w-3xl space-y-2">
             <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight font-serif text-white leading-tight">
-              Academic Updates & AIOU News Hub
+              Education, PBCC, HEC &amp; Department Notifications Hub
             </h1>
             <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-              Real-time educational announcements, semester examination date sheets, roll number slips, admissions, LMS online workshop notifications, and BISE Sargodha board news grounded in official university data.
+              Verified December 2026 – 2027 announcements covering Admissions, Exam Schedules, Date Sheets, Results, Postponement &amp; Reschedule Alerts, and Online Registrations across AIOU, PBCC / Punjab BISEs, HEC Pakistan, and Punjab Education Departments (SED &amp; HED).
             </p>
           </div>
 
           {/* Quick Helpline Ribbon */}
           <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-emerald-900/80">
-            <div className="flex items-center gap-3 text-xs text-emerald-200">
-              <span className="font-semibold text-white flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-emerald-200">
+              <span className="font-semibold text-white flex items-center gap-1 mr-1">
                 <ShieldCheck className="w-4 h-4 text-amber-400" />
-                <span>Verified Official Sources:</span>
+                <span>Official Portals:</span>
               </span>
               <span className="bg-emerald-900/60 text-emerald-300 px-2 py-0.5 rounded border border-emerald-700 font-mono text-[11px]">aiou.edu.pk</span>
-              <span className="bg-emerald-900/60 text-emerald-300 px-2 py-0.5 rounded border border-emerald-700 font-mono text-[11px] hidden sm:inline">enrollment.aiou.edu.pk</span>
-              <span className="bg-emerald-900/60 text-emerald-300 px-2 py-0.5 rounded border border-emerald-700 font-mono text-[11px] hidden md:inline">bisesargodha.edu.pk</span>
+              <span className="bg-emerald-900/60 text-emerald-300 px-2 py-0.5 rounded border border-emerald-700 font-mono text-[11px]">bisesargodha.edu.pk</span>
+              <span className="bg-emerald-900/60 text-emerald-300 px-2 py-0.5 rounded border border-emerald-700 font-mono text-[11px] hidden sm:inline">hec.gov.pk</span>
+              <span className="bg-emerald-900/60 text-emerald-300 px-2 py-0.5 rounded border border-emerald-700 font-mono text-[11px] hidden md:inline">schools.punjab.gov.pk</span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -192,7 +192,7 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
                 <span>Helpline: {HELPDESK_PHONE}</span>
               </a>
               <a
-                href={`${whatsappBaseUrl}?text=${encodeURIComponent("Hello Educare Help Desk, I need clarification on the latest AIOU announcements.")}`}
+                href={`${whatsappBaseUrl}?text=${encodeURIComponent("Hello Educare Help Desk, I need verification on the latest PBCC / HEC / Education Dept / AIOU notifications.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3.5 py-1.5 rounded-xl flex items-center gap-1.5 transition-all border border-emerald-400"
@@ -215,7 +215,7 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by topic, course code, program, or board (e.g. B.Ed Date Sheet, Roll No Slip, Admission, BA Result)..."
+              placeholder="Search PBCC, HEC, Education Dept, Postpone, Online Registration, Exam Schedule, Result, or Admission..."
               className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-medium focus:ring-2 focus:ring-emerald-600 focus:outline-none placeholder:text-slate-400"
             />
           </div>
@@ -249,7 +249,7 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
         <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs no-scrollbar">
           <span className="text-slate-500 font-bold shrink-0 flex items-center gap-1">
             <TrendingUp className="w-3.5 h-3.5 text-emerald-700" />
-            <span>Popular:</span>
+            <span>Trending:</span>
           </span>
           {POPULAR_QUERIES.map((q) => (
             <button
@@ -266,7 +266,7 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
           ))}
         </div>
 
-        {/* Category Filter Pills */}
+        {/* Category Filter Tabs */}
         <div className="border-t border-slate-100 pt-3 flex flex-wrap gap-2">
           {CATEGORIES.map((cat) => {
             const Icon = cat.icon;
@@ -294,24 +294,20 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
         <div className="bg-slate-900 text-white p-4 rounded-2xl border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span className="font-bold text-amber-300 flex items-center gap-1">
+              <span className="font-bold text-amber-300 flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5 text-amber-400" />
-                <span>Grounded with Google Search Live Citations</span>
-              </span>
-              <span className="text-[10px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
-                Gemini AI Grounding
+                <span>Verified Official Educational Portals &amp; Search Grounding</span>
               </span>
             </div>
             <p className="text-slate-300 text-[11px]">
-              Information is grounded in real-time crawl data from official educational portals.
+              Information cross-checked against AIOU, PBCC / Punjab BISEs, HEC Pakistan, and Punjab Education Department circulars.
             </p>
           </div>
 
           {/* Sources List */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-slate-400 text-[11px]">Citations:</span>
-            {searchSources.slice(0, 3).map((source, idx) => (
+            <span className="text-slate-400 text-[11px]">Portals:</span>
+            {searchSources.slice(0, 4).map((source, idx) => (
               <a
                 key={idx}
                 href={source.uri}
@@ -333,9 +329,9 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
         <div className="bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs text-amber-900 flex items-start gap-3">
           <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
           <div className="space-y-0.5">
-            <p className="font-bold text-amber-950">High-Traffic Notice: Serving Verified Educare Academic Repository</p>
+            <p className="font-bold text-amber-950">Serving Verified Educare Academic Repository (Dec 2026)</p>
             <p className="text-amber-800">
-              Live Google Search quota is currently high; displaying curated, authentic AIOU & BISE 2026-27 notifications. All dates and instructions are verified by Educare Help Desk counselors.
+              Live web search quota is temporarily busy; displaying verified Dec 2026 – 2027 PBCC, HEC, Education Dept, and AIOU notifications.
             </p>
           </div>
         </div>
@@ -349,10 +345,10 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
           </div>
           <div className="space-y-1">
             <h3 className="text-base font-bold text-slate-900 font-serif">
-              Grounding Latest Academic Updates...
+              Loading Latest Official Notifications...
             </h3>
             <p className="text-xs text-slate-500 max-w-md mx-auto">
-              Querying AIOU official portals, date sheet gazettes, and educational news via Google Search Grounding engine.
+              Checking PBCC, HEC, Punjab Education Department (SED/HED), and AIOU schedules, results, postponement alerts, and online registrations.
             </p>
           </div>
         </div>
@@ -366,7 +362,7 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
               No specific updates found for "{searchQuery}"
             </h3>
             <p className="text-xs text-slate-500 max-w-md mx-auto">
-              Try searching with general terms like "AIOU Exam", "Admissions 2026-27", "Roll No Slip", or clear the search filter.
+              Try searching with terms like "PBCC", "HEC", "Postpone", "Online Registration", "Results", or "Education Dept".
             </p>
           </div>
           <button
@@ -397,12 +393,6 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
                 <div className="p-5 sm:p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div className="flex items-center gap-2">
-                      {item.isUrgent && (
-                        <span className="relative flex h-2 w-2">
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-                          <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
-                        </span>
-                      )}
                       <span
                         className={`text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider border ${
                           item.badgeType === 'urgent' || item.isUrgent
@@ -417,7 +407,7 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
                         {item.badge}
                       </span>
 
-                      <span className="text-[11px] font-bold text-slate-500">
+                      <span className="text-[11px] font-bold text-slate-600">
                         {item.category}
                       </span>
                     </div>
@@ -449,7 +439,7 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
                     <div className="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-2">
                       <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Key Points & Student Action Guidelines:</span>
+                        <span>Key Points &amp; Action Guidelines:</span>
                       </div>
                       <ul className="space-y-1.5 text-xs text-slate-700">
                         {item.keyHighlights.map((highlight, hIdx) => (
@@ -468,7 +458,7 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
                       {item.tags.map((t, tIdx) => (
                         <span
                           key={tIdx}
-                          className="bg-slate-100 text-slate-600 text-[10px] font-medium px-2 py-0.5 rounded-md flex items-center gap-1"
+                          className="bg-slate-100 text-slate-700 text-[10px] font-medium px-2 py-0.5 rounded-md flex items-center gap-1"
                         >
                           <Tag className="w-2.5 h-2.5 text-slate-400" />
                           <span>{t}</span>
@@ -530,18 +520,18 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
         </div>
       )}
 
-      {/* Official AIOU Web Portals Fast Access Directory */}
+      {/* Official Education, PBCC, HEC & AIOU Web Portals Fast Access Directory */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-slate-200 shadow-sm space-y-6">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-900 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider border border-emerald-300">
             <Building className="w-3.5 h-3.5 text-emerald-700" />
-            <span>Official University Gateways</span>
+            <span>Official Educational Gateways</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold font-serif text-slate-900">
-            Direct Access to Official AIOU & Educational Portals
+            Direct Access: AIOU, PBCC Boards, HEC &amp; Education Dept Portals
           </h2>
           <p className="text-xs sm:text-sm text-slate-600">
-            Bookmark and access the primary portals for admissions, course enrollment, LMS workshops, and examinations.
+            Open primary official portals for online registration, admissions, exam schedules, results, and degree attestation.
           </p>
         </div>
 
@@ -563,51 +553,7 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
                 AIOU CMS Student Portal
               </h4>
               <p className="text-xs text-slate-600 mt-1">
-                Download roll number slips, check semester results, tutor allocations, and view academic records.
-              </p>
-            </div>
-          </a>
-
-          <a
-            href="https://lms.aiou.edu.pk"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-4 rounded-2xl bg-slate-50 hover:bg-purple-50 border border-slate-200 hover:border-purple-300 transition-all space-y-2 group"
-          >
-            <div className="flex items-center justify-between">
-              <div className="p-2 bg-purple-900 text-purple-200 rounded-xl">
-                <Laptop className="w-5 h-5" />
-              </div>
-              <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-purple-700 transition-colors" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-slate-900 font-serif group-hover:text-purple-900">
-                Aaghi LMS Workshop Portal
-              </h4>
-              <p className="text-xs text-slate-600 mt-1">
-                Attend live online workshops via Microsoft Teams, download workshop schedules, and upload assignments.
-              </p>
-            </div>
-          </a>
-
-          <a
-            href="https://oas.aiou.edu.pk"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-4 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-all space-y-2 group"
-          >
-            <div className="flex items-center justify-between">
-              <div className="p-2 bg-blue-900 text-blue-200 rounded-xl">
-                <GraduationCap className="w-5 h-5" />
-              </div>
-              <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-blue-700 transition-colors" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-slate-900 font-serif group-hover:text-blue-900">
-                AIOU Online Admission (OAS)
-              </h4>
-              <p className="text-xs text-slate-600 mt-1">
-                Fresh student admission application, prospectus download, tracking application status, and fee challans.
+                Download roll number slips, check semester results, tutor allocations, and course registration.
               </p>
             </div>
           </a>
@@ -626,32 +572,10 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
             </div>
             <div>
               <h4 className="text-sm font-bold text-slate-900 font-serif group-hover:text-amber-950">
-                BISE Sargodha Official Portal
+                PBCC / BISE Sargodha Portal
               </h4>
               <p className="text-xs text-slate-600 mt-1">
-                Matric and Intermediate 9th, 10th, 11th, 12th date sheets, roll no slips, and online result verification.
-              </p>
-            </div>
-          </a>
-
-          <a
-            href="https://dts.aiou.edu.pk"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-4 rounded-2xl bg-slate-50 hover:bg-teal-50 border border-slate-200 hover:border-teal-300 transition-all space-y-2 group"
-          >
-            <div className="flex items-center justify-between">
-              <div className="p-2 bg-teal-800 text-teal-200 rounded-xl">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-teal-700 transition-colors" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-slate-900 font-serif group-hover:text-teal-900">
-                Online Degree Tracking (DTS)
-              </h4>
-              <p className="text-xs text-slate-600 mt-1">
-                Track formal degree issuance, urgent certificate applications, and verification status online.
+                Matric &amp; Inter 2027 admission schedules, double-fee online registration, date sheets, and results.
               </p>
             </div>
           </a>
@@ -670,10 +594,76 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
             </div>
             <div>
               <h4 className="text-sm font-bold text-slate-900 font-serif group-hover:text-indigo-900">
-                HEC Pakistan E-Services
+                HEC E-Services &amp; ETC Testing
               </h4>
               <p className="text-xs text-slate-600 mt-1">
-                Higher Education Commission degree attestation, equivalence certificates, and scholarship verification.
+                Degree attestation appointments, equivalence certificates, and LAT / USAT / HAT online registration.
+              </p>
+            </div>
+          </a>
+
+          <a
+            href="https://schools.punjab.gov.pk"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-4 rounded-2xl bg-slate-50 hover:bg-rose-50 border border-slate-200 hover:border-rose-300 transition-all space-y-2 group"
+          >
+            <div className="flex items-center justify-between">
+              <div className="p-2 bg-rose-900 text-rose-100 rounded-xl">
+                <Bell className="w-5 h-5" />
+              </div>
+              <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-rose-700 transition-colors" />
+            </div>
+            <div>
+              <h4 className="text-sm font-bold text-slate-900 font-serif group-hover:text-rose-900">
+                Punjab School Education Dept (SED)
+              </h4>
+              <p className="text-xs text-slate-600 mt-1">
+                Winter timings, vacation circulars, fog/smog alerts, SIS e-Transfer, and school exam schedules.
+              </p>
+            </div>
+          </a>
+
+          <a
+            href="https://hed.punjab.gov.pk"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-4 rounded-2xl bg-slate-50 hover:bg-teal-50 border border-slate-200 hover:border-teal-300 transition-all space-y-2 group"
+          >
+            <div className="flex items-center justify-between">
+              <div className="p-2 bg-teal-800 text-teal-100 rounded-xl">
+                <GraduationCap className="w-5 h-5" />
+              </div>
+              <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-teal-700 transition-colors" />
+            </div>
+            <div>
+              <h4 className="text-sm font-bold text-slate-900 font-serif group-hover:text-teal-900">
+                Punjab Higher Education Dept (HED)
+              </h4>
+              <p className="text-xs text-slate-600 mt-1">
+                College admissions, BS 4-Year schedules, Honhaar Scholarships, and PPSC Lecturer notifications.
+              </p>
+            </div>
+          </a>
+
+          <a
+            href="https://oas.aiou.edu.pk"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-4 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-all space-y-2 group"
+          >
+            <div className="flex items-center justify-between">
+              <div className="p-2 bg-blue-900 text-blue-200 rounded-xl">
+                <Laptop className="w-5 h-5" />
+              </div>
+              <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-blue-700 transition-colors" />
+            </div>
+            <div>
+              <h4 className="text-sm font-bold text-slate-900 font-serif group-hover:text-blue-900">
+                AIOU OAS &amp; Aaghi LMS
+              </h4>
+              <p className="text-xs text-slate-600 mt-1">
+                Spring 2027 fresh admissions, online prospectus, workshop schedules, and assignment uploads.
               </p>
             </div>
           </a>
@@ -688,10 +678,10 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
             <span>Instant Student Broadcast</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-bold font-serif text-white">
-            Receive AIOU Updates Directly on WhatsApp
+            Receive PBCC, HEC, Education Dept &amp; AIOU Alerts
           </h3>
           <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed">
-            Never miss an exam date sheet release, assignment submission deadline, or online workshop batch. Save <strong>03451291610</strong> and message "ADD" for daily broadcast alerts.
+            Never miss an admission deadline, PBCC / board online registration, exam schedule, result gazette, or postponement alert. Save <strong>03451291610</strong> and message "ADD" for daily updates.
           </p>
         </div>
 

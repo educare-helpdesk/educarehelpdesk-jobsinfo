@@ -329,14 +329,55 @@ export function getChaptersForSubject(classLevel: BoardClassLevel, subject: stri
     if (is11) return ['Ch 1: Basic Concepts', 'Ch 2: Experimental Techniques', 'Ch 3: Gases', 'Ch 4: Liquids & Solids', 'Ch 5: Atomic Structure', 'Ch 6: Chemical Bonding', 'Ch 7: Thermochemistry', 'Ch 8: Chemical Equilibrium', 'Ch 9: Solutions', 'Ch 10: Electrochemistry', 'Ch 11: Reaction Kinetics'];
     return ['Ch 1: Periodic Classification', 'Ch 2: s-Block Elements', 'Ch 3: Group IIIA & IVA', 'Ch 4: Group VA & VIA', 'Ch 5: Halogens & Noble Gases', 'Ch 6: Transition Elements', 'Ch 7: Fundamental Principles of Organic Chem', 'Ch 8: Aliphatic Hydrocarbons', 'Ch 9: Aromatic Hydrocarbons', 'Ch 10: Alkyl Halides', 'Ch 11: Alcohols, Phenols & Ethers', 'Ch 12: Aldehydes & Ketones', 'Ch 13: Carboxylic Acids', 'Ch 14: Macromolecules'];
   }
+  if (s.includes('general science')) {
+    if (is9) return ['Ch 1: Introduction & Role of Science', 'Ch 2: Our Life & Chemistry', 'Ch 3: Biochemistry & Biotechnology', 'Ch 4: Human Health', 'Ch 5: Diseases, Cause & Prevention', 'Ch 6: Environment & Natural Resources'];
+    return ['Ch 7: Energy', 'Ch 8: Current Electricity', 'Ch 9: Basic Electronics', 'Ch 10: Science & Technology', 'Ch 11: Space & Nuclear Program of Pakistan'];
+  }
   if (s.includes('bio')) {
     if (is9) return ['Ch 1: Introduction to Biology', 'Ch 2: Solving a Biological Problem', 'Ch 3: Biodiversity', 'Ch 4: Cells & Tissues', 'Ch 5: Cell Cycle', 'Ch 6: Enzymes', 'Ch 7: Bioenergetics', 'Ch 8: Nutrition', 'Ch 9: Transport'];
     if (is10) return ['Ch 10: Gaseous Exchange', 'Ch 11: Homeostasis', 'Ch 12: Coordination & Control', 'Ch 13: Support & Movement', 'Ch 14: Reproduction', 'Ch 15: Inheritance', 'Ch 16: Man & His Environment', 'Ch 17: Biotechnology', 'Ch 18: Pharmacology'];
     if (is11) return ['Ch 1: Introduction', 'Ch 2: Biological Molecules', 'Ch 3: Enzymes', 'Ch 4: The Cell', 'Ch 5: Variety of Life', 'Ch 6: Kingdom Prokaryotae', 'Ch 7: Kingdom Protista', 'Ch 8: Fungi', 'Ch 9: Kingdom Plantae', 'Ch 10: Kingdom Animalia', 'Ch 11: Bioenergetics', 'Ch 12: Nutrition', 'Ch 13: Gaseous Exchange', 'Ch 14: Transport'];
     return ['Ch 15: Homeostasis', 'Ch 16: Support & Movements', 'Ch 17: Coordination & Control', 'Ch 18: Reproduction', 'Ch 19: Growth & Development', 'Ch 20: Chromosomes & DNA', 'Ch 21: Cell Cycle', 'Ch 22: Variation & Genetics', 'Ch 23: Biotechnology', 'Ch 24: Evolution', 'Ch 25: Ecosystem', 'Ch 26: Some Major Ecosystems', 'Ch 27: Man & His Environment'];
   }
+  if (s.includes('general math')) {
+    if (is9) return ['Unit 1: Percentage, Ratio & Proportion', 'Unit 2: Zakat, Ushr & Inheritance', 'Unit 3: Business Mathematics', 'Unit 4: Financial Mathematics', 'Unit 5: Consumer Mathematics', 'Unit 6: Exponents & Logarithms', 'Unit 7: Arithmetic & Geometric Sequences', 'Unit 8: Sets & Functions', 'Unit 9: Linear Graphs', 'Unit 10: Basic Statistics'];
+    return ['Unit 1: Algebraic Formulas & Applications', 'Unit 2: Factorization', 'Unit 3: Algebraic Manipulation', 'Unit 4: Linear Equations & Inequalities', 'Unit 5: Quadratic Equations', 'Unit 6: Matrices & Determinants', 'Unit 7: Fundamentals of Geometry', 'Unit 8: Practical Geometry', 'Unit 9: Areas & Volumes', 'Unit 10: Introduction to Coordinate Geometry'];
+  }
   if (s.includes('math')) {
-    if (is9 || is10) return ['Unit 1: Matrices / Quadratic Equations', 'Unit 2: Real & Complex / Theory of Quadratics', 'Unit 3: Logarithms / Variations', 'Unit 4: Algebraic Expressions / Partial Fractions', 'Unit 5: Factorization / Sets & Functions', 'Unit 6: Linear Equations / Basic Statistics', 'Unit 7: Coordinate Geometry / Trigonometry', 'Unit 8-12: Geometry Theorems & Construction'];
+    if (is9) return [
+      'Unit 1: Matrices and Determinants',
+      'Unit 2: Real and Complex Numbers',
+      'Unit 3: Logarithms',
+      'Unit 4: Algebraic Expressions & Formulas',
+      'Unit 5: Factorization',
+      'Unit 6: Algebraic Manipulation',
+      'Unit 7: Linear Equations & Inequalities',
+      'Unit 8: Linear Graphs & Their Application',
+      'Unit 9: Introduction to Coordinate Geometry',
+      'Unit 10: Congruent Triangles',
+      'Unit 11: Parallelograms and Triangles',
+      'Unit 12: Line Bisectors & Angle Bisectors',
+      'Unit 13: Sides & Angles of a Triangle',
+      'Unit 14: Ratio and Proportion',
+      'Unit 15: Pythagoras’ Theorem',
+      'Unit 16: Theorems Related with Area',
+      'Unit 17: Practical Geometry — Triangles',
+    ];
+    if (is10) return [
+      'Unit 1: Quadratic Equations',
+      'Unit 2: Theory of Quadratic Equations',
+      'Unit 3: Variations',
+      'Unit 4: Partial Fractions',
+      'Unit 5: Sets and Functions',
+      'Unit 6: Basic Statistics',
+      'Unit 7: Introduction to Trigonometry',
+      'Unit 8: Projection of a Side of a Triangle',
+      'Unit 9: Chords of a Circle',
+      'Unit 10: Tangent to a Circle',
+      'Unit 11: Chords and Arcs',
+      'Unit 12: Angle in a Segment of a Circle',
+      'Unit 13: Practical Geometry — Circles',
+    ];
     if (is11) return ['Ch 1: Number Systems', 'Ch 2: Sets, Functions & Groups', 'Ch 3: Matrices & Determinants', 'Ch 4: Quadratic Equations', 'Ch 5: Partial Fractions', 'Ch 6: Sequences & Series', 'Ch 7: Permutation, Combination & Probability', 'Ch 8: Mathematical Induction & Binomial', 'Ch 9-14: Trigonometry & Identities'];
     return ['Ch 1: Functions & Limits', 'Ch 2: Differentiation', 'Ch 3: Integration', 'Ch 4: Intro to Analytic Geometry', 'Ch 5: Linear Inequalities & Programming', 'Ch 6: Conic Section', 'Ch 7: Vectors'];
   }
@@ -547,8 +588,8 @@ export function getSubjectScheme(classLevel: BoardClassLevel, subject: string): 
 
 interface BilingualBankContent {
   mcqs: Omit<McqItem, 'id'>[];
-  shortQuestions: Array<{ text: string; textUrdu: string; answerHint: string }>;
-  longQuestions: Array<{ partA: string; partAUrdu: string; partB: string; partBUrdu: string }>;
+  shortQuestions: Array<{ text: string; textUrdu: string; answerHint: string; chapter?: string }>;
+  longQuestions: Array<{ partA: string; partAUrdu: string; partB: string; partBUrdu: string; chapter?: string }>;
   practicalPrompts: Array<{ partA: string; partAUrdu: string; partB: string; partBUrdu: string }>;
 }
 
@@ -1106,6 +1147,636 @@ const QUESTION_BANK: Record<string, BilingualBankContent> = {
       },
     ],
   },
+  'mathematics 9th': {
+    mcqs: [
+      {
+        question: 'Order of transpose of a matrix of order 2 × 3 is:',
+        questionUrdu: '2 × 3 مرتبہ کے قالب کے ٹرانسپوز کا مرتبہ ہوتا ہے:',
+        options: ['2 × 3', '3 × 2', '1 × 3', '3 × 1'],
+        optionsUrdu: ['2 × 3', '3 × 2', '1 × 3', '3 × 1'],
+        correctIndex: 1,
+        chapter: 'Unit 1: Matrices and Determinants',
+      },
+      {
+        question: 'If A = [2  6; 3  x] is a singular matrix, then x is equal to:',
+        questionUrdu: 'اگر قالب A = [2  6; 3  x] نادر قالب ہو تو x کی قیمت ہوگی:',
+        options: ['4', '6', '9', '12'],
+        optionsUrdu: ['4', '6', '9', '12'],
+        correctIndex: 2,
+        chapter: 'Unit 1: Matrices and Determinants',
+      },
+      {
+        question: 'Value of i² (iota square) in complex numbers is:',
+        questionUrdu: 'کمپلیکس نمبرز میں i² کی قیمت برابر ہوتی ہے:',
+        options: ['1', '-1', 'i', '-i'],
+        optionsUrdu: ['1', '-1', 'i', '-i'],
+        correctIndex: 1,
+        chapter: 'Unit 2: Real and Complex Numbers',
+      },
+      {
+        question: 'Conjugate of complex number 5 - 3i is:',
+        questionUrdu: 'کمپلیکس نمبر 5 - 3i کا کونجوگیٹ ہے:',
+        options: ['-5 - 3i', '5 + 3i', '-5 + 3i', '3 - 5i'],
+        optionsUrdu: ['-5 - 3i', '5 + 3i', '-5 + 3i', '3 - 5i'],
+        correctIndex: 1,
+        chapter: 'Unit 2: Real and Complex Numbers',
+      },
+      {
+        question: 'If log₁₀(x) = 2, then value of x is:',
+        questionUrdu: 'اگر log₁₀(x) = 2 ہو تو x کی قیمت ہے:',
+        options: ['20', '100', '1000', '2'],
+        optionsUrdu: ['20', '100', '1000', '2'],
+        correctIndex: 1,
+        chapter: 'Unit 3: Logarithms',
+      },
+      {
+        question: 'Scientific notation of 0.00064 is:',
+        questionUrdu: 'عدد 0.00064 کی سائنسی ترقیم ہے:',
+        options: ['6.4 × 10⁻⁴', '6.4 × 10⁴', '64 × 10⁻⁵', '0.64 × 10⁻³'],
+        optionsUrdu: ['6.4 × 10⁻⁴', '6.4 × 10⁴', '64 × 10⁻⁵', '0.64 × 10⁻³'],
+        correctIndex: 0,
+        chapter: 'Unit 3: Logarithms',
+      },
+      {
+        question: 'Conjugate of surd (3 + √5) is:',
+        questionUrdu: 'مقدارِ اصم (3 + √5) کا زوجِ جملہ (Conjugate) ہے:',
+        options: ['3 - √5', '-3 + √5', '√5 - 3', '3 + √5'],
+        optionsUrdu: ['3 - √5', '-3 + √5', '√5 - 3', '3 + √5'],
+        correctIndex: 0,
+        chapter: 'Unit 4: Algebraic Expressions & Formulas',
+      },
+      {
+        question: 'Factors of algebraic expression x² - 7x + 12 are:',
+        questionUrdu: 'الجبری جملے x² - 7x + 12 کے اجزائے ضربی ہیں:',
+        options: ['(x + 3)(x + 4)', '(x - 3)(x - 4)', '(x - 6)(x - 2)', '(x + 6)(x - 2)'],
+        optionsUrdu: ['(x + 3)(x + 4)', '(x - 3)(x - 4)', '(x - 6)(x - 2)', '(x + 6)(x - 2)'],
+        correctIndex: 1,
+        chapter: 'Unit 5: Factorization',
+      },
+      {
+        question: 'HCF of p³q - pq³ and p⁵q² - p²q⁵ contains common factor:',
+        questionUrdu: 'p³q - pq³ اور p⁵q² - p²q⁵ کا عادِ اعظم (HCF) مشتمل ہے:',
+        options: ['pq(p - q)', 'p²q²(p - q)', 'pq(p + q)', 'p²q²'],
+        optionsUrdu: ['pq(p - q)', 'p²q²(p - q)', 'pq(p + q)', 'p²q²'],
+        correctIndex: 0,
+        chapter: 'Unit 6: Algebraic Manipulation',
+      },
+      {
+        question: 'x = 0 is a solution of the inequality:',
+        questionUrdu: 'x = 0 کس غیر مساوات کا حل ہے؟',
+        options: ['x > 0', '3x + 5 < 0', 'x + 2 < 0', 'x - 2 < 0'],
+        optionsUrdu: ['x > 0', '3x + 5 < 0', 'x + 2 < 0', 'x - 2 < 0'],
+        correctIndex: 3,
+        chapter: 'Unit 7: Linear Equations & Inequalities',
+      },
+      {
+        question: 'Point (-3, 5) lies in which quadrant of the Cartesian plane?',
+        questionUrdu: 'نقطہ (-3, 5) کارٹیسین مستوی کے کس ربع میں واقع ہے؟',
+        options: ['I', 'II', 'III', 'IV'],
+        optionsUrdu: ['پہلا ربع (I)', 'دوسرا ربع (II)', 'تیسرا ربع (III)', 'چوتھا ربع (IV)'],
+        correctIndex: 1,
+        chapter: 'Unit 8: Linear Graphs & Their Application',
+      },
+      {
+        question: 'Distance between points A(0, 0) and B(3, 4) is:',
+        questionUrdu: 'نقاط A(0, 0) اور B(3, 4) کے درمیان فاصلہ ہے:',
+        options: ['7', '5', '1', '25'],
+        optionsUrdu: ['7', '5', '1', '25'],
+        correctIndex: 1,
+        chapter: 'Unit 9: Introduction to Coordinate Geometry',
+      },
+      {
+        question: 'Midpoint of line segment joining (2, 2) and (4, 6) is:',
+        questionUrdu: 'نقاط (2, 2) اور (4, 6) کو ملانے والے قطعہ خط کا درمیانی نقطہ ہے:',
+        options: ['(3, 4)', '(2, 4)', '(6, 8)', '(1, 2)'],
+        optionsUrdu: ['(3, 4)', '(2, 4)', '(6, 8)', '(1, 2)'],
+        correctIndex: 0,
+        chapter: 'Unit 9: Introduction to Coordinate Geometry',
+      },
+      {
+        question: 'Symbol used to denote congruence between two triangles is:',
+        questionUrdu: 'دو مثلثوں کی متماثلت کو ظاہر کرنے کے لیے علامت استعمال ہوتی ہے:',
+        options: ['=', '≅', '↔', '⊥'],
+        optionsUrdu: ['=', '≅', '↔', '⊥'],
+        correctIndex: 1,
+        chapter: 'Unit 10: Congruent Triangles',
+      },
+      {
+        question: 'In a right-angled triangle with hypotenuse 13 cm and one leg 5 cm, the other leg is:',
+        questionUrdu: 'قائمۃ الزاویہ مثلث میں وتر 13 cm اور ایک ضلع 5 cm ہو تو دوسرا ضلع ہوگا:',
+        options: ['8 cm', '10 cm', '12 cm', '18 cm'],
+        optionsUrdu: ['8 cm', '10 cm', '12 cm', '18 cm'],
+        correctIndex: 2,
+        chapter: 'Unit 15: Pythagoras’ Theorem',
+      },
+    ],
+    shortQuestions: [
+      {
+        text: 'Define a scalar matrix and give one example.',
+        textUrdu: 'اسکیلر قالب کی تعریف کریں اور ایک مثال دیں۔',
+        answerHint: 'Diagonal matrix whose diagonal entries are equal and non-zero (e.g. diag(3,3)).',
+        chapter: 'Unit 1: Matrices and Determinants',
+      },
+      {
+        text: 'Find the product of matrices [1  2] and [4; -3].',
+        textUrdu: 'قالبوں [1  2] اور [4; -3] کا حاصلِ ضرب معلوم کریں۔',
+        answerHint: '[1(4) + 2(-3)] = [-2].',
+        chapter: 'Unit 1: Matrices and Determinants',
+      },
+      {
+        text: 'Evaluate (-i)¹⁹ and write in form a + bi.',
+        textUrdu: '(-i)¹⁹ کی قیمت معلوم کریں اور a + bi کی شکل میں لکھیں۔',
+        answerHint: '-(-i) = i = 0 + i.',
+        chapter: 'Unit 2: Real and Complex Numbers',
+      },
+      {
+        text: 'Simplify (2 + 3i)(4 - i) into standard complex form a + bi.',
+        textUrdu: 'مختصر کریں (2 + 3i)(4 - i) اور a + bi کی شکل میں تحریر کریں۔',
+        answerHint: '11 + 10i.',
+        chapter: 'Unit 2: Real and Complex Numbers',
+      },
+      {
+        text: 'Find the value of x if logₓ(64) = 2.',
+        textUrdu: 'x کی قیمت معلوم کریں اگر logₓ(64) = 2 ہو۔',
+        answerHint: 'x² = 64 => x = 8.',
+        chapter: 'Unit 3: Logarithms',
+      },
+      {
+        text: 'Express as a single logarithm: log 21 + log 5 - log 7.',
+        textUrdu: 'واحد لوگارتھم کی شکل میں لکھیں: log 21 + log 5 - log 7۔',
+        answerHint: 'log((21 × 5) / 7) = log 15.',
+        chapter: 'Unit 3: Logarithms',
+      },
+      {
+        text: 'If x + 1/x = 5, find the value of x² + 1/x².',
+        textUrdu: 'اگر x + 1/x = 5 ہو تو x² + 1/x² کی قیمت معلوم کریں۔',
+        answerHint: '(5)² - 2 = 23.',
+        chapter: 'Unit 4: Algebraic Expressions & Formulas',
+      },
+      {
+        text: 'Rationalize the denominator of 2 / (√5 + √3).',
+        textUrdu: '2 / (√5 + √3) کے مخرج کو ناطق بنائیں۔',
+        answerHint: 'Multiply by (√5 - √3) => √5 - √3.',
+        chapter: 'Unit 4: Algebraic Expressions & Formulas',
+      },
+      {
+        text: 'Factorize completely: x² - 7x + 12.',
+        textUrdu: 'مکمل تجزی کریں: x² - 7x + 12۔',
+        answerHint: '(x - 3)(x - 4).',
+        chapter: 'Unit 5: Factorization',
+      },
+      {
+        text: 'Use Remainder Theorem to find the remainder when x³ + 2x² - 5x + 4 is divided by (x - 1).',
+        textUrdu: 'مسئلہ باقی کی مدد سے x³ + 2x² - 5x + 4 کو (x - 1) پر تقسیم کرنے پر باقی معلوم کریں۔',
+        answerHint: 'P(1) = 1 + 2 - 5 + 4 = 2.',
+        chapter: 'Unit 5: Factorization',
+      },
+      {
+        text: 'Find the HCF of 39x⁷y³z and 91x⁵y⁶z⁷ by factorization.',
+        textUrdu: '39x⁷y³z اور 91x⁵y⁶z⁷ کا عادِ اعظم (HCF) بذریعہ تجزی معلوم کریں۔',
+        answerHint: '13x⁵y³z.',
+        chapter: 'Unit 6: Algebraic Manipulation',
+      },
+      {
+        text: 'Find the square root of 4x² - 12x + 9 by factorization.',
+        textUrdu: 'بذریعہ تجزی 4x² - 12x + 9 کا جذر المربع معلوم کریں۔',
+        answerHint: '±(2x - 3).',
+        chapter: 'Unit 6: Algebraic Manipulation',
+      },
+      {
+        text: 'Solve the radical equation √(2x - 3) - 7 = 0.',
+        textUrdu: 'جذری مساوات √(2x - 3) - 7 = 0 کو حل کریں۔',
+        answerHint: '2x - 3 = 49 => x = 26.',
+        chapter: 'Unit 7: Linear Equations & Inequalities',
+      },
+      {
+        text: 'Solve the absolute value equation |3x - 5| = 4.',
+        textUrdu: 'مطلق قیمت والی مساوات |3x - 5| = 4 کو حل کریں۔',
+        answerHint: 'x = 3, 1/3.',
+        chapter: 'Unit 7: Linear Equations & Inequalities',
+      },
+      {
+        text: 'Find m and c of the line 2x + y - 3 = 0 by expressing in form y = mx + c.',
+        textUrdu: 'خط 2x + y - 3 = 0 کو y = mx + c کی شکل میں لکھ کر m اور c کی قیمت معلوم کریں۔',
+        answerHint: 'm = -2, c = 3.',
+        chapter: 'Unit 8: Linear Graphs & Their Application',
+      },
+      {
+        text: 'Find the distance between points P(2, -3) and Q(6, 5).',
+        textUrdu: 'نقاط P(2, -3) اور Q(6, 5) کے درمیان فاصلہ معلوم کریں۔',
+        answerHint: '√(16 + 64) = √80 = 4√5.',
+        chapter: 'Unit 9: Introduction to Coordinate Geometry',
+      },
+      {
+        text: 'Define an equilateral triangle and write its angle property.',
+        textUrdu: 'مساوی الاضلاع مثلث کی تعریف کریں اور اس کے زاویوں کی خصوصیت لکھیں۔',
+        answerHint: 'All three sides equal; each interior angle is 60°.',
+        chapter: 'Unit 10: Congruent Triangles',
+      },
+      {
+        text: 'State SAS postulate for congruency of two triangles.',
+        textUrdu: 'دو مثلثوں کی متماثلت کا ض۔ز۔ض (SAS) موضوعہ بیان کریں۔',
+        answerHint: 'Two sides and included angle congruent to corresponding parts.',
+        chapter: 'Unit 10: Congruent Triangles',
+      },
+      {
+        text: 'In a parallelogram ABCD, if m∠A = 75°, find measures of remaining angles.',
+        textUrdu: 'متوازی الاضلاع ABCD میں اگر m∠A = 75° ہو تو باقی زاویوں کی مقدار معلوم کریں۔',
+        answerHint: '∠C = 75°, ∠B = ∠D = 105°.',
+        chapter: 'Unit 11: Parallelograms and Triangles',
+      },
+      {
+        text: 'Define bisector of a line segment and bisector of an angle.',
+        textUrdu: 'قطعہ خط کے ناصف اور زاویے کے ناصف کی تعریف کریں۔',
+        answerHint: 'Divides line segment or angle into two equal parts.',
+        chapter: 'Unit 12: Line Bisectors & Angle Bisectors',
+      },
+      {
+        text: 'Can 3 cm, 4 cm, and 7 cm be lengths of sides of a triangle? Give reason.',
+        textUrdu: 'کیا 3 cm، 4 cm اور 7 cm کسی مثلث کے اضلاع ہو سکتے ہیں؟ وجہ بیان کریں۔',
+        answerHint: 'No, 3 + 4 = 7 is not greater than 7.',
+        chapter: 'Unit 13: Sides & Angles of a Triangle',
+      },
+      {
+        text: 'Define similar triangles and state how they differ from congruent triangles.',
+        textUrdu: 'متشابہ مثلثوں کی تعریف کریں اور متماثل مثلثوں سے فرق بیان کریں۔',
+        answerHint: 'Corresponding angles equal and sides proportional.',
+        chapter: 'Unit 14: Ratio and Proportion',
+      },
+      {
+        text: 'State Pythagoras’ Theorem with formula for right triangle ABC (∠C = 90°).',
+        textUrdu: 'قائمۃ الزاویہ مثلث ABC (∠C = 90°) کے لیے مسئلہ فیثاغورث بیان کریں۔',
+        answerHint: 'c² = a² + b².',
+        chapter: 'Unit 15: Pythagoras’ Theorem',
+      },
+      {
+        text: 'Define area of a closed figure and incentre of a triangle.',
+        textUrdu: 'بند شکل کے رقبے اور مثلث کے محصور مرکز (Incentre) کی تعریف کریں۔',
+        answerHint: 'Region enclosed by boundary; concurrency point of angle bisectors.',
+        chapter: 'Unit 16: Theorems Related with Area',
+      },
+      {
+        text: 'Define orthocentre and circumcentre of a triangle.',
+        textUrdu: 'مثلث کے عمودی مرکز (Orthocentre) اور محاصرہ مرکز (Circumcentre) کی تعریف کریں۔',
+        answerHint: 'Intersection of altitudes; intersection of perpendicular bisectors.',
+        chapter: 'Unit 17: Practical Geometry — Triangles',
+      },
+    ],
+    longQuestions: [
+      {
+        partA: 'Solve the system of linear equations using Matrix Inversion Method or Cramer’s Rule: 2x + 3y = 8, 5x - y = 3.',
+        partAUrdu: 'قالبوں کے معکوس یا کریمر کے قانون سے حل کریں: 2x + 3y = 8، 5x - y = 3۔',
+        partB: 'Simplify completely: (216)^(2/3) × (25)^(1/2) ÷ (0.04)^(-1/2).',
+        partBUrdu: 'مختصر کریں: (216)^(2/3) × (25)^(1/2) ÷ (0.04)^(-1/2)۔',
+        chapter: 'Unit 1 & Unit 2',
+      },
+      {
+        partA: 'Use log tables / logarithm laws to evaluate: (0.678 × 9.01) / 0.0234.',
+        partAUrdu: 'لوگارتھم کے جدول / قوانین کی مدد سے قیمت معلوم کریں: (0.678 × 9.01) / 0.0234۔',
+        partB: 'If x = 2 - √3, find the value of x² + 1/x² and x⁴ + 1/x⁴.',
+        partBUrdu: 'اگر x = 2 - √3 ہو تو x² + 1/x² اور x⁴ + 1/x⁴ کی قیمت معلوم کریں۔',
+        chapter: 'Unit 3 & Unit 4',
+      },
+      {
+        partA: 'Factorize the cubic polynomial by Factor Theorem: x³ - 2x² - x + 2.',
+        partAUrdu: 'مسئلہ تجزی کی مدد سے کثیر رقمی کی تجزی کریں: x³ - 2x² - x + 2۔',
+        partB: 'Find the square root by division method: x⁴ - 10x³ + 37x² - 60x + 36.',
+        partBUrdu: 'بذریعہ تقسیم جذر المربع معلوم کریں: x⁴ - 10x³ + 37x² - 60x + 36۔',
+        chapter: 'Unit 5 & Unit 6',
+      },
+      {
+        partA: 'Solve the equation and check for extraneous roots: √(3x + 100) - x = 4.',
+        partAUrdu: 'مساوات کو حل کریں اور اضافی اصل کی پڑتال کریں: √(3x + 100) - x = 4۔',
+        partB: 'Construct triangle ABC with mAB = 5.3 cm, m∠A = 45°, m∠B = 30°, and draw its angle bisectors to verify concurrency.',
+        partBUrdu: 'مثلث ABC بنائیں جس میں mAB = 5.3 cm، m∠A = 45°، m∠B = 30° ہو اور زاویوں کے ناصف کھینچیں۔',
+        chapter: 'Unit 7 & Unit 17',
+      },
+      {
+        partA: '(COMPULSORY THEOREM) Prove that any point on the right bisector of a line segment is equidistant from its end points.  OR  Prove that triangles on the same base and of the same altitude are equal in area.',
+        partAUrdu: '(لازمی مسئلہ) ثابت کریں کہ کسی قطعہ خط کے عمودی ناصف پر واقع ہر نقطہ اس کے سروں سے مساوی الفاصلہ ہوتا ہے۔ یا ثابت کریں کہ ایک ہی قاعدے اور برابر ارتفاع والی مثلثیں رقبے میں برابر ہوتی ہیں۔',
+        partB: '',
+        partBUrdu: '',
+        chapter: 'Unit 12 / Unit 16',
+      },
+    ],
+    practicalPrompts: [
+      {
+        partA: 'Construct triangle ABC where AB = 5.5 cm, BC = 6 cm, m∠B = 60°, and draw perpendicular bisectors of its sides.',
+        partAUrdu: 'مثلث ABC بنائیں جس میں AB = 5.5 cm، BC = 6 cm، m∠B = 60° ہو اور اضلاع کے عمودی ناصف کھینچیں۔',
+        partB: 'Draw the graph of y = 2x + 3 for values of x from -2 to 3.',
+        partBUrdu: 'x کی قیمتوں -2 سے 3 تک کے لیے مساوات y = 2x + 3 کا گراف بنائیں۔',
+      },
+    ],
+  },
+  'mathematics 10th': {
+    mcqs: [
+      {
+        question: 'Standard form of a quadratic equation is:',
+        questionUrdu: 'دو درجی مساوات کی معیاری شکل ہے:',
+        options: ['bx + c = 0', 'ax² + bx + c = 0 (a ≠ 0)', 'ax³ + bx = 0', 'ax² = 0'],
+        optionsUrdu: ['bx + c = 0', 'ax² + bx + c = 0 (a ≠ 0)', 'ax³ + bx = 0', 'ax² = 0'],
+        correctIndex: 1,
+        chapter: 'Unit 1: Quadratic Equations',
+      },
+      {
+        question: 'Number of methods to solve a quadratic equation is:',
+        questionUrdu: 'دو درجی مساوات کو حل کرنے کے طریقوں کی تعداد ہے:',
+        options: ['1', '2', '3', '4'],
+        optionsUrdu: ['1', '2', '3', '4'],
+        correctIndex: 2,
+        chapter: 'Unit 1: Quadratic Equations',
+      },
+      {
+        question: 'The discriminant of ax² + bx + c = 0 is:',
+        questionUrdu: 'دو درجی مساوات ax² + bx + c = 0 کا فرق کنندہ (Discriminant) ہے:',
+        options: ['b² - 4ac', 'b² + 4ac', '4ac - b²', '√(b² - 4ac)'],
+        optionsUrdu: ['b² - 4ac', 'b² + 4ac', '4ac - b²', '√(b² - 4ac)'],
+        correctIndex: 0,
+        chapter: 'Unit 2: Theory of Quadratic Equations',
+      },
+      {
+        question: 'Product of cube roots of unity (1 · ω · ω²) is equal to:',
+        questionUrdu: 'اکائی کے جذرالمکعب کا حاصلِ ضرب (1 · ω · ω²) برابر ہوتا ہے:',
+        options: ['0', '1', '-1', '3'],
+        optionsUrdu: ['0', '1', '-1', '3'],
+        correctIndex: 1,
+        chapter: 'Unit 2: Theory of Quadratic Equations',
+      },
+      {
+        question: 'If a : b = c : d, then alternando property gives:',
+        questionUrdu: 'اگر a : b = c : d ہو تو خاصیتِ ابدال (Alternando) کے مطابق:',
+        options: ['a : c = b : d', 'b : a = d : c', 'a + b : b = c + d : d', 'ad = bc'],
+        optionsUrdu: ['a : c = b : d', 'b : a = d : c', 'a + b : b = c + d : d', 'ad = bc'],
+        correctIndex: 0,
+        chapter: 'Unit 3: Variations',
+      },
+      {
+        question: 'In a proportion a : b :: c : d, a and d are called:',
+        questionUrdu: 'تناسب a : b :: c : d میں a اور d کہلاتے ہیں:',
+        options: ['Means', 'Extremes', 'Third proportional', 'Fourth proportional'],
+        optionsUrdu: ['وسطین', 'طرفین', 'تیسرا متناسب', 'چوتھا متناسب'],
+        correctIndex: 1,
+        chapter: 'Unit 3: Variations',
+      },
+      {
+        question: 'Partial fractions of (x - 2) / [(x - 1)(x + 2)] are of the form:',
+        questionUrdu: '(x - 2) / [(x - 1)(x + 2)] کی جزوی کسور کی شکل ہوگی:',
+        options: ['A/(x-1) + B/(x+2)', 'Ax/(x-1) + B/(x+2)', 'A/(x-1)² + B/(x+2)', '1 + A/(x-1)'],
+        optionsUrdu: ['A/(x-1) + B/(x+2)', 'Ax/(x-1) + B/(x+2)', 'A/(x-1)² + B/(x+2)', '1 + A/(x-1)'],
+        correctIndex: 0,
+        chapter: 'Unit 4: Partial Fractions',
+      },
+      {
+        question: 'A set with no element is called:',
+        questionUrdu: 'ایسا سیٹ جس میں کوئی رکن نہ ہو کہلاتا ہے:',
+        options: ['Subset', 'Empty set', 'Singleton set', 'Power set'],
+        optionsUrdu: ['تحتی سیٹ', 'خالی سیٹ', 'یک رکن سیٹ', 'پاور سیٹ'],
+        correctIndex: 1,
+        chapter: 'Unit 5: Sets and Functions',
+      },
+      {
+        question: 'If A ⊆ B, then A ∪ B is equal to:',
+        questionUrdu: 'اگر A ⊆ B ہو تو A ∪ B برابر ہوگا:',
+        options: ['A', 'B', '∅', 'A ∩ B'],
+        optionsUrdu: ['A', 'B', '∅', 'A ∩ B'],
+        correctIndex: 1,
+        chapter: 'Unit 5: Sets and Functions',
+      },
+      {
+        question: 'Arithmetic mean of observations 10, 20, 30, 40, 50 is:',
+        questionUrdu: 'مواد 10, 20, 30, 40, 50 کا حسابی اوسط ہے:',
+        options: ['25', '30', '35', '150'],
+        optionsUrdu: ['25', '30', '35', '150'],
+        correctIndex: 1,
+        chapter: 'Unit 6: Basic Statistics',
+      },
+      {
+        question: 'The most frequent value in a data set is called:',
+        questionUrdu: 'دیے گئے مواد میں سب سے زیادہ بار آنے والی رقم کہلاتی ہے:',
+        options: ['Mean', 'Median', 'Mode', 'Range'],
+        optionsUrdu: ['حسابی اوسط', 'وسطانیہ', 'عادہ (Mode)', 'وسعت'],
+        correctIndex: 2,
+        chapter: 'Unit 6: Basic Statistics',
+      },
+      {
+        question: 'Value of sin²θ + cos²θ is always equal to:',
+        questionUrdu: 'sin²θ + cos²θ ہمیشہ برابر ہوتا ہے:',
+        options: ['0', '2', '1', '-1'],
+        optionsUrdu: ['0', '2', '1', '-1'],
+        correctIndex: 2,
+        chapter: 'Unit 7: Introduction to Trigonometry',
+      },
+      {
+        question: 'π / 4 radians in degree measure equals:',
+        questionUrdu: 'π / 4 ریڈین ڈگریوں میں برابر ہوتا ہے:',
+        options: ['30°', '45°', '60°', '90°'],
+        optionsUrdu: ['30°', '45°', '60°', '90°'],
+        correctIndex: 1,
+        chapter: 'Unit 7: Introduction to Trigonometry',
+      },
+      {
+        question: 'A line intersecting a circle at only one point is called:',
+        questionUrdu: 'ایسا خط جو دائرے کو صرف ایک نقطے پر مس کرے کہلاتا ہے:',
+        options: ['Secant line', 'Chord', 'Tangent', 'Diameter'],
+        optionsUrdu: ['قاطع خط', 'وتر', 'مماس (Tangent)', 'قطر'],
+        correctIndex: 2,
+        chapter: 'Unit 10: Tangent to a Circle',
+      },
+      {
+        question: 'An angle inscribed in a semi-circle is always a:',
+        questionUrdu: 'نصف دائرے میں محصور زاویہ ہمیشہ ہوتا ہے:',
+        options: ['Acute angle', 'Right angle (90°)', 'Obtuse angle', 'Reflex angle'],
+        optionsUrdu: ['حادہ زاویہ', 'قائمہ زاویہ (90°)', 'منفرجہ زاویہ', 'معکوس زاویہ'],
+        correctIndex: 1,
+        chapter: 'Unit 12: Angle in a Segment of a Circle',
+      },
+    ],
+    shortQuestions: [
+      {
+        text: 'Solve by factorization: x² - x - 20 = 0.',
+        textUrdu: 'بذریعہ تجزی حل کریں: x² - x - 20 = 0۔',
+        answerHint: 'x = 5, -4.',
+        chapter: 'Unit 1: Quadratic Equations',
+      },
+      {
+        text: 'Solve the quadratic equation 2x² - 7x + 3 = 0 using quadratic formula.',
+        textUrdu: 'دو درجی فارمولے سے حل کریں: 2x² - 7x + 3 = 0۔',
+        answerHint: 'x = 3, 1/2.',
+        chapter: 'Unit 1: Quadratic Equations',
+      },
+      {
+        text: 'Find the nature of roots of x² - 6x + 9 = 0 using discriminant.',
+        textUrdu: 'فرق کنندہ کی مدد سے x² - 6x + 9 = 0 کے روٹس کی اقسام معلوم کریں۔',
+        answerHint: 'Disc = 0 => Roots are real, rational, and equal.',
+        chapter: 'Unit 2: Theory of Quadratic Equations',
+      },
+      {
+        text: 'Evaluate (1 - ω - ω²)⁷ using properties of cube roots of unity.',
+        textUrdu: 'اکائی کے جذرالمکعب کی خصوصیات سے قیمت معلوم کریں: (1 - ω - ω²)⁷۔',
+        answerHint: '1 + ω + ω² = 0 => 2⁷ = 128.',
+        chapter: 'Unit 2: Theory of Quadratic Equations',
+      },
+      {
+        text: 'Use synthetic division to find quotient and remainder when (x³ + x² - 3x + 2) ÷ (x - 2).',
+        textUrdu: 'ترکیبی تقسیم سے (x³ + x² - 3x + 2) ÷ (x - 2) کا حاصلِ قسمت اور باقی معلوم کریں۔',
+        answerHint: 'Q(x) = x² + 3x + 3, Remainder = 8.',
+        chapter: 'Unit 2: Theory of Quadratic Equations',
+      },
+      {
+        text: 'Find the third proportional to 6 and 12.',
+        textUrdu: '6 اور 12 کا تیسرا متناسب معلوم کریں۔',
+        answerHint: '6 : 12 :: 12 : x => x = 24.',
+        chapter: 'Unit 3: Variations',
+      },
+      {
+        text: 'If y varies directly as x² and y = 12 when x = 2, find y when x = 5.',
+        textUrdu: 'اگر y کا x² سے تغیرِ راست ہو اور x = 2 پر y = 12 ہو تو x = 5 پر y معلوم کریں۔',
+        answerHint: 'k = 3; y = 75.',
+        chapter: 'Unit 3: Variations',
+      },
+      {
+        text: 'Define proper and improper rational fractions with examples.',
+        textUrdu: 'واجب اور غیر واجب ناطق کسور کی تعریف مثالوں کے ساتھ کریں۔',
+        answerHint: 'deg(N(x)) < deg(D(x)) is proper.',
+        chapter: 'Unit 4: Partial Fractions',
+      },
+      {
+        text: 'Resolve into partial fractions: 1 / (x² - 1).',
+        textUrdu: 'جزوی کسور میں تحلیل کریں: 1 / (x² - 1)۔',
+        answerHint: '1/[2(x-1)] - 1/[2(x+1)].',
+        chapter: 'Unit 4: Partial Fractions',
+      },
+      {
+        text: 'If A = {1, 2, 3, 4} and B = {2, 4, 6}, find (A ∪ B) and (A - B).',
+        textUrdu: 'اگر A = {1, 2, 3, 4} اور B = {2, 4, 6} ہو تو (A ∪ B) اور (A - B) معلوم کریں۔',
+        answerHint: 'A∪B = {1,2,3,4,6}; A-B = {1,3}.',
+        chapter: 'Unit 5: Sets and Functions',
+      },
+      {
+        text: 'Define an onto (surjective) function and bijective function.',
+        textUrdu: 'آن ٹو (Surjective) اور بائی جیکٹو تفاعل کی تعریف کریں۔',
+        answerHint: 'Range = Codomain (onto); both 1-1 and onto (bijective).',
+        chapter: 'Unit 5: Sets and Functions',
+      },
+      {
+        text: 'Find arithmetic mean and median of: 4, 8, 6, 10, 12.',
+        textUrdu: 'مواد 4, 8, 6, 10, 12 کا حسابی اوسط اور وسطانیہ معلوم کریں۔',
+        answerHint: 'Mean = 8, Median = 8.',
+        chapter: 'Unit 6: Basic Statistics',
+      },
+      {
+        text: 'Define variance and standard deviation of a data set.',
+        textUrdu: 'دیے گئے مواد کے تغیرات (Variance) اور معیاری انحراف کی تعریف کریں۔',
+        answerHint: 'Var = Σ(x - x̄)²/n; S.D. = √Var.',
+        chapter: 'Unit 6: Basic Statistics',
+      },
+      {
+        text: 'Convert 45° 30′ into radians (leave answer in terms of π).',
+        textUrdu: '45° 30′ کو ریڈین میں تبدیل کریں۔',
+        answerHint: '45.5° × π/180 = 91π/360 rad.',
+        chapter: 'Unit 7: Introduction to Trigonometry',
+      },
+      {
+        text: 'Prove the trigonometric identity: (1 - cos²θ)(1 + cot²θ) = 1.',
+        textUrdu: 'ثابت کریں: (1 - cos²θ)(1 + cot²θ) = 1۔',
+        answerHint: 'sin²θ · csc²θ = 1.',
+        chapter: 'Unit 7: Introduction to Trigonometry',
+      },
+      {
+        text: 'Find l when θ = 60° and radius r = 7 cm (use π = 22/7).',
+        textUrdu: 'جب θ = 60° اور رداس r = 7 cm ہو تو قوس کی لمبائی l معلوم کریں۔',
+        answerHint: 'l = rθ = 7 × (π/3) ≈ 7.33 cm.',
+        chapter: 'Unit 7: Introduction to Trigonometry',
+      },
+      {
+        text: 'Define projection of a point and projection of a line segment.',
+        textUrdu: 'نقطے کے ظل (Projection) اور قطعہ خط کے ظل کی تعریف کریں۔',
+        answerHint: 'Foot of perpendicular dropped onto the line.',
+        chapter: 'Unit 8: Projection of a Side of a Triangle',
+      },
+      {
+        text: 'Define chord, diameter, and sector of a circle.',
+        textUrdu: 'دائرے کے وتر، قطر اور سیکٹر کی تعریف کریں۔',
+        answerHint: 'Line joining two points on circle; chord through center; region between two radii and arc.',
+        chapter: 'Unit 9: Chords of a Circle',
+      },
+      {
+        text: 'Define tangent to a circle and normal at point of contact.',
+        textUrdu: 'دائرے کے مماس اور نقطہ تماس پر عمود کی تعریف کریں۔',
+        answerHint: 'Touches at one point; radius at point of contact is perpendicular to tangent.',
+        chapter: 'Unit 10: Tangent to a Circle',
+      },
+      {
+        text: 'Differentiate between minor arc and major arc of a circle.',
+        textUrdu: 'دائرے کے قوسِ صغیرہ اور قوسِ کبیرہ میں فرق بیان کریں۔',
+        answerHint: 'Minor arc < semi-circle; major arc > semi-circle.',
+        chapter: 'Unit 11: Chords and Arcs',
+      },
+      {
+        text: 'Define central angle and circumangle (inscribed angle) of a circle.',
+        textUrdu: 'مرکزی زاویہ اور محصور زاویہ کی تعریف کریں۔',
+        answerHint: 'Vertex at center vs vertex on circumference.',
+        chapter: 'Unit 12: Angle in a Segment of a Circle',
+      },
+      {
+        text: 'Define cyclic quadrilateral and state the property of its opposite angles.',
+        textUrdu: 'دائروی چوکور کی تعریف کریں اور اس کے مخالف زاویوں کی خصوصیت لکھیں۔',
+        answerHint: 'Opposite angles are supplementary (sum = 180°).',
+        chapter: 'Unit 12: Angle in a Segment of a Circle',
+      },
+      {
+        text: 'Define circumcircle and incircle of a triangle.',
+        textUrdu: 'مثلث کے محاصرہ دائرے اور محصور دائرے کی تعریف کریں۔',
+        answerHint: 'Passes through 3 vertices vs touches 3 sides internally.',
+        chapter: 'Unit 13: Practical Geometry — Circles',
+      },
+    ],
+    longQuestions: [
+      {
+        partA: 'Solve the equation by completing square / quadratic formula: (x + 1)/x + x/(x + 1) = 25/12.',
+        partAUrdu: 'مساوات حل کریں: (x + 1)/x + x/(x + 1) = 25/12۔',
+        partB: 'If α, β are roots of 3x² - 2x + 4 = 0, form a quadratic equation whose roots are α² and β².',
+        partBUrdu: 'اگر α, β مساوات 3x² - 2x + 4 = 0 کے روٹس ہوں تو وہ مساوات بنائیں جس کے روٹس α² اور β² ہوں۔',
+        chapter: 'Unit 1 & Unit 2',
+      },
+      {
+        partA: 'Using componendo-dividendo theorem, solve: [√(x + 2) + √(x - 2)] / [√(x + 2) - √(x - 2)] = 2.',
+        partAUrdu: 'مسئلہ ترکیب و تفصیلِ نسبت کی مدد سے حل کریں: [√(x + 2) + √(x - 2)] / [√(x + 2) - √(x - 2)] = 2۔',
+        partB: 'Resolve into partial fractions: (3x - 11) / [(x + 3)(x² + 1)].',
+        partBUrdu: 'جزوی کسور میں تحلیل کریں: (3x - 11) / [(x + 3)(x² + 1)]۔',
+        chapter: 'Unit 3 & Unit 4',
+      },
+      {
+        partA: 'If U = {1,2,3,...,10}, A = {1,3,5,7,9}, B = {2,3,5,7}, verify De Morgan’s Law: (A ∪ B)′ = A′ ∩ B′.',
+        partAUrdu: 'اگر U = {1,2,3,...,10}، A = {1,3,5,7,9} اور B = {2,3,5,7} ہو تو ڈی مورگن کا قانون (A ∪ B)′ = A′ ∩ B′ ثابت کریں۔',
+        partB: 'Calculate the standard deviation and variance for the marks: 12, 14, 16, 18, 20, 22.',
+        partBUrdu: 'دیے گئے نمبروں 12, 14, 16, 18, 20, 22 کا معیاری انحراف اور تغیرات معلوم کریں۔',
+        chapter: 'Unit 5 & Unit 6',
+      },
+      {
+        partA: 'From the top of a cliff 80 m high, the angle of depression of a boat is 30°. Find distance of boat from base.',
+        partAUrdu: '80 میٹر بلند چٹان کی چوٹی سے کشتی کا زاویہ نزول 30° ہے۔ چٹان کے پیندے سے کشتی کا فاصلہ معلوم کریں۔',
+        partB: 'Draw two tangents to a circle of radius 3.5 cm from an external point 7 cm away from the centre.',
+        partBUrdu: '3.5 cm رداس کے دائرے کے مرکز سے 7 cm دور بیرونی نقطے سے دو مماس کھینچیں۔',
+        chapter: 'Unit 7 & Unit 13',
+      },
+      {
+        partA: '(COMPULSORY THEOREM) Prove that perpendicular from the centre of a circle to a chord bisects it.  OR  Prove that measure of a central angle of a minor arc of a circle is double that of the angle subtended by the corresponding major arc.',
+        partAUrdu: '(لازمی مسئلہ) ثابت کریں کہ دائرے کے مرکز سے وتر پر گرایا گیا عمود اس کی تنصیف کرتا ہے۔ یا ثابت کریں کہ دائرے کے قوسِ صغیرہ کا مرکزی زاویہ متعلقہ قوسِ کبیرہ کے محصور زاویے کا دو گنا ہوتا ہے۔',
+        partB: '',
+        partBUrdu: '',
+        chapter: 'Unit 9 / Unit 12',
+      },
+    ],
+    practicalPrompts: [
+      {
+        partA: 'Inscribe a circle (incircle) in an equilateral triangle ABC of side 5 cm and measure its radius.',
+        partAUrdu: '5 cm ضلع والی مساوی الاضلاع مثلث ABC کے اندر محصور دائرہ بنائیں اور اس کا رداس ناپیں۔',
+        partB: 'Draw two tangents to a circle of radius 3.5 cm from an external point 7 cm away from the centre.',
+        partBUrdu: '3.5 cm رداس کے دائرے کے مرکز سے 7 cm دور بیرونی نقطے سے دو مماس کھینچیں۔',
+      },
+    ],
+  },
   mathematics: {
     mcqs: [
       {
@@ -1149,12 +1820,12 @@ const QUESTION_BANK: Record<string, BilingualBankContent> = {
         chapter: 'Trigonometry',
       },
       {
-        question: 'Distance between points A(0, 0) and B(3, 4) in Cartesian plane is:',
-        questionUrdu: 'نقاط A(0, 0) اور B(3, 4) کے درمیان فاصلہ ہے:',
-        options: ['7', '5', '1', '25'],
-        optionsUrdu: ['7', '5', '1', '25'],
-        correctIndex: 1,
-        chapter: 'Coordinate Geometry',
+        question: 'Derivative d/dx (xⁿ) is equal to:',
+        questionUrdu: 'd/dx (xⁿ) برابر ہوتا ہے:',
+        options: ['nxⁿ⁻¹', 'xⁿ⁺¹', 'nxⁿ', 'n(n-1)xⁿ'],
+        optionsUrdu: ['nxⁿ⁻¹', 'xⁿ⁺¹', 'nxⁿ', 'n(n-1)xⁿ'],
+        correctIndex: 0,
+        chapter: 'Differentiation',
       },
       {
         question: 'If two matrices A and B have orders 2×3 and 3×4, order of AB is:',
@@ -1173,20 +1844,20 @@ const QUESTION_BANK: Record<string, BilingualBankContent> = {
         chapter: 'Statistics',
       },
       {
-        question: 'Sum of all interior angles of a triangle is:',
-        questionUrdu: 'مثلث کے تمام اندرونی زاویوں کا مجموعہ ہوتا ہے:',
-        options: ['90°', '180°', '270°', '360°'],
-        optionsUrdu: ['90°', '180°', '270°', '360°'],
+        question: 'Integral ∫ cos(x) dx is equal to:',
+        questionUrdu: '∫ cos(x) dx برابر ہوتا ہے:',
+        options: ['-sin(x) + c', 'sin(x) + c', 'tan(x) + c', '-cos(x) + c'],
+        optionsUrdu: ['-sin(x) + c', 'sin(x) + c', 'tan(x) + c', '-cos(x) + c'],
         correctIndex: 1,
-        chapter: 'Geometry',
+        chapter: 'Integration',
       },
       {
-        question: 'A circle has radius 7 cm. Its circumference (π = 22/7) is:',
-        questionUrdu: 'اگر دائرے کا رداس 7 cm ہو تو اس کا محیط (π = 22/7) ہوگا:',
-        options: ['22 cm', '44 cm', '154 cm', '88 cm'],
-        optionsUrdu: ['22 cm', '44 cm', '154 cm', '88 cm'],
+        question: 'Eccentricity e of a parabola is always equal to:',
+        questionUrdu: 'پیرابولا (Parabola) کی مرکزیت (Eccentricity) برابر ہوتی ہے:',
+        options: ['e < 1', 'e = 1', 'e > 1', 'e = 0'],
+        optionsUrdu: ['e < 1', 'e = 1', 'e > 1', 'e = 0'],
         correctIndex: 1,
-        chapter: 'Mensuration',
+        chapter: 'Conic Section',
       },
     ],
     shortQuestions: [
@@ -1201,14 +1872,14 @@ const QUESTION_BANK: Record<string, BilingualBankContent> = {
         answerHint: '11 + 10i.',
       },
       {
-        text: 'Evaluate using laws of logarithms: log 25 + log 4.',
-        textUrdu: 'لوگارتھم کے قوانین استعمال کرتے ہوئے قیمت معلوم کریں: log 25 + log 4',
-        answerHint: 'log(100) = 2.',
+        text: 'Evaluate limit: lim(x→0) (sin 3x) / x.',
+        textUrdu: 'حد معلوم کریں: lim(x→0) (sin 3x) / x',
+        answerHint: '3.',
       },
       {
-        text: 'Factorize completely: x² - 7x + 12.',
-        textUrdu: 'تجزی کریں: x² - 7x + 12',
-        answerHint: '(x - 3)(x - 4).',
+        text: 'Find dy/dx if y = x⁴ - 3x² + 5.',
+        textUrdu: 'اگر y = x⁴ - 3x² + 5 ہو تو dy/dx معلوم کریں۔',
+        answerHint: '4x³ - 6x.',
       },
       {
         text: 'Find the nature of roots of x² - 6x + 9 = 0 using discriminant.',
@@ -1216,9 +1887,9 @@ const QUESTION_BANK: Record<string, BilingualBankContent> = {
         answerHint: 'Discriminant = 0 -> Roots are real, rational, and equal.',
       },
       {
-        text: 'Solve the equation: x² - 5x + 6 = 0 by quadratic formula.',
-        textUrdu: 'دو درجی فارمولے سے حل کریں: x² - 5x + 6 = 0',
-        answerHint: 'x = 2, 3.',
+        text: 'Evaluate ∫ (3x² + 2x - 1) dx.',
+        textUrdu: 'تکمل معلوم کریں: ∫ (3x² + 2x - 1) dx',
+        answerHint: 'x³ + x² - x + C.',
       },
       {
         text: 'If y varies directly as x² and y = 12 when x = 2, find y when x = 5.',
@@ -1246,29 +1917,29 @@ const QUESTION_BANK: Record<string, BilingualBankContent> = {
         answerHint: 'Mean = 8, Median = 8.',
       },
       {
-        text: 'Define collinear points and write the condition for collinearity.',
-        textUrdu: 'ہم خط نقاط کی تعریف کریں اور شرط تحریر کریں۔',
-        answerHint: '|AB| + |BC| = |AC|.',
+        text: 'Find the unit vector in the direction of v = 3i - 4j.',
+        textUrdu: 'ویکٹر v = 3i - 4j کی سمت میں یونٹ ویکٹر معلوم کریں۔',
+        answerHint: '(3i - 4j)/5.',
       },
     ],
     longQuestions: [
       {
         partA: 'Solve the system of linear equations using Matrix Inversion Method: 2x + 3y = 8 and 5x - y = 3.',
         partAUrdu: 'قالبوں کے معکوس کے طریقے سے حل کریں: 2x + 3y = 8 اور 5x - y = 3۔',
-        partB: 'Using logarithm laws, evaluate: (78.42 × √0.456) / 3.18.',
-        partBUrdu: 'لوگارتھم کی مدد سے قیمت معلوم کریں: (78.42 × √0.456) / 3.18۔',
-      },
-      {
-        partA: 'Prove Theorem: Any point on the right bisector of a line segment is equidistant from its end points.',
-        partAUrdu: 'مسئلہ ثابت کریں: کسی قطعہ خط کے عمودی ناصف پر واقع ہر نقطہ اس کے سروں سے مساوی الفاصلہ ہوتا ہے۔',
-        partB: 'Prove that the perpendicular from the centre of a circle to a chord bisects it.',
-        partBUrdu: 'ثابت کریں کہ دائرے کے مرکز سے وتر پر گرایا گیا عمود اس کی تنصیف کرتا ہے۔',
+        partB: 'Show that d/dx [ln(x + √(x² + 1))] = 1 / √(x² + 1).',
+        partBUrdu: 'ثابت کریں کہ d/dx [ln(x + √(x² + 1))] = 1 / √(x² + 1)۔',
       },
       {
         partA: 'Verify that sin(α + β) = sin α cos β + cos α sin β for α = 45°, β = 30°.',
         partAUrdu: 'α = 45° اور β = 30° کے لیے ثابت کریں: sin(α + β) = sin α cos β + cos α sin β۔',
-        partB: 'From the top of a 60 m high cliff, the angle of depression of a boat is 30°. Find distance of boat from base.',
-        partBUrdu: '60 میٹر بلند چٹان کی چوٹی سے کشتی کا زاویہ نزول 30° ہے۔ چٹان کے پیندے سے کشتی کا فاصلہ معلوم کریں۔',
+        partB: 'Evaluate the definite integral: ∫₀¹ x eˣ dx.',
+        partBUrdu: 'محدود تکمل معلوم کریں: ∫₀¹ x eˣ dx۔',
+      },
+      {
+        partA: 'Find equation of circle passing through A(4, 5), B(-4, -3) and C(8, -3).',
+        partAUrdu: 'نقاط A(4, 5)، B(-4, -3) اور C(8, -3) سے گزرنے والے دائرے کی مساوات معلوم کریں۔',
+        partB: 'Maximize f(x, y) = 2x + 5y subject to 2y - x ≤ 8, x - y ≤ 4, x ≥ 0, y ≥ 0.',
+        partBUrdu: 'دی گئی شرائط کے تحت f(x, y) = 2x + 5y کی زیادہ سے زیادہ قیمت معلوم کریں۔',
       },
     ],
     practicalPrompts: [
@@ -1687,13 +2358,17 @@ const QUESTION_BANK: Record<string, BilingualBankContent> = {
   },
 };
 
-function findBankSubjectKey(subject: string): string {
+function findBankSubjectKey(classLevel: BoardClassLevel, subject: string): string {
   const s = subject.toLowerCase();
   if (s.includes('phys')) return 'physics';
   if (s.includes('chem')) return 'chemistry';
-  if (s.includes('bio') || s.includes('science')) return 'biology';
-  if (s.includes('math') || s.includes('stat') || s.includes('account')) return 'mathematics';
+  if (s.includes('math') || s.includes('stat') || s.includes('account')) {
+    if (classLevel === '9th' && !s.includes('general')) return 'mathematics 9th';
+    if (classLevel === '10th' && !s.includes('general')) return 'mathematics 10th';
+    return 'mathematics';
+  }
   if (s.includes('comp')) return 'computer science';
+  if (s.includes('bio') || s.includes('general science')) return 'biology';
   if (s.includes('eng')) return 'english';
   if (s.includes('urdu') || s.includes('punjabi')) return 'urdu';
   if (s.includes('islam') || s.includes('tarjuma')) return 'islamiat';
@@ -1755,7 +2430,7 @@ export function buildPresetBoardPaper(params: {
   groupShift: 'Group-I (Morning)' | 'Group-II (Evening)' | 'Test Series';
 }): GeneratedPaperData {
   const scheme = getSubjectScheme(params.classLevel, params.subject);
-  const bankKey = findBankSubjectKey(params.subject);
+  const bankKey = findBankSubjectKey(params.classLevel, params.subject);
   const bank = QUESTION_BANK[bankKey] || QUESTION_BANK.physics;
 
   const effectiveMode: SyllabusMode = params.syllabusMode || 'full-book';
@@ -1782,19 +2457,45 @@ export function buildPresetBoardPaper(params: {
 
   const uid = (prefix: string, idx: number) => `${prefix}_${Date.now()}_${idx}`;
 
+  const matchesSelectedChapters = (itemChapter?: string) => {
+    if (effectiveChapters.length === 0 || !itemChapter) return true;
+    const chLower = itemChapter.toLowerCase();
+    return effectiveChapters.some((sel) => {
+      const sLower = sel.toLowerCase();
+      return sLower.includes(chLower) || chLower.includes(sLower.split(':')[0].trim());
+    });
+  };
+
+  const chapterFilteredMcqs =
+    effectiveChapters.length > 0 && bank.mcqs.some((m) => matchesSelectedChapters(m.chapter))
+      ? [
+          ...bank.mcqs.filter((m) => matchesSelectedChapters(m.chapter)),
+          ...bank.mcqs.filter((m) => !matchesSelectedChapters(m.chapter)),
+        ]
+      : bank.mcqs;
+
+  const chapterFilteredShorts =
+    effectiveChapters.length > 0 &&
+    bank.shortQuestions.some((q: any) => matchesSelectedChapters(q.chapter))
+      ? [
+          ...bank.shortQuestions.filter((q: any) => matchesSelectedChapters(q.chapter)),
+          ...bank.shortQuestions.filter((q: any) => !matchesSelectedChapters(q.chapter)),
+        ]
+      : bank.shortQuestions;
+
   const mcqCountTarget =
     params.paperType === 'objective-mcq'
-      ? Math.min(bank.mcqs.length, 20)
+      ? Math.min(chapterFilteredMcqs.length, 20)
       : params.paperType === 'chapter-test'
-      ? Math.min(bank.mcqs.length, 8)
+      ? Math.min(chapterFilteredMcqs.length, 8)
       : params.paperType === 'short-questions' ||
         params.paperType === 'long-essay' ||
         params.paperType === 'practical-viva'
       ? 0
-      : Math.min(bank.mcqs.length, scheme.objectiveMarks);
+      : Math.min(chapterFilteredMcqs.length, scheme.objectiveMarks);
 
   const mcqs: McqItem[] = Array.from({ length: mcqCountTarget }, (_, i) => {
-    const src = bank.mcqs[i % bank.mcqs.length];
+    const src = chapterFilteredMcqs[i % chapterFilteredMcqs.length];
     return {
       id: uid('mcq', i),
       question: src.question,
@@ -1804,7 +2505,7 @@ export function buildPresetBoardPaper(params: {
         ? ([...src.optionsUrdu] as [string, string, string, string])
         : undefined,
       correctIndex: src.correctIndex,
-      chapter: effectiveChapters[i % Math.max(1, effectiveChapters.length)] || src.chapter || '',
+      chapter: src.chapter || effectiveChapters[i % Math.max(1, effectiveChapters.length)] || '',
     };
   });
 
@@ -1823,7 +2524,7 @@ export function buildPresetBoardPaper(params: {
     attemptCount: attempt,
     marksPerQuestion: scheme.shortMarksEach,
     questions: Array.from({ length: count }, (_, idx) => {
-      const item = bank.shortQuestions[(startIdx + idx) % bank.shortQuestions.length];
+      const item = chapterFilteredShorts[(startIdx + idx) % chapterFilteredShorts.length];
       return {
         id: uid(`sq_${qNum}`, idx),
         text: item.text,
@@ -1833,6 +2534,13 @@ export function buildPresetBoardPaper(params: {
     }),
   });
 
+  const perGroupCount = Math.min(scheme.shortTotalPerGroup, chapterFilteredShorts.length);
+  const perGroupAttempt = Math.min(scheme.shortAttemptCount, perGroupCount);
+  const group3Attempt =
+    scheme.shortAttemptCount >= 6
+      ? perGroupAttempt
+      : Math.min(4, perGroupAttempt);
+
   let shortGroups: ShortQuestionGroup[] = [];
   if (
     params.paperType === 'full-board' ||
@@ -1841,17 +2549,17 @@ export function buildPresetBoardPaper(params: {
     params.paperType === 'slo-conceptual'
   ) {
     shortGroups = [
-      buildShortGroup('Q.2', 0, Math.min(8, bank.shortQuestions.length), Math.min(5, scheme.shortAttemptCount)),
-      buildShortGroup('Q.3', 5, Math.min(8, bank.shortQuestions.length), Math.min(5, scheme.shortAttemptCount)),
-      buildShortGroup('Q.4', 10, Math.min(6, bank.shortQuestions.length), Math.min(4, scheme.shortAttemptCount)),
+      buildShortGroup('Q.2', 0, perGroupCount, perGroupAttempt),
+      buildShortGroup('Q.3', perGroupCount, perGroupCount, perGroupAttempt),
+      buildShortGroup('Q.4', perGroupCount * 2, perGroupCount, group3Attempt),
     ];
   } else if (params.paperType === 'short-questions') {
     shortGroups = [
-      buildShortGroup('Q.1', 0, 8, 6),
-      buildShortGroup('Q.2', 8, 7, 5),
+      buildShortGroup('Q.1', 0, Math.min(9, chapterFilteredShorts.length), Math.min(6, perGroupAttempt)),
+      buildShortGroup('Q.2', 8, Math.min(9, chapterFilteredShorts.length), Math.min(6, perGroupAttempt)),
     ];
   } else if (params.paperType === 'chapter-test') {
-    shortGroups = [buildShortGroup('Q.2', 0, 6, 4)];
+    shortGroups = [buildShortGroup('Q.2', 0, Math.min(7, chapterFilteredShorts.length), 5)];
   }
 
   let longQuestions: LongQuestionItem[] = [];
@@ -1874,30 +2582,38 @@ export function buildPresetBoardPaper(params: {
     params.paperType === 'slo-conceptual' ||
     params.paperType === 'long-essay'
   ) {
-    longQuestions = bank.longQuestions.map((lq, idx) => ({
-      id: uid('lq', idx),
-      questionNumber: `Q.${shortGroups.length + 2 + idx}`,
-      marks: scheme.longPartAMarks + (lq.partB ? scheme.longPartBMarks : 0),
-      partA: lq.partA,
-      partAUrdu: lq.partAUrdu || '',
-      partAMarks: scheme.longPartAMarks,
-      partB: lq.partB,
-      partBUrdu: lq.partBUrdu || '',
-      partBMarks: lq.partB ? scheme.longPartBMarks : 0,
-    }));
+    longQuestions = bank.longQuestions.map((lq, idx) => {
+      const hasPartB = Boolean(lq.partB && lq.partB.trim());
+      const aMarks = hasPartB ? scheme.longPartAMarks : scheme.longPartAMarks + scheme.longPartBMarks;
+      const bMarks = hasPartB ? scheme.longPartBMarks : 0;
+      return {
+        id: uid('lq', idx),
+        questionNumber: `Q.${shortGroups.length + 2 + idx}`,
+        marks: aMarks + bMarks,
+        partA: lq.partA,
+        partAUrdu: lq.partAUrdu || '',
+        partAMarks: aMarks,
+        partB: lq.partB,
+        partBUrdu: lq.partBUrdu || '',
+        partBMarks: bMarks,
+      };
+    });
   } else if (params.paperType === 'chapter-test') {
     const first = bank.longQuestions[0];
+    const hasPartB = Boolean(first.partB && first.partB.trim());
+    const aMarks = hasPartB ? scheme.longPartAMarks : scheme.longPartAMarks + scheme.longPartBMarks;
+    const bMarks = hasPartB ? scheme.longPartBMarks : 0;
     longQuestions = [
       {
         id: uid('lq', 0),
         questionNumber: 'Q.3',
-        marks: scheme.longPartAMarks + (first.partB ? scheme.longPartBMarks : 0),
+        marks: aMarks + bMarks,
         partA: first.partA,
         partAUrdu: first.partAUrdu || '',
-        partAMarks: scheme.longPartAMarks,
+        partAMarks: aMarks,
         partB: first.partB,
         partBUrdu: first.partBUrdu || '',
-        partBMarks: first.partB ? scheme.longPartBMarks : 0,
+        partBMarks: bMarks,
       },
     ];
   }
