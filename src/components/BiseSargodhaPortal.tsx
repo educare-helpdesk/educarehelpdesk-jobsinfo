@@ -38,17 +38,20 @@ import {
   BiseResultSample
 } from '../data/biseSargodhaData';
 import { ShareButton } from './ShareButton';
+import { BiseSargodhaNotes } from './BiseSargodhaNotes';
 
 interface BiseSargodhaPortalProps {
-  initialSubTab?: 'results' | 'admissions' | 'downloads' | 'verification' | 'fee-calculator';
+  initialSubTab?: 'results' | 'admissions' | 'notes' | 'downloads' | 'verification' | 'fee-calculator';
   onOpenInquiry?: () => void;
+  onNavigateTab?: (tab: string) => void;
 }
 
 export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
   initialSubTab = 'results',
-  onOpenInquiry
+  onOpenInquiry,
+  onNavigateTab
 }) => {
-  const [activeSubTab, setActiveSubTab] = useState<'results' | 'admissions' | 'downloads' | 'verification' | 'fee-calculator' | 'contact'>(initialSubTab);
+  const [activeSubTab, setActiveSubTab] = useState<'results' | 'admissions' | 'notes' | 'downloads' | 'verification' | 'fee-calculator' | 'contact'>(initialSubTab);
 
   // Result Search State
   const [rollInput, setRollInput] = useState<string>('');
@@ -317,6 +320,18 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
         >
           <GraduationCap className={`w-4 h-4 ${activeSubTab === 'admissions' ? 'text-amber-300' : 'text-blue-700'}`} />
           <span>Online Admissions 2027</span>
+        </button>
+
+        <button
+          onClick={() => setActiveSubTab('notes')}
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all shrink-0 border ${
+            activeSubTab === 'notes'
+              ? 'bg-emerald-900 text-white border-emerald-950 shadow-md ring-2 ring-emerald-400/50'
+              : 'bg-emerald-50 text-emerald-950 hover:bg-emerald-100 border-emerald-200'
+          }`}
+        >
+          <BookOpen className={`w-4 h-4 ${activeSubTab === 'notes' ? 'text-amber-300' : 'text-emerald-700'}`} />
+          <span>9th &amp; 10th Notes (EN/اردو)</span>
         </button>
 
         <button
@@ -1619,6 +1634,14 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
             </div>
           </div>
         </div>
+      )}
+
+      {/* ==================== TAB 7: 9TH & 10TH CLASS BILINGUAL NOTES ==================== */}
+      {activeSubTab === 'notes' && (
+        <BiseSargodhaNotes
+          compact
+          onNavigateToPaperMaker={onNavigateTab ? () => onNavigateTab('paper-maker') : undefined}
+        />
       )}
 
       {/* Official Revised Schedule & PBCC Notification Enlarge Modal */}

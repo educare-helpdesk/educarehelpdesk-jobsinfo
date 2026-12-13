@@ -20,6 +20,7 @@ import { SpokenEnglishPortal } from './components/SpokenEnglishPortal';
 import { WebsiteDescriptionCard } from './components/WebsiteDescriptionCard';
 import { StudentsSheetPortal } from './components/StudentsSheetPortal';
 import { PunjabPaperMaker } from './components/PunjabPaperMaker';
+import { BiseSargodhaNotes } from './components/BiseSargodhaNotes';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { InquiryModal } from './components/InquiryModal';
@@ -192,7 +193,10 @@ export default function App() {
         {activeTab === 'portals' && <PortalsAndLinks />}
 
         {activeTab === 'bise-sargodha' && (
-          <BiseSargodhaPortal onOpenInquiry={() => handleOpenInquiry()} />
+          <BiseSargodhaPortal
+            onOpenInquiry={() => handleOpenInquiry()}
+            onNavigateTab={(tab) => setActiveTab(tab)}
+          />
         )}
 
         {(activeTab === 'jobs' ||
@@ -259,6 +263,12 @@ export default function App() {
         {activeTab === 'paper-maker' && (
           <ErrorBoundary>
             <PunjabPaperMaker />
+          </ErrorBoundary>
+        )}
+
+        {activeTab === 'bise-notes' && (
+          <ErrorBoundary>
+            <BiseSargodhaNotes onNavigateToPaperMaker={() => setActiveTab('paper-maker')} />
           </ErrorBoundary>
         )}
 

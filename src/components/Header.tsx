@@ -98,6 +98,16 @@ export const PORTAL_NAV_ITEMS: PortalNavItem[] = [
     desc: 'Create 9th, 10th, 11th & 12th Punjab Board question papers (MCQs, Short, Long, Practical) + Word/PDF',
   },
   {
+    id: 'bise-notes',
+    label: 'BISE Sargodha 9th & 10th Notes (EN/اردو)',
+    shortLabel: '9th/10th Notes',
+    icon: BookOpen,
+    iconBg: 'bg-emerald-800 text-amber-300',
+    menuGroup: 'study-tools',
+    tag: 'English & Urdu',
+    desc: 'BISE Sargodha Matric 9th & 10th chapter notes, formulas, solved Q/A & MCQs in English & Urdu',
+  },
+  {
     id: 'academic-calendar',
     label: 'Academic Calendar (2026–2027)',
     shortLabel: 'Academic Calendar',
