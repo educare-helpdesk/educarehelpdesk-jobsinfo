@@ -92,7 +92,19 @@ function loadInitialPaperDraft(): GeneratedPaperData {
   });
 }
 
-export const PunjabPaperMaker: React.FC = () => {
+export interface PaperMakerLaunchPreset {
+  classLevel: BoardClassLevel;
+  subject: string;
+  syllabusMode: SyllabusMode;
+  paperType: QuestionPaperType;
+  nonce?: number;
+}
+
+interface PunjabPaperMakerProps {
+  initialPreset?: PaperMakerLaunchPreset | null;
+}
+
+export const PunjabPaperMaker: React.FC<PunjabPaperMakerProps> = ({ initialPreset }) => {
   const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('setup');
   const [paper, setPaper] = useState<GeneratedPaperData>(() => loadInitialPaperDraft());
 
@@ -139,6 +151,49 @@ export const PunjabPaperMaker: React.FC = () => {
       // Ignore storage quota errors
     }
   }, [paper]);
+
+  // Apply external preset launched from Test Session & Date Sheet portal
+  useEffect(() => {
+    if (!initialPreset) return;
+    const validClass = initialPreset.classLevel;
+    const validList = SUBJECTS_BY_CLASS[validClass] || [];
+    const nextSubject = validList.includes(initialPreset.subject)
+      ? initialPreset.subject
+      : validList[0] || 'Physics';
+    const nextMode = initialPreset.syllabusMode;
+    const nextType = initialPreset.paperType;
+    const allChapters = getChaptersForSubject(validClass, nextSubject);
+    const nextChapters = getDefaultChaptersForMode(nextMode, allChapters);
+    const nextScope = computeSyllabusScopeLabel(
+      nextMode,
+      nextChapters,
+      'Full Book (100% Complete PCTB Curriculum)'
+    );
+
+    setClassLevel(validClass);
+    setSubject(nextSubject);
+    setSyllabusMode(nextMode);
+    setPaperType(nextType);
+    setSelectedChapters(nextChapters);
+    setSyllabusScope(nextScope);
+    setWorkspaceTab('preview');
+
+    const built = buildPresetBoardPaper({
+      boardName,
+      instituteName,
+      classLevel: validClass,
+      subject: nextSubject,
+      paperType: nextType,
+      syllabusMode: nextMode,
+      selectedChapters: nextChapters,
+      medium,
+      syllabusScope: nextScope,
+      groupShift,
+    });
+    setPaper(built);
+    setStatusNotice(`Loaded Class ${validClass} ${nextSubject} (${nextScope}) from Test Session.`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialPreset?.nonce]);
 
   // Keep subject valid when switching class level
   const availableSubjects = useMemo(() => SUBJECTS_BY_CLASS[classLevel], [classLevel]);

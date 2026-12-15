@@ -108,6 +108,16 @@ export const PORTAL_NAV_ITEMS: PortalNavItem[] = [
     desc: 'BISE Sargodha Matric 9th & 10th chapter notes, formulas, solved Q/A & MCQs in English & Urdu',
   },
   {
+    id: 'test-session',
+    label: '9th & 10th Test Session, Date Sheet & Guess Papers',
+    shortLabel: 'Test Session',
+    icon: CalendarDays,
+    iconBg: 'bg-emerald-950 text-amber-300',
+    menuGroup: 'study-tools',
+    tag: '2027 Prep Hub',
+    desc: 'Chapter-wise, 1st/2nd Half, Full Book test schedule, Smart Syllabus, 2027 Date Sheet, Guess Papers & Exam Tips',
+  },
+  {
     id: 'academic-calendar',
     label: 'Academic Calendar (2026–2027)',
     shortLabel: 'Academic Calendar',

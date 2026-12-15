@@ -39,19 +39,23 @@ import {
 } from '../data/biseSargodhaData';
 import { ShareButton } from './ShareButton';
 import { BiseSargodhaNotes } from './BiseSargodhaNotes';
+import { PunjabTestSessionPortal } from './PunjabTestSessionPortal';
+import { PaperMakerLaunchPreset } from './PunjabPaperMaker';
 
 interface BiseSargodhaPortalProps {
-  initialSubTab?: 'results' | 'admissions' | 'notes' | 'downloads' | 'verification' | 'fee-calculator';
+  initialSubTab?: 'results' | 'admissions' | 'notes' | 'test-session' | 'downloads' | 'verification' | 'fee-calculator';
   onOpenInquiry?: () => void;
   onNavigateTab?: (tab: string) => void;
+  onLaunchPaperMaker?: (preset: PaperMakerLaunchPreset) => void;
 }
 
 export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
   initialSubTab = 'results',
   onOpenInquiry,
-  onNavigateTab
+  onNavigateTab,
+  onLaunchPaperMaker,
 }) => {
-  const [activeSubTab, setActiveSubTab] = useState<'results' | 'admissions' | 'notes' | 'downloads' | 'verification' | 'fee-calculator' | 'contact'>(initialSubTab);
+  const [activeSubTab, setActiveSubTab] = useState<'results' | 'admissions' | 'notes' | 'test-session' | 'downloads' | 'verification' | 'fee-calculator' | 'contact'>(initialSubTab);
 
   // Result Search State
   const [rollInput, setRollInput] = useState<string>('');
@@ -332,6 +336,18 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
         >
           <BookOpen className={`w-4 h-4 ${activeSubTab === 'notes' ? 'text-amber-300' : 'text-emerald-700'}`} />
           <span>9th &amp; 10th Notes (EN/اردو)</span>
+        </button>
+
+        <button
+          onClick={() => setActiveSubTab('test-session')}
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all shrink-0 border ${
+            activeSubTab === 'test-session'
+              ? 'bg-emerald-950 text-white border-emerald-950 shadow-md ring-2 ring-amber-400/50'
+              : 'bg-amber-50 text-slate-950 hover:bg-amber-100 border-amber-300'
+          }`}
+        >
+          <Calendar className={`w-4 h-4 ${activeSubTab === 'test-session' ? 'text-amber-300' : 'text-amber-700'}`} />
+          <span>Test Session &amp; Guess Papers</span>
         </button>
 
         <button
@@ -1641,6 +1657,26 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
         <BiseSargodhaNotes
           compact
           onNavigateToPaperMaker={onNavigateTab ? () => onNavigateTab('paper-maker') : undefined}
+        />
+      )}
+
+      {activeSubTab === 'test-session' && (
+        <PunjabTestSessionPortal
+          compact
+          onLaunchPaperMaker={(preset) => {
+            if (onLaunchPaperMaker) {
+              onLaunchPaperMaker(preset);
+            } else if (onNavigateTab) {
+              onNavigateTab('paper-maker');
+            }
+          }}
+          onNavigateTab={(tab) => {
+            if (tab === 'bise-notes') {
+              setActiveSubTab('notes');
+            } else if (onNavigateTab) {
+              onNavigateTab(tab);
+            }
+          }}
         />
       )}
 
