@@ -5,155 +5,299 @@
       "description": "Confidential AIOU student ledger entry with CMS credentials, tracking ID, challan, semester, fee ledger, admission status, result status, and remarks.",
       "type": "object",
       "properties": {
-        "srNo": {
-          "type": "integer",
-          "description": "Serial number of the student row in the ledger sheet."
-        },
-        "studentName": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 120,
-          "description": "Full name of the student."
-        },
-        "trackingId": {
-          "type": "string",
-          "maxLength": 60,
-          "description": "AIOU OAS or postal tracking ID."
-        },
-        "username": {
-          "type": "string",
-          "maxLength": 60,
-          "description": "AIOU CMS / LMS student username or registration number."
-        },
-        "password": {
-          "type": "string",
-          "maxLength": 60,
-          "description": "AIOU CMS / LMS portal password."
-        },
-        "programClass": {
-          "type": "string",
-          "maxLength": 60,
-          "description": "Academic program class such as Matric, F.A, B.A, BS, B.Ed, or Diploma."
-        },
-        "challanNo": {
-          "type": "string",
-          "maxLength": 60,
-          "description": "Fee voucher or bank challan number."
-        },
-        "courseCode": {
-          "type": "string",
-          "maxLength": 120,
-          "description": "Enrolled AIOU course codes."
-        },
-        "semesterTerm": {
-          "type": "string",
-          "enum": ["", "Spring", "Autumn"],
-          "maxLength": 20,
-          "description": "Semester term: Spring or Autumn."
-        },
-        "semesterNumber": {
-          "type": "string",
-          "enum": ["", "1st", "2nd", "3rd", "4th", "Additional"],
-          "maxLength": 20,
-          "description": "Semester sequence number: 1st, 2nd, 3rd, 4th, or Additional."
-        },
-        "feeAmount": {
-          "type": "number",
-          "description": "Total fee amount due in PKR."
-        },
-        "feePaid": {
-          "type": "number",
-          "description": "Total fee amount paid in PKR."
-        },
-        "admissionStatus": {
-          "type": "string",
-          "enum": ["", "Pending", "Applied", "Verified", "Confirmed", "Objection", "Cancelled"],
-          "maxLength": 30,
-          "description": "Current admission processing status."
-        },
-        "resultStatus": {
-          "type": "string",
-          "enum": ["", "Pass", "Fail", "Reappear"],
-          "maxLength": 20,
-          "description": "Current examination result status."
-        },
-        "remarks": {
-          "type": "string",
-          "maxLength": 300,
-          "description": "Owner notes and follow-up remarks."
-        },
-        "ownerUid": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128,
-          "pattern": "^[a-zA-Z0-9_\\-]+$",
-          "description": "Firebase UID of the owner."
-        },
-        "ownerEmail": {
-          "type": "string",
-          "format": "email",
-          "maxLength": 120,
-          "description": "Verified owner email address."
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Server creation timestamp."
-        },
-        "updatedAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Server last-updated timestamp."
-        }
+        "srNo": { "type": "integer", "description": "Serial number of the student row in the ledger sheet." },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120, "description": "Full name of the student." },
+        "trackingId": { "type": "string", "maxLength": 60, "description": "AIOU OAS or postal tracking ID." },
+        "username": { "type": "string", "maxLength": 60, "description": "AIOU CMS / LMS student username or registration number." },
+        "password": { "type": "string", "maxLength": 60, "description": "AIOU CMS / LMS portal password." },
+        "programClass": { "type": "string", "maxLength": 60, "description": "Academic program class such as Matric, F.A, B.A, BS, B.Ed, or Diploma." },
+        "challanNo": { "type": "string", "maxLength": 60, "description": "Fee voucher or bank challan number." },
+        "courseCode": { "type": "string", "maxLength": 120, "description": "Enrolled AIOU course codes." },
+        "semesterTerm": { "type": "string", "enum": ["", "Spring", "Autumn"], "maxLength": 20, "description": "Semester term: Spring or Autumn." },
+        "semesterNumber": { "type": "string", "enum": ["", "1st", "2nd", "3rd", "4th", "Additional"], "maxLength": 20, "description": "Semester sequence number: 1st, 2nd, 3rd, 4th, or Additional." },
+        "feeAmount": { "type": "number", "description": "Total fee amount due in PKR." },
+        "feePaid": { "type": "number", "description": "Total fee amount paid in PKR." },
+        "admissionStatus": { "type": "string", "enum": ["", "Pending", "Applied", "Verified", "Confirmed", "Objection", "Cancelled"], "maxLength": 30, "description": "Current admission processing status." },
+        "resultStatus": { "type": "string", "enum": ["", "Pass", "Fail", "Reappear"], "maxLength": 20, "description": "Current examination result status." },
+        "remarks": { "type": "string", "maxLength": 300, "description": "Owner notes and follow-up remarks." },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$", "description": "Firebase UID of the owner." },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 120, "description": "Verified owner email address." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server last-updated timestamp." }
       },
-      "required": [
-        "srNo",
-        "studentName",
-        "trackingId",
-        "username",
-        "password",
-        "programClass",
-        "challanNo",
-        "courseCode",
-        "semesterTerm",
-        "semesterNumber",
-        "feeAmount",
-        "feePaid",
-        "admissionStatus",
-        "resultStatus",
-        "remarks",
-        "ownerUid",
-        "ownerEmail",
-        "createdAt",
-        "updatedAt"
-      ]
+      "required": ["srNo", "studentName", "trackingId", "username", "password", "programClass", "challanNo", "courseCode", "semesterTerm", "semesterNumber", "feeAmount", "feePaid", "admissionStatus", "resultStatus", "remarks", "ownerUid", "ownerEmail", "createdAt", "updatedAt"]
     },
     "AdminUser": {
       "title": "AdminUser",
       "description": "Authorized portal owner account record.",
       "type": "object",
       "properties": {
-        "uid": {
-          "type": "string",
-          "maxLength": 128,
-          "pattern": "^[a-zA-Z0-9_\\-]+$"
-        },
-        "email": {
-          "type": "string",
-          "format": "email",
-          "maxLength": 120
-        },
-        "role": {
-          "type": "string",
-          "enum": ["owner"],
-          "maxLength": 20
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time"
-        }
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner"], "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["uid", "email", "role", "createdAt"]
+    },
+    "SchoolSettings": {
+      "title": "SchoolSettings",
+      "description": "Profile and configuration document for Educare Kids Grammar School System Notak.",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "campusAddress": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 120 },
+        "principalName": { "type": "string", "maxLength": 100 },
+        "academicSession": { "type": "string", "maxLength": 30 },
+        "feeDueDay": { "type": "integer" },
+        "motto": { "type": "string", "maxLength": 160 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolName", "campusAddress", "phone", "email", "principalName", "academicSession", "feeDueDay", "motto", "ownerUid", "ownerEmail", "createdAt", "updatedAt"]
+    },
+    "SchoolStudent": {
+      "title": "SchoolStudent",
+      "description": "Enrolled student record in Educare Kids Grammar School System Notak.",
+      "type": "object",
+      "properties": {
+        "admissionNo": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "rollNo": { "type": "string", "maxLength": 30 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "fatherName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "gender": { "type": "string", "enum": ["Male", "Female"], "maxLength": 10 },
+        "dob": { "type": "string", "maxLength": 20 },
+        "bForm": { "type": "string", "maxLength": 30 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "section": { "type": "string", "maxLength": 10 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 240 },
+        "monthlyFee": { "type": "number" },
+        "admissionFee": { "type": "number" },
+        "status": { "type": "string", "enum": ["Active", "On Leave", "Promoted", "Withdrawn"], "maxLength": 20 },
+        "admissionDate": { "type": "string", "maxLength": 20 },
+        "remarks": { "type": "string", "maxLength": 300 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["admissionNo", "rollNo", "fullName", "fatherName", "gender", "dob", "bForm", "className", "section", "phone", "address", "monthlyFee", "admissionFee", "status", "admissionDate", "remarks", "ownerUid", "ownerEmail", "createdAt", "updatedAt"]
+    },
+    "SchoolStaff": {
+      "title": "SchoolStaff",
+      "description": "Teacher or staff member record including salary and payroll tracking.",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "guardianName": { "type": "string", "maxLength": 120 },
+        "cnic": { "type": "string", "maxLength": 30 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "qualification": { "type": "string", "maxLength": 100 },
+        "designation": { "type": "string", "maxLength": 80 },
+        "assignedClass": { "type": "string", "maxLength": 40 },
+        "subjectSpecialty": { "type": "string", "maxLength": 100 },
+        "joiningDate": { "type": "string", "maxLength": 20 },
+        "monthlySalary": { "type": "number" },
+        "salaryPaidMonth": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["Active", "On Leave", "Resigned"], "maxLength": 20 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employeeId", "fullName", "guardianName", "cnic", "phone", "qualification", "designation", "assignedClass", "subjectSpecialty", "joiningDate", "monthlySalary", "salaryPaidMonth", "status", "ownerUid", "ownerEmail", "createdAt", "updatedAt"]
+    },
+    "SchoolAttendance": {
+      "title": "SchoolAttendance",
+      "description": "Daily attendance sheet for one class and section.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "section": { "type": "string", "maxLength": 10 },
+        "records": { "type": "object", "description": "Map of studentId to status code (P, A, L, T)." },
+        "presentCount": { "type": "integer" },
+        "absentCount": { "type": "integer" },
+        "leaveCount": { "type": "integer" },
+        "lateCount": { "type": "integer" },
+        "totalCount": { "type": "integer" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "className", "section", "records", "presentCount", "absentCount", "leaveCount", "lateCount", "totalCount", "ownerUid", "ownerEmail", "createdAt", "updatedAt"]
+    },
+    "SchoolFeeVoucher": {
+      "title": "SchoolFeeVoucher",
+      "description": "Student monthly fee voucher, challan, and payment status.",
+      "type": "object",
+      "properties": {
+        "challanNo": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "fatherName": { "type": "string", "maxLength": 120 },
+        "className": { "type": "string", "maxLength": 40 },
+        "section": { "type": "string", "maxLength": 10 },
+        "rollNo": { "type": "string", "maxLength": 30 },
+        "billingMonth": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "tuitionFee": { "type": "number" },
+        "extraFee": { "type": "number" },
+        "discount": { "type": "number" },
+        "lateFine": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "paidDate": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["Unpaid", "Partial", "Paid"], "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 240 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["challanNo", "studentId", "studentName", "fatherName", "className", "section", "rollNo", "billingMonth", "tuitionFee", "extraFee", "discount", "lateFine", "totalAmount", "paidAmount", "dueDate", "paidDate", "status", "notes", "ownerUid", "ownerEmail", "createdAt", "updatedAt"]
+    },
+    "SchoolExamResult": {
+      "title": "SchoolExamResult",
+      "description": "Student term examination marksheet and grade summary.",
+      "type": "object",
+      "properties": {
+        "term": { "type": "string", "enum": ["First Term", "Mid Term", "Final Term", "Monthly Test"], "maxLength": 30 },
+        "examYear": { "type": "string", "minLength": 4, "maxLength": 12 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "fatherName": { "type": "string", "maxLength": 120 },
+        "rollNo": { "type": "string", "maxLength": 30 },
+        "className": { "type": "string", "maxLength": 40 },
+        "section": { "type": "string", "maxLength": 10 },
+        "subjects": { "type": "array", "description": "Bounded list (max 12) of {name, total, obtained}." },
+        "totalMarks": { "type": "number" },
+        "obtainedMarks": { "type": "number" },
+        "percentage": { "type": "number" },
+        "grade": { "type": "string", "enum": ["A+", "A", "B", "C", "D", "F"], "maxLength": 4 },
+        "remarks": { "type": "string", "maxLength": 240 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["term", "examYear", "studentId", "studentName", "fatherName", "rollNo", "className", "section", "subjects", "totalMarks", "obtainedMarks", "percentage", "grade", "remarks", "ownerUid", "ownerEmail", "createdAt", "updatedAt"]
+    },
+    "SchoolNotice": {
+      "title": "SchoolNotice",
+      "description": "School notice board circular, event announcement, or class homework diary entry.",
+      "type": "object",
+      "properties": {
+        "entryType": { "type": "string", "enum": ["Notice", "Homework", "Event"], "maxLength": 20 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "body": { "type": "string", "maxLength": 1000 },
+        "className": { "type": "string", "maxLength": 40 },
+        "audience": { "type": "string", "enum": ["All", "Parents", "Teachers", "Students"], "maxLength": 20 },
+        "eventDate": { "type": "string", "maxLength": 20 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["entryType", "title", "body", "className", "audience", "eventDate", "ownerUid", "ownerEmail", "createdAt", "updatedAt"]
+    },
+    "SchoolTimetable": {
+      "title": "SchoolTimetable",
+      "description": "Weekly timetable document for one class, section, and day.",
+      "type": "object",
+      "properties": {
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "section": { "type": "string", "maxLength": 10 },
+        "dayOfWeek": { "type": "string", "enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "maxLength": 15 },
+        "periods": { "type": "array", "description": "Bounded list (max 10) of {periodNo, time, subject, teacherName}." },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["className", "section", "dayOfWeek", "periods", "ownerUid", "ownerEmail", "createdAt", "updatedAt"]
+    },
+    "SchoolAdmission": {
+      "title": "SchoolAdmission",
+      "description": "Online admission application matching the official Educare Kids Grammar School Notak Admission Form.",
+      "type": "object",
+      "properties": {
+        "referenceNo": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "appliedDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "classApplied": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "session": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "gender": { "type": "string", "enum": ["Male", "Female"], "maxLength": 10 },
+        "dob": { "type": "string", "maxLength": 20 },
+        "bForm": { "type": "string", "maxLength": 30 },
+        "religion": { "type": "string", "maxLength": 40 },
+        "nationality": { "type": "string", "maxLength": 40 },
+        "previousSchool": { "type": "string", "maxLength": 140 },
+        "lastClassPassed": { "type": "string", "maxLength": 40 },
+        "fatherName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "fatherCnic": { "type": "string", "maxLength": 30 },
+        "motherName": { "type": "string", "maxLength": 120 },
+        "motherCnic": { "type": "string", "maxLength": 30 },
+        "occupation": { "type": "string", "maxLength": 80 },
+        "mobileNo": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "emergencyName": { "type": "string", "maxLength": 100 },
+        "emergencyContact": { "type": "string", "maxLength": 30 },
+        "permanentAddress": { "type": "string", "minLength": 3, "maxLength": 260 },
+        "city": { "type": "string", "maxLength": 60 },
+        "district": { "type": "string", "maxLength": 60 },
+        "documentsSubmitted": { "type": "array", "description": "Bounded list (max 6) of submitted document labels." },
+        "otherDocument": { "type": "string", "maxLength": 120 },
+        "declarationAccepted": { "type": "boolean" },
+        "parentSignature": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "studentSignature": { "type": "string", "maxLength": 120 },
+        "source": { "type": "string", "enum": ["Online Form", "Google Form"], "maxLength": 20 },
+        "externalResponseId": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Not Approved"], "maxLength": 20 },
+        "admissionNo": { "type": "string", "maxLength": 40 },
+        "assignedSection": { "type": "string", "maxLength": 10 },
+        "feeChallanNo": { "type": "string", "maxLength": 40 },
+        "officeRemarks": { "type": "string", "maxLength": 300 },
+        "enrolledStudentId": { "type": "string", "maxLength": 128 },
+        "approvedDate": { "type": "string", "maxLength": 20 },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceNo", "appliedDate", "classApplied", "session",
+        "studentName", "gender", "dob", "bForm", "religion", "nationality", "previousSchool", "lastClassPassed",
+        "fatherName", "fatherCnic", "motherName", "motherCnic", "occupation", "mobileNo", "emergencyName", "emergencyContact",
+        "permanentAddress", "city", "district", "documentsSubmitted", "otherDocument",
+        "declarationAccepted", "parentSignature", "studentSignature",
+        "source", "externalResponseId", "status", "admissionNo", "assignedSection",
+        "feeChallanNo", "officeRemarks", "enrolledStudentId", "approvedDate",
+        "ownerEmail", "createdAt", "updatedAt"
+      ]
+    },
+    "SchoolGoogleForm": {
+      "title": "SchoolGoogleForm",
+      "description": "Metadata for a linked Google Form created or connected for school admissions.",
+      "type": "object",
+      "properties": {
+        "formId": { "type": "string", "minLength": 4, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "responderUri": { "type": "string", "maxLength": 300 },
+        "editUri": { "type": "string", "maxLength": 300 },
+        "academicSession": { "type": "string", "maxLength": 20 },
+        "lastSyncedAt": { "type": "string", "maxLength": 40 },
+        "responseCount": { "type": "integer" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["formId", "title", "responderUri", "editUri", "academicSession", "lastSyncedAt", "responseCount", "ownerUid", "ownerEmail", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -164,6 +308,46 @@
     "/admins/{uid}": {
       "schema": { "$ref": "#/entities/AdminUser" },
       "description": "Owner role verification documents."
+    },
+    "/school_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SchoolSettings" },
+      "description": "School profile and academic session settings for Educare Kids Grammar School System Notak."
+    },
+    "/school_students/{studentId}": {
+      "schema": { "$ref": "#/entities/SchoolStudent" },
+      "description": "Student admission registry for Educare Kids Grammar School System Notak."
+    },
+    "/school_staff/{staffId}": {
+      "schema": { "$ref": "#/entities/SchoolStaff" },
+      "description": "Teachers and staff directory and payroll tracking."
+    },
+    "/school_attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/SchoolAttendance" },
+      "description": "Daily class-wise attendance records."
+    },
+    "/school_fees/{feeId}": {
+      "schema": { "$ref": "#/entities/SchoolFeeVoucher" },
+      "description": "Monthly fee vouchers, challans, and payment ledger."
+    },
+    "/school_exams/{examId}": {
+      "schema": { "$ref": "#/entities/SchoolExamResult" },
+      "description": "Student exam marksheets and grades."
+    },
+    "/school_notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/SchoolNotice" },
+      "description": "Notices, circulars, events, and daily homework diary."
+    },
+    "/school_timetables/{timetableId}": {
+      "schema": { "$ref": "#/entities/SchoolTimetable" },
+      "description": "Class-wise weekly period timetable documents."
+    },
+    "/school_admissions/{admissionId}": {
+      "schema": { "$ref": "#/entities/SchoolAdmission" },
+      "description": "Submitted online and Google Form admission applications (public create-only pending, owner-only read/review/approve)."
+    },
+    "/school_google_forms/{formDocId}": {
+      "schema": { "$ref": "#/entities/SchoolGoogleForm" },
+      "description": "Owner-only linked Google Forms metadata for school admission collection."
     }
   }
 }

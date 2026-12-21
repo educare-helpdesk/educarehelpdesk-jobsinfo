@@ -22,6 +22,8 @@ import { StudentsSheetPortal } from './components/StudentsSheetPortal';
 import { PunjabPaperMaker, PaperMakerLaunchPreset } from './components/PunjabPaperMaker';
 import { BiseSargodhaNotes } from './components/BiseSargodhaNotes';
 import { PunjabTestSessionPortal } from './components/PunjabTestSessionPortal';
+import { SchoolManagementPortal } from './components/SchoolManagementPortal';
+import { OnlineAdmissionForm } from './components/school/OnlineAdmissionForm';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { InquiryModal } from './components/InquiryModal';
@@ -296,6 +298,23 @@ export default function App() {
         {activeTab === 'student-sheet' && (
           <ErrorBoundary>
             <StudentsSheetPortal />
+          </ErrorBoundary>
+        )}
+
+        {activeTab === 'school-system' && (
+          <ErrorBoundary>
+            <SchoolManagementPortal
+              onOpenOnlineAdmission={() => {
+                setActiveTab('school-admission-form');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          </ErrorBoundary>
+        )}
+
+        {activeTab === 'school-admission-form' && (
+          <ErrorBoundary>
+            <OnlineAdmissionForm />
           </ErrorBoundary>
         )}
       </main>

@@ -44,48 +44,46 @@ service cloud.firestore {
       );
     }
 
+    function hasValidOwnerFields(data) {
+      return data.ownerUid is string &&
+        data.ownerUid.size() >= 1 &&
+        data.ownerUid.size() <= 128 &&
+        data.ownerUid.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.ownerUid == request.auth.uid &&
+        data.ownerEmail is string &&
+        data.ownerEmail.size() >= 3 &&
+        data.ownerEmail.size() <= 120 &&
+        data.ownerEmail == 'knusrat28@gmail.com' &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isImmutableOwnerMeta() {
+      return incoming().createdAt == existing().createdAt &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().ownerEmail == existing().ownerEmail &&
+        incoming().updatedAt == request.time;
+    }
+
+    function isOwnerListAllowed() {
+      return isBootstrappedOwner() &&
+        existing().ownerUid == request.auth.uid &&
+        existing().ownerEmail == 'knusrat28@gmail.com';
+    }
+
+    // --- Existing AIOU Student Ledger Validation ---
     function isValidStudentRecord(data) {
       return data.keys().hasAll([
-        'srNo',
-        'studentName',
-        'trackingId',
-        'username',
-        'password',
-        'programClass',
-        'challanNo',
-        'courseCode',
-        'semesterTerm',
-        'semesterNumber',
-        'feeAmount',
-        'feePaid',
-        'admissionStatus',
-        'resultStatus',
-        'remarks',
-        'ownerUid',
-        'ownerEmail',
-        'createdAt',
-        'updatedAt'
+        'srNo', 'studentName', 'trackingId', 'username', 'password',
+        'programClass', 'challanNo', 'courseCode', 'semesterTerm',
+        'semesterNumber', 'feeAmount', 'feePaid', 'admissionStatus',
+        'resultStatus', 'remarks', 'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
       ]) &&
       data.keys().hasOnly([
-        'srNo',
-        'studentName',
-        'trackingId',
-        'username',
-        'password',
-        'programClass',
-        'challanNo',
-        'courseCode',
-        'semesterTerm',
-        'semesterNumber',
-        'feeAmount',
-        'feePaid',
-        'admissionStatus',
-        'resultStatus',
-        'remarks',
-        'ownerUid',
-        'ownerEmail',
-        'createdAt',
-        'updatedAt'
+        'srNo', 'studentName', 'trackingId', 'username', 'password',
+        'programClass', 'challanNo', 'courseCode', 'semesterTerm',
+        'semesterNumber', 'feeAmount', 'feePaid', 'admissionStatus',
+        'resultStatus', 'remarks', 'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
       ]) &&
       data.srNo is number && data.srNo >= 1 && data.srNo <= 9999 &&
       data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120 &&
@@ -106,12 +104,303 @@ service cloud.firestore {
       data.resultStatus is string && data.resultStatus.size() <= 20 &&
       data.resultStatus in ['', 'Pass', 'Fail', 'Reappear'] &&
       data.remarks is string && data.remarks.size() <= 300 &&
-      data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
-      data.ownerUid == request.auth.uid &&
-      data.ownerEmail is string && data.ownerEmail.size() >= 3 && data.ownerEmail.size() <= 120 &&
-      data.ownerEmail == 'knusrat28@gmail.com' &&
+      hasValidOwnerFields(data);
+    }
+
+    // --- School Management Validation Blueprints ---
+    function isValidSchoolSettings(data) {
+      return data.keys().hasAll([
+        'schoolName', 'campusAddress', 'phone', 'email', 'principalName',
+        'academicSession', 'feeDueDay', 'motto', 'ownerUid', 'ownerEmail',
+        'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'schoolName', 'campusAddress', 'phone', 'email', 'principalName',
+        'academicSession', 'feeDueDay', 'motto', 'ownerUid', 'ownerEmail',
+        'createdAt', 'updatedAt'
+      ]) &&
+      data.schoolName is string && data.schoolName.size() >= 2 && data.schoolName.size() <= 120 &&
+      data.campusAddress is string && data.campusAddress.size() <= 200 &&
+      data.phone is string && data.phone.size() <= 40 &&
+      data.email is string && data.email.size() <= 120 &&
+      data.principalName is string && data.principalName.size() <= 100 &&
+      data.academicSession is string && data.academicSession.size() <= 30 &&
+      data.feeDueDay is number && data.feeDueDay >= 1 && data.feeDueDay <= 28 &&
+      data.motto is string && data.motto.size() <= 160 &&
+      hasValidOwnerFields(data);
+    }
+
+    function isValidSchoolStudent(data) {
+      return data.keys().hasAll([
+        'admissionNo', 'rollNo', 'fullName', 'fatherName', 'gender', 'dob',
+        'bForm', 'className', 'section', 'phone', 'address', 'monthlyFee',
+        'admissionFee', 'status', 'admissionDate', 'remarks',
+        'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'admissionNo', 'rollNo', 'fullName', 'fatherName', 'gender', 'dob',
+        'bForm', 'className', 'section', 'phone', 'address', 'monthlyFee',
+        'admissionFee', 'status', 'admissionDate', 'remarks',
+        'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.admissionNo is string && data.admissionNo.size() >= 1 && data.admissionNo.size() <= 40 &&
+      data.rollNo is string && data.rollNo.size() <= 30 &&
+      data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120 &&
+      data.fatherName is string && data.fatherName.size() >= 1 && data.fatherName.size() <= 120 &&
+      data.gender is string && data.gender.size() <= 10 && data.gender in ['Male', 'Female'] &&
+      data.dob is string && data.dob.size() <= 20 &&
+      data.bForm is string && data.bForm.size() <= 30 &&
+      data.className is string && data.className.size() >= 1 && data.className.size() <= 40 &&
+      data.section is string && data.section.size() <= 10 &&
+      data.phone is string && data.phone.size() <= 30 &&
+      data.address is string && data.address.size() <= 240 &&
+      data.monthlyFee is number && data.monthlyFee >= 0 && data.monthlyFee <= 10000000 &&
+      data.admissionFee is number && data.admissionFee >= 0 && data.admissionFee <= 10000000 &&
+      data.status is string && data.status.size() <= 20 &&
+      data.status in ['Active', 'On Leave', 'Promoted', 'Withdrawn'] &&
+      data.admissionDate is string && data.admissionDate.size() <= 20 &&
+      data.remarks is string && data.remarks.size() <= 300 &&
+      hasValidOwnerFields(data);
+    }
+
+    function isValidSchoolStaff(data) {
+      return data.keys().hasAll([
+        'employeeId', 'fullName', 'guardianName', 'cnic', 'phone',
+        'qualification', 'designation', 'assignedClass', 'subjectSpecialty',
+        'joiningDate', 'monthlySalary', 'salaryPaidMonth', 'status',
+        'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'employeeId', 'fullName', 'guardianName', 'cnic', 'phone',
+        'qualification', 'designation', 'assignedClass', 'subjectSpecialty',
+        'joiningDate', 'monthlySalary', 'salaryPaidMonth', 'status',
+        'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.employeeId is string && data.employeeId.size() >= 1 && data.employeeId.size() <= 40 &&
+      data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120 &&
+      data.guardianName is string && data.guardianName.size() <= 120 &&
+      data.cnic is string && data.cnic.size() <= 30 &&
+      data.phone is string && data.phone.size() <= 30 &&
+      data.qualification is string && data.qualification.size() <= 100 &&
+      data.designation is string && data.designation.size() <= 80 &&
+      data.assignedClass is string && data.assignedClass.size() <= 40 &&
+      data.subjectSpecialty is string && data.subjectSpecialty.size() <= 100 &&
+      data.joiningDate is string && data.joiningDate.size() <= 20 &&
+      data.monthlySalary is number && data.monthlySalary >= 0 && data.monthlySalary <= 10000000 &&
+      data.salaryPaidMonth is string && data.salaryPaidMonth.size() <= 20 &&
+      data.status is string && data.status.size() <= 20 &&
+      data.status in ['Active', 'On Leave', 'Resigned'] &&
+      hasValidOwnerFields(data);
+    }
+
+    function isValidSchoolAttendance(data) {
+      return data.keys().hasAll([
+        'date', 'className', 'section', 'records',
+        'presentCount', 'absentCount', 'leaveCount', 'lateCount', 'totalCount',
+        'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'date', 'className', 'section', 'records',
+        'presentCount', 'absentCount', 'leaveCount', 'lateCount', 'totalCount',
+        'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.date is string && data.date.size() >= 8 && data.date.size() <= 20 &&
+      data.className is string && data.className.size() >= 1 && data.className.size() <= 40 &&
+      data.section is string && data.section.size() <= 10 &&
+      data.records is map && data.records.size() <= 100 &&
+      data.presentCount is number && data.presentCount >= 0 && data.presentCount <= 100 &&
+      data.absentCount is number && data.absentCount >= 0 && data.absentCount <= 100 &&
+      data.leaveCount is number && data.leaveCount >= 0 && data.leaveCount <= 100 &&
+      data.lateCount is number && data.lateCount >= 0 && data.lateCount <= 100 &&
+      data.totalCount is number && data.totalCount >= 0 && data.totalCount <= 100 &&
+      hasValidOwnerFields(data);
+    }
+
+    function isValidSchoolFeeVoucher(data) {
+      return data.keys().hasAll([
+        'challanNo', 'studentId', 'studentName', 'fatherName', 'className',
+        'section', 'rollNo', 'billingMonth', 'tuitionFee', 'extraFee',
+        'discount', 'lateFine', 'totalAmount', 'paidAmount', 'dueDate',
+        'paidDate', 'status', 'notes', 'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'challanNo', 'studentId', 'studentName', 'fatherName', 'className',
+        'section', 'rollNo', 'billingMonth', 'tuitionFee', 'extraFee',
+        'discount', 'lateFine', 'totalAmount', 'paidAmount', 'dueDate',
+        'paidDate', 'status', 'notes', 'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.challanNo is string && data.challanNo.size() >= 1 && data.challanNo.size() <= 40 &&
+      isValidId(data.studentId) &&
+      data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120 &&
+      data.fatherName is string && data.fatherName.size() <= 120 &&
+      data.className is string && data.className.size() <= 40 &&
+      data.section is string && data.section.size() <= 10 &&
+      data.rollNo is string && data.rollNo.size() <= 30 &&
+      data.billingMonth is string && data.billingMonth.size() >= 4 && data.billingMonth.size() <= 20 &&
+      data.tuitionFee is number && data.tuitionFee >= 0 && data.tuitionFee <= 10000000 &&
+      data.extraFee is number && data.extraFee >= 0 && data.extraFee <= 10000000 &&
+      data.discount is number && data.discount >= 0 && data.discount <= 10000000 &&
+      data.lateFine is number && data.lateFine >= 0 && data.lateFine <= 10000000 &&
+      data.totalAmount is number && data.totalAmount >= 0 && data.totalAmount <= 10000000 &&
+      data.paidAmount is number && data.paidAmount >= 0 && data.paidAmount <= 10000000 &&
+      data.dueDate is string && data.dueDate.size() <= 20 &&
+      data.paidDate is string && data.paidDate.size() <= 20 &&
+      data.status is string && data.status.size() <= 20 && data.status in ['Unpaid', 'Partial', 'Paid'] &&
+      data.notes is string && data.notes.size() <= 240 &&
+      hasValidOwnerFields(data);
+    }
+
+    function isValidSchoolExamResult(data) {
+      return data.keys().hasAll([
+        'term', 'examYear', 'studentId', 'studentName', 'fatherName',
+        'rollNo', 'className', 'section', 'subjects',
+        'totalMarks', 'obtainedMarks', 'percentage', 'grade', 'remarks',
+        'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'term', 'examYear', 'studentId', 'studentName', 'fatherName',
+        'rollNo', 'className', 'section', 'subjects',
+        'totalMarks', 'obtainedMarks', 'percentage', 'grade', 'remarks',
+        'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.term is string && data.term.size() <= 30 &&
+      data.term in ['First Term', 'Mid Term', 'Final Term', 'Monthly Test'] &&
+      data.examYear is string && data.examYear.size() >= 4 && data.examYear.size() <= 12 &&
+      isValidId(data.studentId) &&
+      data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120 &&
+      data.fatherName is string && data.fatherName.size() <= 120 &&
+      data.rollNo is string && data.rollNo.size() <= 30 &&
+      data.className is string && data.className.size() <= 40 &&
+      data.section is string && data.section.size() <= 10 &&
+      data.subjects is list && data.subjects.size() <= 12 &&
+      (data.subjects.size() == 0 || data.subjects[0] is map) &&
+      data.totalMarks is number && data.totalMarks >= 0 && data.totalMarks <= 5000 &&
+      data.obtainedMarks is number && data.obtainedMarks >= 0 && data.obtainedMarks <= 5000 &&
+      data.percentage is number && data.percentage >= 0 && data.percentage <= 100 &&
+      data.grade is string && data.grade.size() <= 4 && data.grade in ['A+', 'A', 'B', 'C', 'D', 'F'] &&
+      data.remarks is string && data.remarks.size() <= 240 &&
+      hasValidOwnerFields(data);
+    }
+
+    function isValidSchoolNotice(data) {
+      return data.keys().hasAll([
+        'entryType', 'title', 'body', 'className', 'audience', 'eventDate',
+        'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'entryType', 'title', 'body', 'className', 'audience', 'eventDate',
+        'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.entryType is string && data.entryType.size() <= 20 &&
+      data.entryType in ['Notice', 'Homework', 'Event'] &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+      data.body is string && data.body.size() <= 1000 &&
+      data.className is string && data.className.size() <= 40 &&
+      data.audience is string && data.audience.size() <= 20 &&
+      data.audience in ['All', 'Parents', 'Teachers', 'Students'] &&
+      data.eventDate is string && data.eventDate.size() <= 20 &&
+      hasValidOwnerFields(data);
+    }
+
+    function isValidSchoolTimetable(data) {
+      return data.keys().hasAll([
+        'className', 'section', 'dayOfWeek', 'periods',
+        'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'className', 'section', 'dayOfWeek', 'periods',
+        'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.className is string && data.className.size() >= 1 && data.className.size() <= 40 &&
+      data.section is string && data.section.size() <= 10 &&
+      data.dayOfWeek is string && data.dayOfWeek.size() <= 15 &&
+      data.dayOfWeek in ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] &&
+      data.periods is list && data.periods.size() <= 10 &&
+      (data.periods.size() == 0 || data.periods[0] is map) &&
+      hasValidOwnerFields(data);
+    }
+
+    function isValidSchoolAdmission(data) {
+      return data.keys().hasAll([
+        'referenceNo', 'appliedDate', 'classApplied', 'session',
+        'studentName', 'gender', 'dob', 'bForm', 'religion', 'nationality', 'previousSchool', 'lastClassPassed',
+        'fatherName', 'fatherCnic', 'motherName', 'motherCnic', 'occupation', 'mobileNo', 'emergencyName', 'emergencyContact',
+        'permanentAddress', 'city', 'district', 'documentsSubmitted', 'otherDocument',
+        'declarationAccepted', 'parentSignature', 'studentSignature',
+        'source', 'externalResponseId', 'status', 'admissionNo', 'assignedSection',
+        'feeChallanNo', 'officeRemarks', 'enrolledStudentId', 'approvedDate',
+        'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'referenceNo', 'appliedDate', 'classApplied', 'session',
+        'studentName', 'gender', 'dob', 'bForm', 'religion', 'nationality', 'previousSchool', 'lastClassPassed',
+        'fatherName', 'fatherCnic', 'motherName', 'motherCnic', 'occupation', 'mobileNo', 'emergencyName', 'emergencyContact',
+        'permanentAddress', 'city', 'district', 'documentsSubmitted', 'otherDocument',
+        'declarationAccepted', 'parentSignature', 'studentSignature',
+        'source', 'externalResponseId', 'status', 'admissionNo', 'assignedSection',
+        'feeChallanNo', 'officeRemarks', 'enrolledStudentId', 'approvedDate',
+        'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.referenceNo is string && data.referenceNo.size() >= 4 && data.referenceNo.size() <= 40 &&
+      data.appliedDate is string && data.appliedDate.size() >= 8 && data.appliedDate.size() <= 20 &&
+      data.classApplied is string && data.classApplied.size() >= 1 && data.classApplied.size() <= 40 &&
+      data.session is string && data.session.size() >= 4 && data.session.size() <= 20 &&
+      data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120 &&
+      data.gender is string && data.gender.size() <= 10 && data.gender in ['Male', 'Female'] &&
+      data.dob is string && data.dob.size() <= 20 &&
+      data.bForm is string && data.bForm.size() <= 30 &&
+      data.religion is string && data.religion.size() <= 40 &&
+      data.nationality is string && data.nationality.size() <= 40 &&
+      data.previousSchool is string && data.previousSchool.size() <= 140 &&
+      data.lastClassPassed is string && data.lastClassPassed.size() <= 40 &&
+      data.fatherName is string && data.fatherName.size() >= 1 && data.fatherName.size() <= 120 &&
+      data.fatherCnic is string && data.fatherCnic.size() <= 30 &&
+      data.motherName is string && data.motherName.size() <= 120 &&
+      data.motherCnic is string && data.motherCnic.size() <= 30 &&
+      data.occupation is string && data.occupation.size() <= 80 &&
+      data.mobileNo is string && data.mobileNo.size() >= 7 && data.mobileNo.size() <= 30 &&
+      data.emergencyName is string && data.emergencyName.size() <= 100 &&
+      data.emergencyContact is string && data.emergencyContact.size() <= 30 &&
+      data.permanentAddress is string && data.permanentAddress.size() >= 3 && data.permanentAddress.size() <= 260 &&
+      data.city is string && data.city.size() <= 60 &&
+      data.district is string && data.district.size() <= 60 &&
+      data.documentsSubmitted is list && data.documentsSubmitted.size() <= 6 &&
+      (data.documentsSubmitted.size() == 0 || data.documentsSubmitted[0] is string) &&
+      data.otherDocument is string && data.otherDocument.size() <= 120 &&
+      data.declarationAccepted is bool && data.declarationAccepted == true &&
+      data.parentSignature is string && data.parentSignature.size() >= 1 && data.parentSignature.size() <= 120 &&
+      data.studentSignature is string && data.studentSignature.size() <= 120 &&
+      data.source is string && data.source.size() <= 20 && data.source in ['Online Form', 'Google Form'] &&
+      data.externalResponseId is string && data.externalResponseId.size() <= 120 &&
+      data.status is string && data.status.size() <= 20 && data.status in ['Pending', 'Approved', 'Not Approved'] &&
+      data.admissionNo is string && data.admissionNo.size() <= 40 &&
+      data.assignedSection is string && data.assignedSection.size() <= 10 &&
+      data.feeChallanNo is string && data.feeChallanNo.size() <= 40 &&
+      data.officeRemarks is string && data.officeRemarks.size() <= 300 &&
+      data.enrolledStudentId is string && data.enrolledStudentId.size() <= 128 &&
+      data.approvedDate is string && data.approvedDate.size() <= 20 &&
+      data.ownerEmail is string && data.ownerEmail == 'knusrat28@gmail.com' &&
       data.createdAt is timestamp &&
       data.updatedAt is timestamp;
+    }
+
+    function isValidSchoolGoogleForm(data) {
+      return data.keys().hasAll([
+        'formId', 'title', 'responderUri', 'editUri', 'academicSession',
+        'lastSyncedAt', 'responseCount', 'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'formId', 'title', 'responderUri', 'editUri', 'academicSession',
+        'lastSyncedAt', 'responseCount', 'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
+      ]) &&
+      data.formId is string && data.formId.size() >= 4 && data.formId.size() <= 128 &&
+      data.title is string && data.title.size() >= 2 && data.title.size() <= 180 &&
+      data.responderUri is string && data.responderUri.size() <= 300 &&
+      data.editUri is string && data.editUri.size() <= 300 &&
+      data.academicSession is string && data.academicSession.size() <= 20 &&
+      data.lastSyncedAt is string && data.lastSyncedAt.size() <= 40 &&
+      data.responseCount is number && data.responseCount >= 0 && data.responseCount <= 100000 &&
+      hasValidOwnerFields(data);
     }
 
     // 4. Owner Role Documents (strictly bootstrapped email only)
@@ -130,10 +419,10 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // 5. Private Owner-Only Student Ledger Collection (no get()/exists() in allow list)
+    // 5. Private Owner-Only AIOU Student Ledger Collection
     match /student_records/{recordId} {
       allow get: if isOwner() && isValidId(recordId) && existing().ownerEmail == 'knusrat28@gmail.com';
-      allow list: if isBootstrappedOwner() && existing().ownerUid == request.auth.uid && existing().ownerEmail == 'knusrat28@gmail.com';
+      allow list: if isOwnerListAllowed();
       allow create: if isOwner() &&
         isValidId(recordId) &&
         isValidStudentRecord(incoming()) &&
@@ -142,29 +431,240 @@ service cloud.firestore {
       allow update: if isOwner() &&
         isValidId(recordId) &&
         isValidStudentRecord(incoming()) &&
-        incoming().createdAt == existing().createdAt &&
-        incoming().ownerUid == existing().ownerUid &&
-        incoming().ownerEmail == existing().ownerEmail &&
-        incoming().updatedAt == request.time &&
+        isImmutableOwnerMeta() &&
         incoming().diff(existing()).affectedKeys().hasOnly([
-          'srNo',
-          'studentName',
-          'trackingId',
-          'username',
-          'password',
-          'programClass',
-          'challanNo',
-          'courseCode',
-          'semesterTerm',
-          'semesterNumber',
-          'feeAmount',
-          'feePaid',
-          'admissionStatus',
-          'resultStatus',
-          'remarks',
-          'updatedAt'
+          'srNo', 'studentName', 'trackingId', 'username', 'password',
+          'programClass', 'challanNo', 'courseCode', 'semesterTerm',
+          'semesterNumber', 'feeAmount', 'feePaid', 'admissionStatus',
+          'resultStatus', 'remarks', 'updatedAt'
         ]);
       allow delete: if isOwner() && isValidId(recordId) && existing().ownerEmail == 'knusrat28@gmail.com';
+    }
+
+    // 6. Educare Kids Grammar School System Notak — Settings
+    match /school_settings/{settingId} {
+      allow get: if isOwner() && isValidId(settingId) && existing().ownerEmail == 'knusrat28@gmail.com';
+      allow list: if isOwnerListAllowed();
+      allow create: if isOwner() &&
+        isValidId(settingId) &&
+        isValidSchoolSettings(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isOwner() &&
+        isValidId(settingId) &&
+        isValidSchoolSettings(incoming()) &&
+        isImmutableOwnerMeta() &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'schoolName', 'campusAddress', 'phone', 'email', 'principalName',
+          'academicSession', 'feeDueDay', 'motto', 'updatedAt'
+        ]);
+      allow delete: if isOwner() && isValidId(settingId) && existing().ownerEmail == 'knusrat28@gmail.com';
+    }
+
+    // 7. School Students Registry
+    match /school_students/{studentId} {
+      allow get: if isOwner() && isValidId(studentId) && existing().ownerEmail == 'knusrat28@gmail.com';
+      allow list: if isOwnerListAllowed();
+      allow create: if isOwner() &&
+        isValidId(studentId) &&
+        isValidSchoolStudent(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isOwner() &&
+        isValidId(studentId) &&
+        isValidSchoolStudent(incoming()) &&
+        isImmutableOwnerMeta() &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'admissionNo', 'rollNo', 'fullName', 'fatherName', 'gender', 'dob',
+          'bForm', 'className', 'section', 'phone', 'address', 'monthlyFee',
+          'admissionFee', 'status', 'admissionDate', 'remarks', 'updatedAt'
+        ]);
+      allow delete: if isOwner() && isValidId(studentId) && existing().ownerEmail == 'knusrat28@gmail.com';
+    }
+
+    // 8. School Staff & Payroll
+    match /school_staff/{staffId} {
+      allow get: if isOwner() && isValidId(staffId) && existing().ownerEmail == 'knusrat28@gmail.com';
+      allow list: if isOwnerListAllowed();
+      allow create: if isOwner() &&
+        isValidId(staffId) &&
+        isValidSchoolStaff(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isOwner() &&
+        isValidId(staffId) &&
+        isValidSchoolStaff(incoming()) &&
+        isImmutableOwnerMeta() &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'employeeId', 'fullName', 'guardianName', 'cnic', 'phone',
+          'qualification', 'designation', 'assignedClass', 'subjectSpecialty',
+          'joiningDate', 'monthlySalary', 'salaryPaidMonth', 'status', 'updatedAt'
+        ]);
+      allow delete: if isOwner() && isValidId(staffId) && existing().ownerEmail == 'knusrat28@gmail.com';
+    }
+
+    // 9. Daily Class Attendance
+    match /school_attendance/{attendanceId} {
+      allow get: if isOwner() && isValidId(attendanceId) && existing().ownerEmail == 'knusrat28@gmail.com';
+      allow list: if isOwnerListAllowed();
+      allow create: if isOwner() &&
+        isValidId(attendanceId) &&
+        isValidSchoolAttendance(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isOwner() &&
+        isValidId(attendanceId) &&
+        isValidSchoolAttendance(incoming()) &&
+        isImmutableOwnerMeta() &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'date', 'className', 'section', 'records',
+          'presentCount', 'absentCount', 'leaveCount', 'lateCount', 'totalCount', 'updatedAt'
+        ]);
+      allow delete: if isOwner() && isValidId(attendanceId) && existing().ownerEmail == 'knusrat28@gmail.com';
+    }
+
+    // 10. Monthly Fee Vouchers & Dues Ledger
+    match /school_fees/{feeId} {
+      allow get: if isOwner() && isValidId(feeId) && existing().ownerEmail == 'knusrat28@gmail.com';
+      allow list: if isOwnerListAllowed();
+      allow create: if isOwner() &&
+        isValidId(feeId) &&
+        isValidSchoolFeeVoucher(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/school_students/$(incoming().studentId));
+      allow update: if isOwner() &&
+        isValidId(feeId) &&
+        isValidSchoolFeeVoucher(incoming()) &&
+        isImmutableOwnerMeta() &&
+        incoming().studentId == existing().studentId &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'challanNo', 'studentName', 'fatherName', 'className',
+          'section', 'rollNo', 'billingMonth', 'tuitionFee', 'extraFee',
+          'discount', 'lateFine', 'totalAmount', 'paidAmount', 'dueDate',
+          'paidDate', 'status', 'notes', 'updatedAt'
+        ]);
+      allow delete: if isOwner() && isValidId(feeId) && existing().ownerEmail == 'knusrat28@gmail.com';
+    }
+
+    // 11. Term Exams & Marksheets
+    match /school_exams/{examId} {
+      allow get: if isOwner() && isValidId(examId) && existing().ownerEmail == 'knusrat28@gmail.com';
+      allow list: if isOwnerListAllowed();
+      allow create: if isOwner() &&
+        isValidId(examId) &&
+        isValidSchoolExamResult(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/school_students/$(incoming().studentId));
+      allow update: if isOwner() &&
+        isValidId(examId) &&
+        isValidSchoolExamResult(incoming()) &&
+        isImmutableOwnerMeta() &&
+        incoming().studentId == existing().studentId &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'term', 'examYear', 'studentName', 'fatherName',
+          'rollNo', 'className', 'section', 'subjects',
+          'totalMarks', 'obtainedMarks', 'percentage', 'grade', 'remarks', 'updatedAt'
+        ]);
+      allow delete: if isOwner() && isValidId(examId) && existing().ownerEmail == 'knusrat28@gmail.com';
+    }
+
+    // 12. School Notices, Events & Homework Diary
+    match /school_notices/{noticeId} {
+      allow get: if isOwner() && isValidId(noticeId) && existing().ownerEmail == 'knusrat28@gmail.com';
+      allow list: if isOwnerListAllowed();
+      allow create: if isOwner() &&
+        isValidId(noticeId) &&
+        isValidSchoolNotice(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isOwner() &&
+        isValidId(noticeId) &&
+        isValidSchoolNotice(incoming()) &&
+        isImmutableOwnerMeta() &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'entryType', 'title', 'body', 'className', 'audience', 'eventDate', 'updatedAt'
+        ]);
+      allow delete: if isOwner() && isValidId(noticeId) && existing().ownerEmail == 'knusrat28@gmail.com';
+    }
+
+    // 13. Weekly Class Timetables
+    match /school_timetables/{timetableId} {
+      allow get: if isOwner() && isValidId(timetableId) && existing().ownerEmail == 'knusrat28@gmail.com';
+      allow list: if isOwnerListAllowed();
+      allow create: if isOwner() &&
+        isValidId(timetableId) &&
+        isValidSchoolTimetable(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isOwner() &&
+        isValidId(timetableId) &&
+        isValidSchoolTimetable(incoming()) &&
+        isImmutableOwnerMeta() &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'className', 'section', 'dayOfWeek', 'periods', 'updatedAt'
+        ]);
+      allow delete: if isOwner() && isValidId(timetableId) && existing().ownerEmail == 'knusrat28@gmail.com';
+    }
+
+    // 14. Online & Google Form Admission Applications (public create-only Pending, owner-only read/review/delete)
+    match /school_admissions/{admissionId} {
+      allow get: if isOwner() && isValidId(admissionId) && existing().ownerEmail == 'knusrat28@gmail.com';
+      allow list: if isBootstrappedOwner() && existing().ownerEmail == 'knusrat28@gmail.com';
+      allow create: if isValidId(admissionId) &&
+        isValidSchoolAdmission(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        incoming().status == 'Pending' &&
+        incoming().admissionNo == '' &&
+        incoming().assignedSection == '' &&
+        incoming().feeChallanNo == '' &&
+        incoming().officeRemarks == '' &&
+        incoming().enrolledStudentId == '' &&
+        incoming().approvedDate == '' &&
+        (
+          (incoming().source == 'Online Form' && incoming().externalResponseId == '') ||
+          isOwner()
+        );
+      allow update: if isOwner() &&
+        isValidId(admissionId) &&
+        isValidSchoolAdmission(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().ownerEmail == existing().ownerEmail &&
+        incoming().referenceNo == existing().referenceNo &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'classApplied', 'session', 'studentName', 'gender', 'dob', 'bForm',
+          'religion', 'nationality', 'previousSchool', 'lastClassPassed',
+          'fatherName', 'fatherCnic', 'motherName', 'motherCnic', 'occupation',
+          'mobileNo', 'emergencyName', 'emergencyContact', 'permanentAddress',
+          'city', 'district', 'documentsSubmitted', 'otherDocument',
+          'status', 'admissionNo', 'assignedSection', 'feeChallanNo',
+          'officeRemarks', 'enrolledStudentId', 'approvedDate', 'updatedAt'
+        ]);
+      allow delete: if isOwner() && isValidId(admissionId) && existing().ownerEmail == 'knusrat28@gmail.com';
+    }
+
+    // 15. Linked Google Forms Metadata (owner-only)
+    match /school_google_forms/{formDocId} {
+      allow get: if isOwner() && isValidId(formDocId) && existing().ownerEmail == 'knusrat28@gmail.com';
+      allow list: if isOwnerListAllowed();
+      allow create: if isOwner() &&
+        isValidId(formDocId) &&
+        isValidSchoolGoogleForm(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isOwner() &&
+        isValidId(formDocId) &&
+        isValidSchoolGoogleForm(incoming()) &&
+        isImmutableOwnerMeta() &&
+        incoming().formId == existing().formId &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'responderUri', 'editUri', 'academicSession',
+          'lastSyncedAt', 'responseCount', 'updatedAt'
+        ]);
+      allow delete: if isOwner() && isValidId(formDocId) && existing().ownerEmail == 'knusrat28@gmail.com';
     }
   }
 }
