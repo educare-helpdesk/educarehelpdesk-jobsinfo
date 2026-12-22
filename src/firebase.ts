@@ -6,6 +6,7 @@ import {
   indexedDBLocalPersistence,
   browserLocalPersistence,
   browserSessionPersistence,
+  inMemoryPersistence,
   browserPopupRedirectResolver,
   Auth,
 } from 'firebase/auth';
@@ -53,6 +54,7 @@ function createAuthInstance(): Auth {
         indexedDBLocalPersistence,
         browserLocalPersistence,
         browserSessionPersistence,
+        inMemoryPersistence,
       ],
       popupRedirectResolver: browserPopupRedirectResolver,
     });
@@ -65,6 +67,74 @@ export const db: Firestore = createFirestoreInstance();
 export const auth: Auth = createAuthInstance();
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+export function isRunningInIframe(): boolean {
+  try {
+    return typeof window !== 'undefined' && window.self !== window.top;
+  } catch {
+    return true;
+  }
+}
+
+export function formatFirebaseAuthError(
+  err: unknown,
+  options?: { allowRedirectHint?: boolean; context?: 'portal' | 'google-forms' }
+): string {
+  const anyErr = err as { code?: string; message?: string } | null | undefined;
+  const code = anyErr?.code || '';
+  const rawMessage = anyErr?.message || '';
+  const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+  const redirectHint = options?.allowRedirectHint
+    ? ' You can also click "Use Redirect Login" or "Open in Full Window".'
+    : ' Click "Open in Full Window" to sign in outside the preview frame.';
+
+  if (code === 'auth/popup-blocked') {
+    return `Your browser blocked the Google Sign-In popup. Allow popups for this site and try again.${redirectHint}`;
+  }
+  if (code === 'auth/popup-closed-by-user') {
+    return `The Google Sign-In window was closed before finishing login. If popups are blocked in this browser frame, try again in a full window.${redirectHint}`;
+  }
+  if (code === 'auth/cancelled-popup-request') {
+    return 'Another Google Sign-In window is already open or was interrupted. Please close it and click Sign in again.';
+  }
+  if (code === 'auth/unauthorized-domain') {
+    return `Google Sign-In is not authorized on "${host}". Open the app using its main link or add "${host}" in Firebase Console → Authentication → Settings → Authorized domains.`;
+  }
+  if (code === 'auth/operation-not-allowed') {
+    return 'Google Sign-In is currently disabled for this project. Please enable the Google provider in Firebase Console → Authentication → Sign-in method.';
+  }
+  if (
+    code === 'auth/web-storage-unsupported' ||
+    code === 'auth/operation-not-supported-in-this-environment'
+  ) {
+    return 'Browser storage or cookies are restricted in this frame. Click "Open in Full Window" and sign in there.';
+  }
+  if (code === 'auth/network-request-failed') {
+    return 'Network error while reaching Google Sign-In. Check your internet connection and verify your device date & time are accurate.';
+  }
+  if (code === 'auth/user-mismatch') {
+    return `Please select your signed-in owner Google account (${OWNER_EMAIL}) so your portal session stays active.`;
+  }
+  if (code === 'auth/user-disabled') {
+    return 'This Google account has been disabled in Firebase Authentication.';
+  }
+  if (code === 'auth/account-exists-with-different-credential') {
+    return 'An account already exists with this email using a different sign-in method.';
+  }
+  if (code === 'auth/invalid-api-key' || code === 'auth/app-not-authorized') {
+    return 'Firebase authentication configuration is invalid or restricted for this origin. Please verify project settings in Firebase Console.';
+  }
+  if (code === 'auth/internal-error') {
+    return 'Google Sign-In encountered a temporary browser error. Try again, or open the app in a full browser window.';
+  }
+  if (
+    options?.context === 'google-forms' &&
+    /access_denied|403|not.*verified|consent/i.test(rawMessage)
+  ) {
+    return `Google Forms access was denied. Make sure ${OWNER_EMAIL} is added under Test Users on the Google Cloud OAuth Consent Screen and allow the requested Google Forms permissions.`;
+  }
+  return rawMessage || 'Google Sign-In failed. Please try again.';
+}
 
 export enum OperationType {
   CREATE = 'create',

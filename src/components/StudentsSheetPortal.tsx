@@ -52,6 +52,8 @@ import {
   OWNER_EMAIL,
   OperationType,
   handleFirestoreError,
+  formatFirebaseAuthError,
+  isRunningInIframe,
 } from '../firebase';
 import {
   StudentLedgerRecord,
@@ -178,13 +180,7 @@ export const StudentsSheetPortal: React.FC = () => {
     );
   }, [authUser]);
 
-  const isInIframe = useMemo(() => {
-    try {
-      return typeof window !== 'undefined' && window.self !== window.top;
-    } catch {
-      return true;
-    }
-  }, []);
+  const isInIframe = useMemo(() => isRunningInIframe(), []);
 
   // Listen to Firebase Auth state & resolve any redirect login result
   useEffect(() => {
@@ -193,15 +189,11 @@ export const StudentsSheetPortal: React.FC = () => {
       if (active) setAuthReady(true);
     }, 3500);
 
-    getRedirectResult(auth).catch((err: any) => {
+    getRedirectResult(auth).catch((err: unknown) => {
       if (!active) return;
-      if (err?.code === 'auth/unauthorized-domain') {
-        const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
-        setAuthError(
-          `Domain "${host}" is not authorized in Firebase Authentication. Open the portal from your AI Studio app URL or add "${host}" under Firebase Authentication -> Authorized domains.`
-        );
-      } else if (err?.code) {
-        setAuthError(err?.message || 'Google redirect sign-in could not complete.');
+      const code = (err as { code?: string } | null)?.code;
+      if (code && code !== 'auth/no-current-user') {
+        setAuthError(formatFirebaseAuthError(err, { allowRedirectHint: false }));
       }
     });
 
@@ -377,28 +369,8 @@ export const StudentsSheetPortal: React.FC = () => {
     }
   };
 
-  const formatAuthFailureMessage = (err: any): string => {
-    const code = err?.code || '';
-    const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
-    if (code === 'auth/popup-blocked') {
-      return 'Your browser blocked the Google Sign-In popup. Allow popups for this site, or click "Use Redirect Login" below.';
-    }
-    if (code === 'auth/popup-closed-by-user') {
-      return 'The Google Sign-In window was closed before completing login. If your browser blocks popups inside frames, click "Use Redirect Login" or "Open in Full Window" below.';
-    }
-    if (code === 'auth/cancelled-popup-request') {
-      return 'Another Google Sign-In window is already open or was interrupted. Please click Sign in again.';
-    }
-    if (code === 'auth/unauthorized-domain') {
-      return `Google Sign-In is not yet enabled on "${host}". Please open the app via its AI Studio URL or add "${host}" to Firebase Authentication -> Settings -> Authorized domains.`;
-    }
-    if (code === 'auth/web-storage-unsupported' || code === 'auth/operation-not-supported-in-this-environment') {
-      return 'Browser storage/cookies are restricted in this frame. Click "Open in Full Window" below and sign in there.';
-    }
-    if (code === 'auth/network-request-failed') {
-      return 'Network error while reaching Google Sign-In. Check your internet connection and verify your Windows 7 system date & time are accurate.';
-    }
-    return err?.message || 'Sign-in failed. Please try again or use Redirect Sign-In.';
+  const formatAuthFailureMessage = (err: unknown): string => {
+    return formatFirebaseAuthError(err, { allowRedirectHint: !isInIframe });
   };
 
   const handleOwnerSignIn = async () => {
@@ -406,7 +378,7 @@ export const StudentsSheetPortal: React.FC = () => {
     setAuthError('');
     try {
       await signInWithPopup(auth, googleProvider);
-    } catch (err: any) {
+    } catch (err: unknown) {
       setAuthError(formatAuthFailureMessage(err));
     } finally {
       setSigningIn(false);
@@ -417,8 +389,15 @@ export const StudentsSheetPortal: React.FC = () => {
     setSigningIn(true);
     setAuthError('');
     try {
+      if (isInIframe) {
+        setAuthError(
+          'Redirect login does not work reliably inside a preview frame. Click "Open in Full Window" below and sign in there.'
+        );
+        setSigningIn(false);
+        return;
+      }
       await signInWithRedirect(auth, googleProvider);
-    } catch (err: any) {
+    } catch (err: unknown) {
       setAuthError(formatAuthFailureMessage(err));
       setSigningIn(false);
     }

@@ -1,6 +1,11 @@
 import React from 'react';
 import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
 import { GraduationCap, Phone, MessageCircle, Heart } from 'lucide-react';
+import {
+  ADMISSION_FORM_TAB,
+  SCHOOL_SYSTEM_TAB,
+  buildPortalTabHref,
+} from '../utils/portalLinks';
 
 interface FooterProps {
   setActiveTab: (tab: string) => void;
@@ -73,6 +78,36 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
         <div className="space-y-2">
           <h4 className="text-xs font-bold text-white uppercase tracking-wider">Board & University Portals</h4>
           <ul className="space-y-1 text-[11px] text-slate-400">
+            <li>
+              <a
+                href={buildPortalTabHref(SCHOOL_SYSTEM_TAB)}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                    e.preventDefault();
+                    setActiveTab(SCHOOL_SYSTEM_TAB);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
+                className="hover:text-amber-300 font-bold text-amber-300"
+              >
+                Educare Kids Grammar School System Notak
+              </a>
+            </li>
+            <li>
+              <a
+                href={buildPortalTabHref(ADMISSION_FORM_TAB)}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                    e.preventDefault();
+                    setActiveTab(ADMISSION_FORM_TAB);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
+                className="hover:text-amber-300 font-bold text-emerald-300"
+              >
+                Online Admission Form (EKGS Notak)
+              </a>
+            </li>
             <li><button onClick={() => setActiveTab('forms-download')} className="hover:text-amber-300 font-bold text-emerald-400">Forms & NOC Download Desk</button></li>
             <li><button onClick={() => setActiveTab('academic-calendar')} className="hover:text-amber-300 font-bold text-teal-400">Academic Calendar (2026-2027 Deadlines)</button></li>
             <li><button onClick={() => setActiveTab('academic-updates')} className="hover:text-amber-300 font-bold text-rose-400">Academic Updates & News Hub (Live)</button></li>

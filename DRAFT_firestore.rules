@@ -443,7 +443,7 @@ service cloud.firestore {
 
     // 6. Educare Kids Grammar School System Notak — Settings
     match /school_settings/{settingId} {
-      allow get: if isOwner() && isValidId(settingId) && existing().ownerEmail == 'knusrat28@gmail.com';
+      allow get: if isOwner() && isValidId(settingId) && (resource == null || existing().ownerEmail == 'knusrat28@gmail.com');
       allow list: if isOwnerListAllowed();
       allow create: if isOwner() &&
         isValidId(settingId) &&

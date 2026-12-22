@@ -27,12 +27,14 @@ import {
   sanitizeDocId,
 } from '../../types/schoolTypes';
 import { printOfficialAdmissionForm } from '../../utils/schoolExports';
+import { SchoolLinksBar } from './SchoolLinksBar';
 
 interface OnlineAdmissionFormProps {
   defaultSession?: string;
   googleFormUrl?: string;
   embedded?: boolean;
   onSubmitted?: (admission: SchoolAdmissionDoc) => void;
+  onOpenSchoolPortal?: () => void;
 }
 
 const INITIAL_FORM_STATE = (session: string) => ({
@@ -70,6 +72,7 @@ export const OnlineAdmissionForm: React.FC<OnlineAdmissionFormProps> = ({
   googleFormUrl = '',
   embedded = false,
   onSubmitted,
+  onOpenSchoolPortal,
 }) => {
   const [form, setForm] = useState(() => INITIAL_FORM_STATE(defaultSession));
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
@@ -262,6 +265,12 @@ export const OnlineAdmissionForm: React.FC<OnlineAdmissionFormProps> = ({
 
   return (
     <div className={embedded ? 'space-y-4' : 'max-w-5xl mx-auto space-y-5 pb-12'}>
+      {!embedded && (
+        <SchoolLinksBar
+          compact
+          onNavigateSchool={onOpenSchoolPortal}
+        />
+      )}
       {/* Toolbar */}
       <div className="bg-white border border-slate-200 rounded-2xl px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="text-xs text-slate-600">

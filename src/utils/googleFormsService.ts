@@ -1,5 +1,11 @@
-import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, User } from 'firebase/auth';
-import { auth } from '../firebase';
+import {
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  reauthenticateWithPopup,
+  signInWithPopup,
+  User,
+} from 'firebase/auth';
+import { auth, formatFirebaseAuthError } from '../firebase';
 import {
   ADMISSION_DOCUMENT_OPTIONS,
   SCHOOL_CLASSES,
@@ -49,15 +55,29 @@ export async function connectGoogleFormsAccount(): Promise<{
   ensureAuthCleanupListener();
   const provider = new GoogleAuthProvider();
   GOOGLE_FORMS_SCOPES.forEach((scope) => provider.addScope(scope));
-  provider.setCustomParameters({ prompt: 'consent select_account' });
 
-  const result = await signInWithPopup(auth, provider);
-  const credential = GoogleAuthProvider.credentialFromResult(result);
-  if (!credential?.accessToken) {
-    throw new Error('Could not obtain Google Forms access token. Please allow pop-ups and try again.');
+  const currentUser = auth.currentUser;
+  const params: Record<string, string> = { prompt: 'consent select_account' };
+  if (currentUser?.email) {
+    params.login_hint = currentUser.email;
   }
-  cachedFormsAccessToken = credential.accessToken;
-  return { user: result.user, accessToken: cachedFormsAccessToken };
+  provider.setCustomParameters(params);
+
+  try {
+    const result = currentUser
+      ? await reauthenticateWithPopup(currentUser, provider)
+      : await signInWithPopup(auth, provider);
+    const credential = GoogleAuthProvider.credentialFromResult(result);
+    if (!credential?.accessToken) {
+      throw new Error(
+        'Could not obtain Google Forms access token. Please allow pop-ups, grant the Google Forms permissions, and try again.'
+      );
+    }
+    cachedFormsAccessToken = credential.accessToken;
+    return { user: result.user, accessToken: cachedFormsAccessToken };
+  } catch (err) {
+    throw new Error(formatFirebaseAuthError(err, { context: 'google-forms' }));
+  }
 }
 
 export interface CreatedGoogleFormResult {

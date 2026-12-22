@@ -1,5 +1,10 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Header, PORTAL_NAV_ITEMS } from './components/Header';
+import {
+  buildPortalTabHref,
+  resolveInitialTabFromLocation,
+  syncUrlWithTab,
+} from './utils/portalLinks';
 import { ProgramsGrid } from './components/ProgramsGrid';
 import { AiAssignmentSolver } from './components/AiAssignmentSolver';
 import { SolvedAssignmentsHub } from './components/SolvedAssignmentsHub';
@@ -39,14 +44,35 @@ import {
   ChevronRight,
 } from 'lucide-react';
 
+const VALID_TAB_IDS = PORTAL_NAV_ITEMS.map((item) => item.id);
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState<string>('programs');
+  const [activeTab, setActiveTabState] = useState<string>(() =>
+    resolveInitialTabFromLocation(VALID_TAB_IDS, 'programs')
+  );
   const [selectedLevel, setSelectedLevel] = useState<ProgramLevel | undefined>(undefined);
   const [selectedCode, setSelectedCode] = useState<string | undefined>(undefined);
   const [isInquiryModalOpen, setIsInquiryModalOpen] = useState<boolean>(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const [paperPreset, setPaperPreset] = useState<PaperMakerLaunchPreset | null>(null);
   const quickBarRef = useRef<HTMLDivElement>(null);
+
+  const setActiveTab = useCallback((tab: string) => {
+    setActiveTabState(tab);
+    syncUrlWithTab(tab);
+  }, []);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setActiveTabState(resolveInitialTabFromLocation(VALID_TAB_IDS, 'programs'));
+    };
+    window.addEventListener('popstate', handlePopState);
+    window.addEventListener('hashchange', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('hashchange', handlePopState);
+    };
+  }, []);
 
   const handleLaunchPaperMaker = (preset: PaperMakerLaunchPreset) => {
     setPaperPreset({ ...preset, nonce: Date.now() });
@@ -113,11 +139,15 @@ export default function App() {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
               return (
-                <button
+                <a
                   key={item.id}
-                  onClick={() => {
-                    setActiveTab(item.id);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  href={buildPortalTabHref(item.id)}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                      e.preventDefault();
+                      setActiveTab(item.id);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
                   }}
                   className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors border cursor-pointer ${
                     isActive
@@ -131,7 +161,7 @@ export default function App() {
                     }`}
                   />
                   <span>{item.shortLabel}</span>
-                </button>
+                </a>
               );
             })}
           </div>
@@ -314,7 +344,12 @@ export default function App() {
 
         {activeTab === 'school-admission-form' && (
           <ErrorBoundary>
-            <OnlineAdmissionForm />
+            <OnlineAdmissionForm
+              onOpenSchoolPortal={() => {
+                setActiveTab('school-system');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
           </ErrorBoundary>
         )}
       </main>

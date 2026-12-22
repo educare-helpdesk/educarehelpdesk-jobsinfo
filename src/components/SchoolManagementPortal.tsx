@@ -38,6 +38,7 @@ import {
   School,
   ClipboardCheck,
   FilePlus2,
+  ExternalLink,
 } from 'lucide-react';
 import {
   auth,
@@ -46,6 +47,8 @@ import {
   OWNER_EMAIL,
   OperationType,
   handleFirestoreError,
+  formatFirebaseAuthError,
+  isRunningInIframe,
 } from '../firebase';
 import {
   DEFAULT_SCHOOL_SETTINGS,
@@ -83,6 +86,7 @@ import { SchoolExamsTab } from './school/SchoolExamsTab';
 import { SchoolTimetableTab } from './school/SchoolTimetableTab';
 import { SchoolNoticesTab, SchoolSettingsTab } from './school/SchoolNoticesSettingsTab';
 import { SchoolAdmissionsTab } from './school/SchoolAdmissionsTab';
+import { SchoolLinksBar } from './school/SchoolLinksBar';
 
 type SchoolModuleId =
   | 'overview'
@@ -153,12 +157,26 @@ export const SchoolManagementPortal: React.FC<SchoolManagementPortalProps> = ({
     }, 3500);
   }, []);
 
+  const isInIframe = useMemo(() => isRunningInIframe(), []);
+
   useEffect(() => {
+    let active = true;
+    const readyFallback = setTimeout(() => {
+      if (active) setAuthReady(true);
+    }, 3500);
+
     const unsub = onAuthStateChanged(auth, (u) => {
+      if (!active) return;
+      clearTimeout(readyFallback);
       setAuthUser(u);
       setAuthReady(true);
+      if (u) setAuthError('');
     });
-    return () => unsub();
+    return () => {
+      active = false;
+      clearTimeout(readyFallback);
+      unsub();
+    };
   }, []);
 
   const isVerifiedOwner = useMemo(() => {
@@ -177,6 +195,8 @@ export const SchoolManagementPortal: React.FC<SchoolManagementPortalProps> = ({
   const loadAllSchoolData = useCallback(async () => {
     if (!authUser || !isVerifiedOwner) return;
     setLoadingData(true);
+    let activePath = 'school_settings/main';
+    let activeOp = OperationType.GET;
     try {
       const uid = authUser.uid;
       const makeQ = (colName: string, cap: number) =>
@@ -186,6 +206,16 @@ export const SchoolManagementPortal: React.FC<SchoolManagementPortalProps> = ({
           where('ownerEmail', '==', OWNER_EMAIL),
           limit(cap)
         );
+
+      const wrap = async <T,>(path: string, op: OperationType, task: Promise<T>): Promise<T> => {
+        try {
+          return await task;
+        } catch (err) {
+          activePath = path;
+          activeOp = op;
+          throw err;
+        }
+      };
 
       const [
         setSnap,
@@ -199,25 +229,40 @@ export const SchoolManagementPortal: React.FC<SchoolManagementPortalProps> = ({
         admSnap,
         gfSnap,
       ] = await Promise.all([
-        getDoc(doc(db, 'school_settings', 'main')),
-        getDocs(makeQ('school_students', 200)),
-        getDocs(makeQ('school_staff', 60)),
-        getDocs(makeQ('school_attendance', 100)),
-        getDocs(makeQ('school_fees', 250)),
-        getDocs(makeQ('school_exams', 200)),
-        getDocs(makeQ('school_notices', 80)),
-        getDocs(makeQ('school_timetables', 100)),
-        getDocs(
-          query(
-            collection(db, 'school_admissions'),
-            where('ownerEmail', '==', OWNER_EMAIL),
-            limit(200)
+        wrap('school_settings/main', OperationType.GET, getDoc(doc(db, 'school_settings', 'main'))).catch(
+          (err) => {
+            const msg = err instanceof Error ? err.message : String(err);
+            if (/permission[- ]denied/i.test(msg)) {
+              console.warn('school_settings/main not readable yet; falling back to defaults.');
+              return null;
+            }
+            activePath = 'school_settings/main';
+            activeOp = OperationType.GET;
+            throw err;
+          }
+        ),
+        wrap('school_students', OperationType.LIST, getDocs(makeQ('school_students', 200))),
+        wrap('school_staff', OperationType.LIST, getDocs(makeQ('school_staff', 60))),
+        wrap('school_attendance', OperationType.LIST, getDocs(makeQ('school_attendance', 100))),
+        wrap('school_fees', OperationType.LIST, getDocs(makeQ('school_fees', 250))),
+        wrap('school_exams', OperationType.LIST, getDocs(makeQ('school_exams', 200))),
+        wrap('school_notices', OperationType.LIST, getDocs(makeQ('school_notices', 80))),
+        wrap('school_timetables', OperationType.LIST, getDocs(makeQ('school_timetables', 100))),
+        wrap(
+          'school_admissions',
+          OperationType.LIST,
+          getDocs(
+            query(
+              collection(db, 'school_admissions'),
+              where('ownerEmail', '==', OWNER_EMAIL),
+              limit(200)
+            )
           )
         ),
-        getDocs(makeQ('school_google_forms', 30)),
+        wrap('school_google_forms', OperationType.LIST, getDocs(makeQ('school_google_forms', 30))),
       ]);
 
-      if (setSnap.exists()) {
+      if (setSnap && setSnap.exists()) {
         setSettings({ id: 'main', ...(setSnap.data() as Omit<SchoolSettingsDoc, 'id'>) });
       }
       setStudents(stuSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<SchoolStudentDoc, 'id'>) })));
@@ -234,15 +279,20 @@ export const SchoolManagementPortal: React.FC<SchoolManagementPortalProps> = ({
       );
       setLinkedForms(gfSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<SchoolGoogleFormDoc, 'id'>) })));
     } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (/offline|unavailable|network/i.test(msg)) {
+        showNotice('Database connection is temporarily unavailable. Check your internet and click Sync.', 'err');
+        return;
+      }
       try {
-        handleFirestoreError(err, OperationType.LIST, 'school_students');
+        handleFirestoreError(err, activeOp, activePath);
       } catch (wrapped) {
         setBoundaryError(wrapped instanceof Error ? wrapped : new Error(String(wrapped)));
       }
     } finally {
       setLoadingData(false);
     }
-  }, [authUser, isVerifiedOwner]);
+  }, [authUser, isVerifiedOwner, showNotice]);
 
   useEffect(() => {
     if (authReady && isVerifiedOwner) {
@@ -256,7 +306,7 @@ export const SchoolManagementPortal: React.FC<SchoolManagementPortalProps> = ({
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (err) {
-      setAuthError(err instanceof Error ? err.message : 'Google Sign-In was cancelled.');
+      setAuthError(formatFirebaseAuthError(err));
     } finally {
       setSigningIn(false);
     }
@@ -875,21 +925,42 @@ export const SchoolManagementPortal: React.FC<SchoolManagementPortalProps> = ({
               )}
             </div>
             {authError && (
-              <div className="text-xs font-semibold text-amber-300 flex items-center gap-1.5 pt-1">
-                <AlertTriangle className="w-4 h-4" />
+              <div className="bg-amber-950/70 border border-amber-400/50 rounded-xl p-3 text-xs font-semibold text-amber-200 flex items-start gap-2 pt-2">
+                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-300" />
                 <span>{authError}</span>
               </div>
             )}
             {authUser && !isVerifiedOwner && (
-              <div className="text-xs text-amber-200 flex items-center gap-1.5 pt-1">
-                <Lock className="w-4 h-4" />
+              <div className="bg-rose-950/60 border border-rose-400/40 rounded-xl p-3 text-xs text-amber-100 flex items-start gap-2">
+                <Lock className="w-4 h-4 shrink-0 mt-0.5 text-amber-300" />
                 <span>
-                  This school database is private and restricted to the verified school owner email ({OWNER_EMAIL}).
+                  Currently signed in as <strong>{authUser.email || 'unknown account'}</strong>. This school database is private and restricted to the verified owner email (<strong>{OWNER_EMAIL}</strong>).
                 </span>
+              </div>
+            )}
+            {(isInIframe || authError) && typeof window !== 'undefined' && (
+              <div className="bg-emerald-900/70 border border-emerald-500/50 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p className="text-xs text-emerald-100">
+                  Popup blocked or preview frame restricting Google Sign-In? Open this portal in a full browser tab.
+                </p>
+                <a
+                  href={window.location.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[38px] inline-flex items-center justify-center gap-1.5 bg-white hover:bg-emerald-50 text-emerald-950 font-bold px-4 py-2 rounded-lg text-xs whitespace-nowrap shrink-0"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Open in Full Window</span>
+                </a>
               </div>
             )}
           </div>
         </section>
+
+        <SchoolLinksBar
+          onNavigateAdmission={onOpenOnlineAdmission}
+          schoolName={settings.schoolName}
+        />
 
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
@@ -949,6 +1020,12 @@ export const SchoolManagementPortal: React.FC<SchoolManagementPortalProps> = ({
           </button>
         </div>
       </div>
+
+      <SchoolLinksBar
+        compact
+        onNavigateAdmission={onOpenOnlineAdmission}
+        schoolName={settings.schoolName}
+      />
 
       {toast && (
         <div

@@ -27,6 +27,7 @@ import {
   fetchGoogleFormMetaAndResponses,
   getCachedFormsAccessToken,
 } from '../../utils/googleFormsService';
+import { isRunningInIframe } from '../../firebase';
 
 interface SchoolGoogleFormsTabProps {
   settings: SchoolSettingsDoc;
@@ -343,6 +344,22 @@ export const SchoolGoogleFormsTab: React.FC<SchoolGoogleFormsTabProps> = ({
               Access is kept in memory only and cleared when you sign out.
             </span>
           </div>
+          {(isRunningInIframe() || statusMsg?.type === 'err') && typeof window !== 'undefined' && (
+            <div className="bg-blue-50 border border-blue-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p className="text-xs text-blue-900">
+                If Google Sign-In popup is blocked inside the preview frame, open the portal in a full browser window and connect Google Forms there.
+              </p>
+              <a
+                href={window.location.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[36px] inline-flex items-center justify-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white font-bold px-3.5 py-1.5 rounded-lg text-xs whitespace-nowrap shrink-0"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Open in Full Window</span>
+              </a>
+            </div>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
