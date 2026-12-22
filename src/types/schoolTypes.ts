@@ -1,5 +1,8 @@
 export const SCHOOL_CLASSES = [
   'Playgroup',
+  'Montessori',
+  'Advanced Montessori',
+  'Pre-School',
   'Nursery',
   'Prep',
   'Grade 1',
@@ -63,6 +66,109 @@ export const ADMISSION_DOCUMENT_OPTIONS = [
   'Passport Size Photos',
   'Parent/Guardian CNIC Copy',
 ] as const;
+
+export const SCHOOL_OFFICIAL_PROFILE = {
+  groupName: 'Educare Group of Institutes',
+  schoolName: 'Educare Kids Grammar School Notak',
+  shortBannerText: 'ADMISSIONS OPEN • PLAYGROUP TO GRADE 5 • CALL / WHATSAPP: 0345-1291610',
+  mottoLine: 'LEARN • GROW • SUCCEED',
+  groupTagline: 'Education • Skills • Confidence • Character',
+  heroSummary:
+    'A caring, disciplined and child-friendly learning environment focused on strong foundations, confidence, character and academic progress.',
+  location: 'Ali Town, Notak',
+  phoneDisplay: '0345-1291610',
+  phoneAlt: '0300-1291610',
+  email: 'educarehelpdesk@gmail.com',
+  whatsappUrl: 'https://wa.me/923451291610',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ali+Town+Notak',
+  blogUrl: 'https://educaregroupofinstitutes.blogspot.com/p/educare-kids-grammar-school-notak.html',
+  earlyYearsTitle: 'A Caring Start for Every Child',
+  earlyYearsDescription:
+    'Our early-years learners are introduced to a colourful, welcoming classroom environment that encourages curiosity, confidence, language development and independent learning.',
+  earlyYearsTags: [
+    'Playgroup',
+    'Montessori',
+    'Advanced Montessori',
+    'Pre-School',
+    'Nursery',
+  ],
+  whyChoose: [
+    {
+      title: 'Strong Foundations',
+      description: 'Early learning and academic basics developed step by step.',
+    },
+    {
+      title: 'Caring Environment',
+      description: 'A supportive school environment where children can learn with confidence.',
+    },
+    {
+      title: 'Confidence & Character',
+      description: 'Respect, discipline, responsibility and positive social development.',
+    },
+    {
+      title: 'Activity-Based Learning',
+      description: 'Opportunities for creativity, participation, communication and discovery.',
+    },
+  ],
+  programs: [
+    {
+      name: 'Playgroup',
+      description: 'Early childhood learning and social development.',
+    },
+    {
+      name: 'Montessori',
+      description: 'Hands-on early learning and independent development.',
+    },
+    {
+      name: 'Advanced Montessori',
+      description: 'Preparation for a confident transition into formal schooling.',
+    },
+    {
+      name: 'Nursery / Pre-School',
+      description: 'Language, numeracy, general knowledge and classroom readiness.',
+    },
+    {
+      name: 'Grade 1–5',
+      description: 'Primary education with balanced academic and personal development.',
+    },
+  ],
+  fees: {
+    admissionFee: 5000,
+    tuitionFeeMonthly: 1500,
+    examinationFee: 500,
+  },
+  timings: {
+    regularClasses: '7:30 AM – 1:30 PM',
+    preClasses: '7:30 AM – 2:00 PM',
+  },
+  examinationSystem:
+    "Term-wise assessment, classwork, homework and regular progress monitoring. Parents are encouraged to stay connected with the school regarding their child's progress.",
+  admissionsCta:
+    'Build a strong foundation through caring teachers, activity-based learning, confidence building and a safe, supportive school environment.',
+  images: {
+    banner: '/assets/school/ekgs-hero-campus.jpg',
+    playgroup: '/assets/school/ekgs-playgroup-montessori.jpg',
+    activities: '/assets/school/ekgs-school-activities.jpg',
+    calendar: '/assets/school/ekgs-calendar-classroom.jpg',
+    alphabet: '/assets/school/ekgs-alphabet-learning.jpg',
+  },
+  galleryActivities: [
+    {
+      src: '/assets/school/ekgs-calendar-classroom.jpg',
+      alt: 'Educare Kids Grammar School calendar classroom activity',
+      title: 'Calendar & Classroom Learning',
+      caption:
+        'Children learn months and classroom concepts through colourful, child-friendly learning displays.',
+    },
+    {
+      src: '/assets/school/ekgs-alphabet-learning.jpg',
+      alt: 'Educare Kids Grammar School alphabet learning activity',
+      title: 'Alphabet Recognition',
+      caption:
+        'Visual alphabet activities support early literacy, letter recognition and confident classroom participation.',
+    },
+  ],
+} as const;
 
 export interface SchoolSettingsDoc {
   id?: string;
@@ -271,13 +377,13 @@ export interface SchoolGoogleFormDoc {
 export const DEFAULT_SCHOOL_SETTINGS: SchoolSettingsDoc = {
   id: 'main',
   schoolName: 'Educare Kids Grammar School System Notak',
-  campusAddress: 'Ali Town Notak, Tehsil Bhakkar, Punjab',
+  campusAddress: 'Ali Town, Notak, Tehsil Bhakkar, Punjab',
   phone: '0345-1291610 / 0300-1291610',
-  email: 'knusrat28@gmail.com',
+  email: 'educarehelpdesk@gmail.com',
   principalName: 'Nusrat Waqar',
   academicSession: '2026-2027',
   feeDueDay: 10,
-  motto: 'A Bright Start · A Better Future · Quality Education',
+  motto: 'Learn • Grow • Succeed | Education • Skills • Confidence • Character',
 };
 
 export function safeStr(val: unknown, max: number): string {

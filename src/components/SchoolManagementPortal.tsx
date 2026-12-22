@@ -87,9 +87,11 @@ import { SchoolTimetableTab } from './school/SchoolTimetableTab';
 import { SchoolNoticesTab, SchoolSettingsTab } from './school/SchoolNoticesSettingsTab';
 import { SchoolAdmissionsTab } from './school/SchoolAdmissionsTab';
 import { SchoolLinksBar } from './school/SchoolLinksBar';
+import { SchoolPublicProfile } from './school/SchoolPublicProfile';
 
 type SchoolModuleId =
   | 'overview'
+  | 'profile'
   | 'students'
   | 'admissions'
   | 'staff'
@@ -106,6 +108,7 @@ const NAV_MODULES: Array<{
   icon: React.ComponentType<{ className?: string }>;
 }> = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { id: 'profile', label: 'School Info & Photos', icon: School },
   { id: 'students', label: 'Students', icon: Users },
   { id: 'admissions', label: 'Online & Google Forms', icon: ClipboardCheck },
   { id: 'staff', label: 'Teachers & Staff', icon: UserCheck },
@@ -962,19 +965,7 @@ export const SchoolManagementPortal: React.FC<SchoolManagementPortalProps> = ({
           schoolName={settings.schoolName}
         />
 
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[
-            { title: 'Admissions & ID Cards', desc: 'Full student records, B-Form storage, Excel/PDF exports, Student ID & Leaving Certificates.' },
-            { title: 'Fees & 3-Copy Challans', desc: 'Bulk monthly class vouchers, partial/full payment receipts, defaulters filter, and Excel ledger.' },
-            { title: 'Attendance & Payroll', desc: 'Daily class-wise P/A/L/T register with printable sheets plus teacher salary payment slips.' },
-            { title: 'Exams, Diary & Notices', desc: 'Auto-graded term report cards, class rank positions, weekly timetable, and parent circulars.' },
-          ].map((feat) => (
-            <div key={feat.title} className="bg-white border border-slate-200 rounded-2xl p-5 space-y-1.5">
-              <h2 className="text-sm font-bold text-slate-900">{feat.title}</h2>
-              <p className="text-xs text-slate-600 leading-relaxed">{feat.desc}</p>
-            </div>
-          ))}
-        </section>
+        <SchoolPublicProfile onOpenOnlineAdmission={onOpenOnlineAdmission} />
       </div>
     );
   }
@@ -1178,6 +1169,9 @@ export const SchoolManagementPortal: React.FC<SchoolManagementPortalProps> = ({
                   onSaveNotice={handleSaveNotice}
                   onDeleteNotice={handleDeleteNotice}
                 />
+              )}
+              {activeModule === 'profile' && (
+                <SchoolPublicProfile onOpenOnlineAdmission={onOpenOnlineAdmission} />
               )}
               {activeModule === 'settings' && (
                 <SchoolSettingsTab

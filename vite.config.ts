@@ -1,8 +1,34 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { transform as lightningTransform } from 'lightningcss';
+import fs from 'fs';
 import path from 'path';
 import { defineConfig, type Plugin } from 'vite';
+
+function firebaseAppletConfigVirtualPlugin(): Plugin {
+  const virtualId = 'virtual:firebase-applet-config';
+  const resolvedVirtualId = `\0${virtualId}`;
+  const configPath = path.resolve(__dirname, 'firebase-applet-config.json');
+
+  return {
+    name: 'firebase-applet-config-virtual',
+    enforce: 'pre',
+    resolveId(source) {
+      if (source === virtualId || /(?:^|\/)firebase-applet-config\.json(?:\?.*)?$/.test(source)) {
+        return resolvedVirtualId;
+      }
+      return null;
+    },
+    load(id) {
+      if (id === resolvedVirtualId) {
+        const raw = fs.readFileSync(configPath, 'utf8');
+        const parsed = JSON.parse(raw);
+        return `export default ${JSON.stringify(parsed)};`;
+      }
+      return null;
+    },
+  };
+}
 
 function windows7CssCompatPlugin(): Plugin {
   const win7Targets = {
@@ -54,7 +80,12 @@ function windows7CssCompatPlugin(): Plugin {
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), windows7CssCompatPlugin()],
+    plugins: [
+      firebaseAppletConfigVirtualPlugin(),
+      react(),
+      tailwindcss(),
+      windows7CssCompatPlugin(),
+    ],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

@@ -74,8 +74,8 @@ export const SchoolAdmissionsTab: React.FC<SchoolAdmissionsTabProps> = ({
   const [admissionNo, setAdmissionNo] = useState('');
   const [assignedSection, setAssignedSection] = useState('A');
   const [feeChallanNo, setFeeChallanNo] = useState('');
-  const [monthlyFee, setMonthlyFee] = useState(1800);
-  const [admissionFee, setAdmissionFee] = useState(2000);
+  const [monthlyFee, setMonthlyFee] = useState(1500);
+  const [admissionFee, setAdmissionFee] = useState(5000);
   const [officeRemarks, setOfficeRemarks] = useState('');
   const [savingReview, setSavingReview] = useState(false);
 
@@ -109,8 +109,8 @@ export const SchoolAdmissionsTab: React.FC<SchoolAdmissionsTabProps> = ({
     setAdmissionNo(adm.admissionNo || `EKGS-${1001 + studentsCount + counts.approved}`);
     setAssignedSection(adm.assignedSection || 'A');
     setFeeChallanNo(adm.feeChallanNo || '');
-    setMonthlyFee(1800);
-    setAdmissionFee(2000);
+    setMonthlyFee(1500);
+    setAdmissionFee(5000);
     setOfficeRemarks(adm.officeRemarks || '');
   };
 
