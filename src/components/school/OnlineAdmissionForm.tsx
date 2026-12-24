@@ -169,11 +169,18 @@ export const OnlineAdmissionForm: React.FC<OnlineAdmissionFormProps> = ({
       setSubmittedRecord(savedDoc);
       if (onSubmitted) onSubmitted(savedDoc);
     } catch (err) {
-      setErrorMsg(
-        err instanceof Error
-          ? `Could not submit admission form right now: ${err.message}`
-          : 'Could not submit admission form. Please check your internet connection and try again.'
-      );
+      const msg = err instanceof Error ? err.message : '';
+      if (/offline|unavailable|could not reach|network|timeout/i.test(msg)) {
+        setErrorMsg(
+          'Unable to reach the school database right now. Please check your internet connection and tap Submit again.'
+        );
+      } else {
+        setErrorMsg(
+          msg
+            ? `Could not submit admission form right now: ${msg}`
+            : 'Could not submit admission form. Please check your internet connection and try again.'
+        );
+      }
     } finally {
       setSubmitting(false);
     }
@@ -349,7 +356,7 @@ export const OnlineAdmissionForm: React.FC<OnlineAdmissionFormProps> = ({
             Contact: {SCHOOL_FORM_CONTACT} · Address: {SCHOOL_FORM_ADDRESS}
           </div>
         </div>
-        <div className="bg-emerald-700 text-white text-[10px] sm:text-xs font-bold text-center px-3 py-1.5 tracking-wide">
+        <div className="bg-gradient-to-r from-blue-700 via-teal-600 to-emerald-600 text-white text-xs font-bold text-center px-3 py-2 tracking-wide">
           {SCHOOL_FORM_TAGLINE}
         </div>
         <div className="py-2 text-center text-sm sm:text-base font-extrabold text-emerald-800 border-b border-slate-800">

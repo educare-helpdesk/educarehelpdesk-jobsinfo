@@ -31,7 +31,8 @@ function createFirestoreInstance(): Firestore {
       app,
       isBrowser
         ? {
-            experimentalForceLongPolling: true,
+            experimentalAutoDetectLongPolling: true,
+            experimentalLongPollingOptions: { timeoutSeconds: 25 },
             localCache: memoryLocalCache(),
           }
         : {
@@ -188,28 +189,28 @@ export function handleFirestoreError(
   throw new Error(JSON.stringify(errInfo));
 }
 
+let connectionCheckStarted = false;
+
 async function testConnection() {
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-    return;
-  }
+  if (typeof window === 'undefined') return;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
 
   const probe = () => getDocFromServer(doc(db, 'test', 'connection'));
 
   try {
     await probe();
   } catch (firstError) {
-    const msg = firstError instanceof Error ? firstError.message : String(firstError);
-    if (msg.includes('the client is offline') || msg.includes('unavailable')) {
-      // Retry once after brief delay before surfacing any configuration warning
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+    const msg = (firstError instanceof Error ? firstError.message : String(firstError)).toLowerCase();
+    if (msg.includes('the client is offline') || msg.includes('unavailable') || msg.includes('timeout')) {
+      await new Promise((resolve) => setTimeout(resolve, 2500));
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
       try {
         await probe();
-        return;
       } catch (retryError) {
-        const retryMsg = retryError instanceof Error ? retryError.message : String(retryError);
-        if (retryMsg.includes('the client is offline')) {
+        const retryMsg = (retryError instanceof Error ? retryError.message : String(retryError)).toLowerCase();
+        if (retryMsg.includes('the client is offline') || retryMsg.includes('unavailable')) {
           console.warn(
-            'Firestore connectivity check could not reach backend right now; operating until connection stabilizes.'
+            'Firestore backend is temporarily unreachable; the app will reconnect automatically when the network stabilizes.'
           );
         }
       }
@@ -217,4 +218,16 @@ async function testConnection() {
   }
 }
 
-testConnection();
+if (typeof window !== 'undefined' && !connectionCheckStarted) {
+  connectionCheckStarted = true;
+  const runProbe = () => {
+    setTimeout(() => {
+      void testConnection();
+    }, 300);
+  };
+  if (document.readyState === 'complete') {
+    runProbe();
+  } else {
+    window.addEventListener('load', runProbe, { once: true });
+  }
+}

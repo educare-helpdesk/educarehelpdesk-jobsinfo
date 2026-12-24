@@ -55,7 +55,7 @@ export const SchoolLinksBar: React.FC<SchoolLinksBarProps> = ({
       href: schoolHref,
       url: schoolUrl,
       icon: GraduationCap,
-      accent: 'bg-emerald-950 text-amber-300',
+      accent: 'bg-blue-700 text-amber-300',
       onNavigate: onNavigateSchool,
       waText: `${schoolName} — School Management Portal:\n${schoolUrl}`,
     },
@@ -67,7 +67,7 @@ export const SchoolLinksBar: React.FC<SchoolLinksBarProps> = ({
       href: admissionHref,
       url: admissionUrl,
       icon: FileText,
-      accent: 'bg-emerald-700 text-white',
+      accent: 'bg-emerald-600 text-white',
       onNavigate: onNavigateAdmission,
       waText: `${schoolName} — Online Admission Form (Apply Online):\n${admissionUrl}\n\nAli Town, Notak · Contact: 03451291610 / 03001291610`,
     },
@@ -75,9 +75,9 @@ export const SchoolLinksBar: React.FC<SchoolLinksBarProps> = ({
 
   if (compact) {
     return (
-      <div className="bg-white border border-slate-200 rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 no-print">
-        <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800">
-          <Link2 className="w-4 h-4 text-emerald-700 shrink-0" />
+      <div className="bg-white border border-sky-200 rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 no-print shadow-2xs">
+        <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-950">
+          <Link2 className="w-4 h-4 text-blue-700 shrink-0" />
           <span>Direct Links:</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -88,7 +88,7 @@ export const SchoolLinksBar: React.FC<SchoolLinksBarProps> = ({
             return (
               <div
                 key={item.key}
-                className="inline-flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl p-1"
+                className="inline-flex items-center gap-1 bg-sky-50/70 border border-sky-200 rounded-xl p-1"
               >
                 <a
                   href={item.href}
@@ -100,14 +100,14 @@ export const SchoolLinksBar: React.FC<SchoolLinksBarProps> = ({
                   }}
                   className="min-h-[32px] px-2.5 py-1 rounded-lg hover:bg-white text-slate-900 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
                 >
-                  <Icon className="w-3.5 h-3.5 text-emerald-800 shrink-0" />
+                  <Icon className="w-3.5 h-3.5 text-blue-700 shrink-0" />
                   <span>{item.shortLabel}</span>
                 </a>
                 <button
                   type="button"
                   onClick={() => handleCopy(item.key, item.url)}
                   title={`Copy ${item.label} URL`}
-                  className="min-h-[32px] px-2 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 text-slate-700 hover:text-emerald-900 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                  className="min-h-[32px] px-2 py-1 rounded-lg bg-white hover:bg-sky-50 border border-sky-200 text-slate-800 hover:text-blue-900 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
                 >
                   {isCopied ? (
                     <>
@@ -126,7 +126,7 @@ export const SchoolLinksBar: React.FC<SchoolLinksBarProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   title={`Share ${item.label} on WhatsApp`}
-                  className="min-h-[32px] px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold inline-flex items-center gap-1 whitespace-nowrap"
+                  className="min-h-[32px] px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Share</span>
@@ -148,25 +148,25 @@ export const SchoolLinksBar: React.FC<SchoolLinksBarProps> = ({
         return (
           <div
             key={item.key}
-            className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-3.5"
+            className="bg-white border border-sky-200 rounded-2xl p-5 flex flex-col justify-between gap-3.5 shadow-2xs"
           >
             <div className="flex items-start gap-3">
               <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${item.accent}`}>
                 <Icon className="w-5 h-5" />
               </div>
               <div className="min-w-0 space-y-0.5">
-                <h3 className="text-sm font-bold text-slate-900">{item.label}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                <h3 className="text-sm font-bold text-blue-950">{item.label}</h3>
+                <p className="text-xs text-slate-700 leading-relaxed">{item.desc}</p>
               </div>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 flex items-center gap-2">
-              <Link2 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <div className="bg-sky-50/70 border border-sky-200 rounded-xl px-3 py-2 flex items-center gap-2">
+              <Link2 className="w-3.5 h-3.5 text-slate-600 shrink-0" />
               <a
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-mono text-emerald-900 hover:underline truncate flex-1"
+                className="text-xs font-mono text-blue-800 hover:underline truncate flex-1"
                 title={item.url}
               >
                 {item.url}
@@ -182,7 +182,7 @@ export const SchoolLinksBar: React.FC<SchoolLinksBarProps> = ({
                     item.onNavigate();
                   }
                 }}
-                className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <ExternalLink className="w-3.5 h-3.5 text-amber-300" />
                 <span>Open Link</span>

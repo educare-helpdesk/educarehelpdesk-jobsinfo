@@ -15,9 +15,9 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
   const whatsappUrl = `https://wa.me/${HELPDESK_WHATSAPP}?text=${encodeURIComponent("Hello Educare Help Desk, I need help.")}`;
 
   return (
-    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800 text-xs mt-12">
+    <footer className="bg-gradient-to-b from-slate-900 via-blue-950 to-slate-950 text-slate-100 border-t-4 border-amber-400 text-xs mt-12">
       {/* Upper Helpline Strip */}
-      <div className="bg-emerald-950 border-b border-emerald-900/60 py-4 px-4">
+      <div className="bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-800 border-b border-white/15 py-4 px-4">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <div className="flex items-center gap-2.5">
             <div className="h-10 w-10 rounded-full bg-white border border-amber-400 p-0.5 shrink-0 overflow-hidden">
@@ -66,18 +66,18 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
               referrerPolicy="no-referrer"
             />
           </div>
-          <p className="text-slate-400 leading-relaxed text-[11px]">
+          <p className="text-sky-100 leading-relaxed text-xs">
             Comprehensive student support &amp; practical skills training center (Ali Town, Notak &amp; online) for AIOU, BISE Sargodha, Spoken English, Typing &amp; CV preparation.
           </p>
           <div className="font-bold text-amber-300 text-xs space-y-0.5">
             <div>Helpline: {HELPDESK_PHONE}</div>
-            <div className="text-emerald-300 font-medium">educarehelpdesk@gmail.com</div>
+            <div className="text-teal-200 font-semibold">educarehelpdesk@gmail.com</div>
           </div>
         </div>
 
-        <div className="space-y-2">
-          <h4 className="text-xs font-bold text-white uppercase tracking-wider">Board & University Portals</h4>
-          <ul className="space-y-1 text-[11px] text-slate-400">
+        <div className="space-y-2.5">
+          <h4 className="text-xs font-extrabold text-amber-300 uppercase tracking-wider">Board &amp; University Portals</h4>
+          <ul className="space-y-1.5 text-xs text-slate-100">
             <li>
               <a
                 href={buildPortalTabHref(SCHOOL_SYSTEM_TAB)}
@@ -108,43 +108,43 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                 Online Admission Form (EKGS Notak)
               </a>
             </li>
-            <li><button onClick={() => setActiveTab('forms-download')} className="hover:text-amber-300 font-bold text-emerald-400">Forms & NOC Download Desk</button></li>
-            <li><button onClick={() => setActiveTab('academic-calendar')} className="hover:text-amber-300 font-bold text-teal-400">Academic Calendar (2026-2027 Deadlines)</button></li>
-            <li><button onClick={() => setActiveTab('academic-updates')} className="hover:text-amber-300 font-bold text-rose-400">Academic Updates & News Hub (Live)</button></li>
-            <li><button onClick={() => setActiveTab('bise-sargodha')} className="hover:text-amber-300 font-bold text-amber-300">BISE Sargodha Portal (Matric/Inter)</button></li>
-            <li><button onClick={() => setActiveTab('jobs')} className="hover:text-amber-300 font-bold text-emerald-400">Punjab Jobs & Govt Notifications</button></li>
-            <li><button onClick={() => setActiveTab('exam-countdown')} className="hover:text-amber-300">Exam Countdown Timer</button></li>
-            <li><button onClick={() => setActiveTab('programs')} className="hover:text-amber-300">AIOU Programs (Matric to PhD)</button></li>
-            <li><button onClick={() => setActiveTab('portals')} className="hover:text-amber-300">CMS & LMS Official Links</button></li>
+            <li><button onClick={() => setActiveTab('forms-download')} className="hover:text-amber-300 font-semibold text-teal-200 cursor-pointer">Forms &amp; NOC Download Desk</button></li>
+            <li><button onClick={() => setActiveTab('academic-calendar')} className="hover:text-amber-300 font-semibold text-sky-200 cursor-pointer">Academic Calendar (2026–2027)</button></li>
+            <li><button onClick={() => setActiveTab('academic-updates')} className="hover:text-amber-300 font-semibold text-rose-200 cursor-pointer">Academic Updates &amp; News Hub</button></li>
+            <li><button onClick={() => setActiveTab('bise-sargodha')} className="hover:text-amber-300 font-semibold text-amber-200 cursor-pointer">BISE Sargodha Portal (Matric/Inter)</button></li>
+            <li><button onClick={() => setActiveTab('jobs')} className="hover:text-amber-300 font-semibold text-emerald-200 cursor-pointer">Punjab Jobs &amp; Govt Notifications</button></li>
+            <li><button onClick={() => setActiveTab('exam-countdown')} className="hover:text-amber-300 cursor-pointer">Exam Countdown Timer</button></li>
+            <li><button onClick={() => setActiveTab('programs')} className="hover:text-amber-300 cursor-pointer">AIOU Programs (Matric to PhD)</button></li>
+            <li><button onClick={() => setActiveTab('portals')} className="hover:text-amber-300 cursor-pointer">CMS &amp; LMS Official Links</button></li>
           </ul>
         </div>
 
-        <div className="space-y-2">
-          <h4 className="text-xs font-bold text-white uppercase tracking-wider">Quick Tools & Guides</h4>
-          <ul className="space-y-1 text-[11px] text-slate-400">
-            <li><button onClick={() => setActiveTab('about-desk')} className="hover:text-amber-300 font-bold text-amber-300">About Educare (Website Description)</button></li>
-            <li><button onClick={() => setActiveTab('spoken-english')} className="hover:text-amber-300 font-bold text-amber-300">Spoken English & Grammar (Instructor Nusrat Waqar)</button></li>
-            <li><button onClick={() => setActiveTab('typing-test')} className="hover:text-amber-300 font-bold text-emerald-400">Typing Speed Test & Notes</button></li>
-            <li><button onClick={() => setActiveTab('faqs')} className="hover:text-amber-300 font-bold text-amber-300">AIOU & Exam FAQs (All Guides)</button></li>
-            <li><button onClick={() => setActiveTab('ai-solver')} className="hover:text-amber-300">AI Assignment Solver</button></li>
-            <li><button onClick={() => setActiveTab('solved-assignments')} className="hover:text-amber-300">Solved Assignments Catalog</button></li>
-            <li><button onClick={() => setActiveTab('paper-maker')} className="hover:text-amber-300 font-bold text-amber-300">Punjab Boards Paper Maker (9th–12th)</button></li>
-            <li><button onClick={() => setActiveTab('cover-page')} className="hover:text-amber-300">Assignment Cover Page Maker</button></li>
-            <li><button onClick={() => setActiveTab('fee-calculator')} className="hover:text-amber-300">Fee Estimator</button></li>
-            <li><button onClick={() => setActiveTab('portals')} className="hover:text-amber-300">CMS &amp; AAGHI LMS Portals</button></li>
-            <li><button onClick={() => setActiveTab('student-sheet')} className="hover:text-amber-300 font-bold text-emerald-400">Students Detail Sheet (Owner)</button></li>
+        <div className="space-y-2.5">
+          <h4 className="text-xs font-extrabold text-amber-300 uppercase tracking-wider">Quick Tools &amp; Guides</h4>
+          <ul className="space-y-1.5 text-xs text-slate-100">
+            <li><button onClick={() => setActiveTab('about-desk')} className="hover:text-amber-300 font-semibold text-amber-200 cursor-pointer">About Educare</button></li>
+            <li><button onClick={() => setActiveTab('spoken-english')} className="hover:text-amber-300 font-semibold text-amber-200 cursor-pointer">Spoken English &amp; Grammar</button></li>
+            <li><button onClick={() => setActiveTab('typing-test')} className="hover:text-amber-300 font-semibold text-emerald-200 cursor-pointer">Typing Speed Test &amp; Notes</button></li>
+            <li><button onClick={() => setActiveTab('faqs')} className="hover:text-amber-300 font-semibold text-sky-200 cursor-pointer">AIOU &amp; Exam FAQs</button></li>
+            <li><button onClick={() => setActiveTab('ai-solver')} className="hover:text-amber-300 cursor-pointer">AI Assignment Solver</button></li>
+            <li><button onClick={() => setActiveTab('solved-assignments')} className="hover:text-amber-300 cursor-pointer">Solved Assignments Catalog</button></li>
+            <li><button onClick={() => setActiveTab('paper-maker')} className="hover:text-amber-300 font-semibold text-amber-200 cursor-pointer">Punjab Boards Paper Maker (9th–12th)</button></li>
+            <li><button onClick={() => setActiveTab('cover-page')} className="hover:text-amber-300 cursor-pointer">Assignment Cover Page Maker</button></li>
+            <li><button onClick={() => setActiveTab('fee-calculator')} className="hover:text-amber-300 cursor-pointer">Fee Estimator</button></li>
+            <li><button onClick={() => setActiveTab('portals')} className="hover:text-amber-300 cursor-pointer">CMS &amp; AAGHI LMS Portals</button></li>
+            <li><button onClick={() => setActiveTab('student-sheet')} className="hover:text-amber-300 font-semibold text-emerald-200 cursor-pointer">Students Detail Sheet (Owner)</button></li>
           </ul>
         </div>
 
-        <div className="space-y-2">
-          <h4 className="text-xs font-bold text-white uppercase tracking-wider">Direct Support</h4>
-          <p className="text-slate-400 text-[11px]">
-            Call or message Educare Help Desk at <strong>03451291610</strong> for instant help regarding solved assignments, roll number slips, tutor address, and assignment deadlines.
+        <div className="space-y-2.5">
+          <h4 className="text-xs font-extrabold text-amber-300 uppercase tracking-wider">Direct Support</h4>
+          <p className="text-sky-100 text-xs leading-relaxed">
+            Call or message Educare Help Desk at <strong className="text-white">03451291610</strong> for instant help regarding solved assignments, roll number slips, tutor address, and assignment deadlines.
           </p>
           <div className="pt-2">
             <a
               href={`tel:${HELPDESK_PHONE}`}
-              className="inline-block bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold px-3 py-1.5 rounded text-xs border border-slate-700"
+              className="inline-block bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2 rounded-lg text-xs"
             >
               Call 03451291610
             </a>
@@ -153,12 +153,12 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
       </div>
 
       {/* Copyright */}
-      <div className="border-t border-slate-900 py-4 px-4 text-center text-slate-500 text-[11px]">
+      <div className="border-t border-white/10 py-4 px-4 text-center text-sky-100 text-xs">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
           <p>© {new Date().getFullYear()} Educare Help Desk (03451291610). Independent Student Support Desk for AIOU Learners.</p>
           <p className="flex items-center gap-1">
             <span>Crafted for Allama Iqbal Open University Students</span>
-            <Heart className="w-3 h-3 text-red-500 fill-red-500" />
+            <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-400" />
           </p>
         </div>
       </div>

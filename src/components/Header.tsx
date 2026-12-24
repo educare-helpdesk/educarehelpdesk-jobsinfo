@@ -440,7 +440,9 @@ export const Header: React.FC<HeaderProps> = ({
   );
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-xs">
+    <header ref={headerRef} className="sticky top-0 z-50 bg-white border-b border-sky-200 shadow-xs">
+      {/* Colorful Brand Accent Strip */}
+      <div className="h-1 w-full bg-gradient-to-r from-blue-600 via-teal-500 to-amber-400" aria-hidden="true" />
       {/* Live Academic News Ticker */}
       <NewsTicker onSelectTab={handleSelectTab} />
 
@@ -482,14 +484,14 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 className={`py-2 text-xs xl:text-sm font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
                   isOpen || hasActiveChild
-                    ? 'text-emerald-900 border-emerald-700'
-                    : 'text-slate-700 hover:text-slate-950 border-transparent hover:border-slate-300'
+                    ? 'text-blue-800 border-blue-600'
+                    : 'text-slate-700 hover:text-blue-900 border-transparent hover:border-sky-300'
                 }`}
               >
                 <span>{cat.label}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                    isOpen ? 'rotate-180 text-emerald-700' : 'text-slate-400'
+                    isOpen ? 'rotate-180 text-blue-600' : 'text-slate-500'
                   }`}
                 />
               </button>
@@ -504,10 +506,10 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => handleSelectTab('student-sheet')}
             className={`min-h-[42px] px-2.5 sm:px-3 xl:px-3.5 py-2 rounded-xl font-bold text-xs inline-flex items-center gap-1.5 border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === 'student-sheet'
-                ? 'bg-emerald-900 text-amber-300 border-emerald-950 shadow-2xs'
+                ? 'bg-gradient-to-r from-blue-700 to-teal-600 text-amber-200 border-blue-800 shadow-2xs'
                 : isOwnerSignedIn
-                  ? 'bg-emerald-800 hover:bg-emerald-700 text-white border-emerald-900'
-                  : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border-emerald-300'
+                  ? 'bg-blue-700 hover:bg-blue-600 text-white border-blue-800'
+                  : 'bg-sky-50 hover:bg-sky-100 text-blue-900 border-sky-300'
             }`}
             title={
               isOwnerSignedIn
@@ -518,7 +520,7 @@ export const Header: React.FC<HeaderProps> = ({
             {isOwnerSignedIn ? (
               <ShieldCheck className="w-4 h-4 text-amber-300 shrink-0" />
             ) : (
-              <Lock className="w-4 h-4 text-emerald-700 shrink-0" />
+              <Lock className="w-4 h-4 text-blue-700 shrink-0" />
             )}
             <span className="hidden sm:inline">
               {isOwnerSignedIn ? 'Owner Sheet' : 'Owner Login'}
@@ -569,18 +571,18 @@ export const Header: React.FC<HeaderProps> = ({
 
                 {/* Instant Mega Menu Search */}
                 <div className="relative w-72 shrink-0">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={menuSearch}
                     onChange={(e) => setMenuSearch(e.target.value)}
                     placeholder="Search any tool, form, or board..."
-                    className="w-full pl-9 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                    className="w-full pl-9 pr-8 py-2 bg-sky-50/60 border border-sky-200 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                   {menuSearch && (
                     <button
                       onClick={() => setMenuSearch('')}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800 cursor-pointer"
                       aria-label="Clear menu search"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -604,8 +606,8 @@ export const Header: React.FC<HeaderProps> = ({
                         onClick={() => handleSelectTab(item.id)}
                         className={`text-left p-3.5 rounded-2xl border transition-all flex items-start gap-3 cursor-pointer ${
                           isActive
-                            ? 'bg-emerald-50 border-emerald-500 ring-1 ring-emerald-500'
-                            : 'bg-white hover:bg-slate-50 border-slate-200 hover:border-slate-300'
+                            ? 'bg-sky-50 border-blue-500 ring-1 ring-blue-500'
+                            : 'bg-white hover:bg-sky-50/50 border-slate-200 hover:border-sky-300'
                         }`}
                       >
                         <div className={`w-9 h-9 rounded-xl ${item.iconBg} flex items-center justify-center shrink-0 shadow-2xs`}>
@@ -617,11 +619,11 @@ export const Header: React.FC<HeaderProps> = ({
                               {item.label}
                             </span>
                           </div>
-                          <p className="text-[11px] text-slate-500 line-clamp-2 leading-snug">
+                          <p className="text-xs text-slate-600 line-clamp-2 leading-snug">
                             {item.desc}
                           </p>
                           {item.tag && (
-                            <span className="inline-block text-[10px] font-bold text-emerald-800 pt-0.5">
+                            <span className="inline-block text-xs font-bold text-teal-700 pt-0.5">
                               {item.tag}
                             </span>
                           )}
@@ -634,15 +636,15 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             {/* Right Column: Helpline & Utility Card */}
-            <div className="col-span-3 bg-gradient-to-br from-emerald-950 to-slate-900 text-white rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div className="col-span-3 bg-gradient-to-br from-blue-900 via-teal-800 to-emerald-800 text-white rounded-2xl p-5 flex flex-col justify-between gap-4">
               <div className="space-y-2">
-                <span className="text-[11px] font-bold text-amber-300">
+                <span className="text-xs font-bold text-amber-300">
                   24/7 Student Support
                 </span>
                 <h4 className="text-base font-extrabold font-serif text-white">
                   Direct Helpline &amp; Print Utilities
                 </h4>
-                <p className="text-xs text-emerald-100/80 leading-relaxed">
+                <p className="text-xs text-sky-100 leading-relaxed">
                   Need urgent guidance on AIOU course codes, CMS challans, or BISE Sargodha admissions?
                 </p>
               </div>
@@ -691,7 +693,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             {/* Drawer Top Header */}
-            <div className="bg-emerald-950 text-white p-4 flex items-center justify-between border-b border-emerald-900 shrink-0">
+            <div className="bg-gradient-to-r from-blue-900 to-teal-800 text-white p-4 flex items-center justify-between border-b border-blue-800 shrink-0">
               <div className="flex items-center gap-2.5">
                 <div className="h-10 w-10 rounded-full bg-white border border-amber-400 p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
                   <img
@@ -703,13 +705,13 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
                 <div>
                   <h3 className="text-base font-bold font-serif text-white">Educare Help Desk</h3>
-                  <p className="text-[11px] text-amber-300 font-bold tabular-nums">Helpline: {HELPDESK_PHONE}</p>
+                  <p className="text-xs text-amber-300 font-bold tabular-nums">Helpline: {HELPDESK_PHONE}</p>
                 </div>
               </div>
 
               <button
                 onClick={() => setMenuOpen(false)}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-300 hover:text-white hover:bg-emerald-900 rounded-xl transition-colors cursor-pointer"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center text-sky-100 hover:text-white hover:bg-white/10 rounded-xl transition-colors cursor-pointer"
                 aria-label="Close menu drawer"
               >
                 <X className="w-6 h-6" />
@@ -717,20 +719,20 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             {/* Instant Search Bar */}
-            <div className="p-3 bg-slate-50 border-b border-slate-200 shrink-0">
+            <div className="p-3 bg-sky-50/70 border-b border-sky-200 shrink-0">
               <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={drawerSearch}
                   onChange={(e) => setDrawerSearch(e.target.value)}
                   placeholder="Search forms, calendar, AI solver..."
-                  className="w-full pl-9 pr-8 py-2.5 bg-white border border-slate-300 rounded-xl text-base sm:text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  className="w-full pl-9 pr-8 py-2.5 bg-white border border-sky-200 rounded-xl text-base sm:text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
                 {drawerSearch && (
                   <button
                     onClick={() => setDrawerSearch('')}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800 p-1"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -760,8 +762,8 @@ export const Header: React.FC<HeaderProps> = ({
                       onClick={() => handleSelectTab(item.id)}
                       className={`w-full min-h-[52px] text-left p-3 rounded-2xl border transition-all flex items-center justify-between gap-3 cursor-pointer ${
                         isActive
-                          ? 'bg-emerald-900 text-white border-emerald-950 shadow-sm'
-                          : 'bg-white hover:bg-slate-50 text-slate-900 border-slate-200'
+                          ? 'bg-gradient-to-r from-blue-700 to-teal-600 text-white border-blue-800 shadow-sm'
+                          : 'bg-white hover:bg-sky-50/70 text-slate-900 border-slate-200'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
@@ -772,12 +774,12 @@ export const Header: React.FC<HeaderProps> = ({
                         </div>
                         <div className="min-w-0">
                           <span className="block text-xs font-bold truncate">{item.label}</span>
-                          <p className={`text-[10px] line-clamp-1 mt-0.5 ${isActive ? 'text-emerald-200' : 'text-slate-500'}`}>
+                          <p className={`text-xs line-clamp-1 mt-0.5 ${isActive ? 'text-sky-100' : 'text-slate-600'}`}>
                             {item.desc}
                           </p>
                         </div>
                       </div>
-                      <ChevronRight className={`w-4 h-4 shrink-0 ${isActive ? 'text-amber-400' : 'text-slate-400'}`} />
+                      <ChevronRight className={`w-4 h-4 shrink-0 ${isActive ? 'text-amber-300' : 'text-slate-500'}`} />
                     </button>
                   );
                 })

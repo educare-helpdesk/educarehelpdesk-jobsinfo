@@ -101,7 +101,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 font-sans flex flex-col selection:bg-emerald-200 selection:text-emerald-900">
+    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-emerald-50/70 text-slate-900 font-sans flex flex-col selection:bg-amber-200 selection:text-slate-900">
       {/* Top Header with Dropdown & Mega Menu */}
       <Header
         activeTab={activeTab}
@@ -114,7 +114,7 @@ export default function App() {
       {/* Non-Sticky Quick Portal Ribbon for 1-Click Access Across All Tools */}
       <nav
         aria-label="Quick portal navigation bar"
-        className="bg-white/90 border-b border-slate-200 no-print"
+        className="bg-white/95 border-b border-sky-200 no-print shadow-2xs"
       >
         <div className="max-w-7xl mx-auto px-2 sm:px-6 relative flex items-center gap-1 py-2">
           <button
@@ -149,15 +149,15 @@ export default function App() {
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }
                   }}
-                  className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors border cursor-pointer ${
+                  className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors border cursor-pointer ${
                     isActive
-                      ? 'bg-emerald-900 text-white border-emerald-950 shadow-2xs'
-                      : 'bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-950 border-slate-200'
+                      ? 'bg-gradient-to-r from-blue-700 to-teal-600 text-white border-blue-800 shadow-xs'
+                      : 'bg-sky-50/80 hover:bg-amber-50 text-slate-800 hover:text-blue-900 border-sky-200 hover:border-amber-300'
                   }`}
                 >
                   <Icon
                     className={`w-3.5 h-3.5 ${
-                      isActive ? 'text-amber-300' : 'text-emerald-700'
+                      isActive ? 'text-amber-300' : 'text-teal-700'
                     }`}
                   />
                   <span>{item.shortLabel}</span>
