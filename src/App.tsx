@@ -101,7 +101,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-emerald-50/70 text-slate-900 font-sans flex flex-col selection:bg-amber-200 selection:text-slate-900">
+    <div className="min-h-screen bg-sky-50 bg-gradient-to-br from-sky-50 via-white to-emerald-50/70 text-slate-900 font-sans flex flex-col selection:bg-amber-200 selection:text-slate-900">
       {/* Top Header with Dropdown & Mega Menu */}
       <Header
         activeTab={activeTab}
@@ -151,7 +151,7 @@ export default function App() {
                   }}
                   className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors border cursor-pointer ${
                     isActive
-                      ? 'bg-gradient-to-r from-blue-700 to-teal-600 text-white border-blue-800 shadow-xs'
+                      ? 'bg-blue-700 bg-gradient-to-r from-blue-700 to-teal-600 text-white border-blue-800 shadow-xs'
                       : 'bg-sky-50/80 hover:bg-amber-50 text-slate-800 hover:text-blue-900 border-sky-200 hover:border-amber-300'
                   }`}
                 >

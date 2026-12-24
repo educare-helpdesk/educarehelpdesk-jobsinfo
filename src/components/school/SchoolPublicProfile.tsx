@@ -65,7 +65,7 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
       {/* Official Campus Banner */}
       {showHeroBanner && (
         <section className="bg-white border border-sky-200 rounded-3xl overflow-hidden shadow-xs">
-          <div className="bg-gradient-to-r from-blue-700 via-teal-600 to-emerald-600 text-amber-200 text-center text-xs font-bold tracking-wide px-4 py-2.5">
+          <div className="bg-blue-700 bg-gradient-to-r from-blue-700 via-teal-600 to-emerald-600 text-amber-200 text-center text-xs font-bold tracking-wide px-4 py-2.5">
             {p.shortBannerText}
           </div>
           <div className="bg-sky-50/50 border-b border-sky-200">
@@ -92,7 +92,7 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
                 <button
                   type="button"
                   onClick={onOpenOnlineAdmission}
-                  className="min-h-[42px] px-4 py-2 rounded-xl bg-gradient-to-r from-blue-700 to-teal-600 hover:from-blue-600 hover:to-teal-500 text-white text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-xs"
+                  className="min-h-[42px] px-4 py-2 rounded-xl bg-blue-700 bg-gradient-to-r from-blue-700 to-teal-600 hover:from-blue-600 hover:to-teal-500 text-white text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-xs"
                 >
                   <FilePlus2 className="w-4 h-4 text-amber-300" />
                   <span>Online Admission Form</span>
@@ -340,7 +340,7 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
       </section>
 
       {/* Admissions Open Bottom Call-to-Action & Group Info */}
-      <section className="bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-800 text-white rounded-3xl p-6 sm:p-8 border border-blue-700 space-y-5 shadow-md">
+      <section className="bg-blue-900 bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-800 text-white rounded-3xl p-6 sm:p-8 border border-blue-700 space-y-5 shadow-md">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-7 space-y-2">
             <div className="text-xs font-bold text-amber-300 tracking-wide uppercase">

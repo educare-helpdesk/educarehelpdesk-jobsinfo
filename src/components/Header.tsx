@@ -442,7 +442,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header ref={headerRef} className="sticky top-0 z-50 bg-white border-b border-sky-200 shadow-xs">
       {/* Colorful Brand Accent Strip */}
-      <div className="h-1 w-full bg-gradient-to-r from-blue-600 via-teal-500 to-amber-400" aria-hidden="true" />
+      <div className="h-1 w-full bg-blue-600 bg-gradient-to-r from-blue-600 via-teal-500 to-amber-400" aria-hidden="true" />
       {/* Live Academic News Ticker */}
       <NewsTicker onSelectTab={handleSelectTab} />
 
@@ -506,7 +506,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => handleSelectTab('student-sheet')}
             className={`min-h-[42px] px-2.5 sm:px-3 xl:px-3.5 py-2 rounded-xl font-bold text-xs inline-flex items-center gap-1.5 border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === 'student-sheet'
-                ? 'bg-gradient-to-r from-blue-700 to-teal-600 text-amber-200 border-blue-800 shadow-2xs'
+                ? 'bg-blue-700 bg-gradient-to-r from-blue-700 to-teal-600 text-amber-200 border-blue-800 shadow-2xs'
                 : isOwnerSignedIn
                   ? 'bg-blue-700 hover:bg-blue-600 text-white border-blue-800'
                   : 'bg-sky-50 hover:bg-sky-100 text-blue-900 border-sky-300'
@@ -636,7 +636,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             {/* Right Column: Helpline & Utility Card */}
-            <div className="col-span-3 bg-gradient-to-br from-blue-900 via-teal-800 to-emerald-800 text-white rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div className="col-span-3 bg-blue-900 bg-gradient-to-br from-blue-900 via-teal-800 to-emerald-800 text-white rounded-2xl p-5 flex flex-col justify-between gap-4">
               <div className="space-y-2">
                 <span className="text-xs font-bold text-amber-300">
                   24/7 Student Support
@@ -693,7 +693,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             {/* Drawer Top Header */}
-            <div className="bg-gradient-to-r from-blue-900 to-teal-800 text-white p-4 flex items-center justify-between border-b border-blue-800 shrink-0">
+            <div className="bg-blue-900 bg-gradient-to-r from-blue-900 to-teal-800 text-white p-4 flex items-center justify-between border-b border-blue-800 shrink-0">
               <div className="flex items-center gap-2.5">
                 <div className="h-10 w-10 rounded-full bg-white border border-amber-400 p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
                   <img
@@ -762,7 +762,7 @@ export const Header: React.FC<HeaderProps> = ({
                       onClick={() => handleSelectTab(item.id)}
                       className={`w-full min-h-[52px] text-left p-3 rounded-2xl border transition-all flex items-center justify-between gap-3 cursor-pointer ${
                         isActive
-                          ? 'bg-gradient-to-r from-blue-700 to-teal-600 text-white border-blue-800 shadow-sm'
+                          ? 'bg-blue-700 bg-gradient-to-r from-blue-700 to-teal-600 text-white border-blue-800 shadow-sm'
                           : 'bg-white hover:bg-sky-50/70 text-slate-900 border-slate-200'
                       }`}
                     >

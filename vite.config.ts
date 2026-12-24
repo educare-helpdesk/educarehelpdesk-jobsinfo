@@ -37,22 +37,38 @@ function windows7CssCompatPlugin(): Plugin {
     firefox: 90 << 16,
   };
 
+  const stripModernGradientColorSpace = (css: string): string => {
+    // Tailwind v4 emits `--tw-gradient-position: to right in oklab;` which Chrome < 111
+    // (including Windows 7 Chrome 109 / Edge 109) rejects entirely, dropping the gradient.
+    return css
+      .replace(
+        /(--tw-gradient-position\s*:\s*[^;{}]+?)\s+in\s+(?:oklab|oklch|lab|lch|srgb(?:-linear)?|display-p3|a98-rgb|prophoto-rgb|rec2020|xyz(?:-d50|-d65)?|hsl|hwb)(?:\s+(?:shorter|longer|increasing|decreasing)\s+hue)?(?=\s*[;}])/gi,
+        '$1'
+      )
+      .replace(
+        /((?:linear|radial|conic)-gradient\([^;{}]*?)\s+in\s+(?:oklab|oklch|lab|lch|srgb(?:-linear)?|display-p3|a98-rgb|prophoto-rgb|rec2020|xyz(?:-d50|-d65)?|hsl|hwb)(?:\s+(?:shorter|longer|increasing|decreasing)\s+hue)?(?=\s*,)/gi,
+        '$1'
+      );
+  };
+
   const downlevelCss = (css: string, filename: string, minify: boolean): string => {
+    const compatCss = stripModernGradientColorSpace(css);
     try {
       const result = lightningTransform({
         filename,
-        code: Buffer.from(css, 'utf8'),
+        code: Buffer.from(compatCss, 'utf8'),
         minify,
         targets: win7Targets,
       });
-      return result.code.toString();
+      return stripModernGradientColorSpace(result.code.toString());
     } catch {
-      return css;
+      return compatCss;
     }
   };
 
   return {
     name: 'windows7-css-compat',
+    enforce: 'post',
     transform(code, id) {
       if (id.split('?')[0].endsWith('.css')) {
         return {

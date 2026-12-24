@@ -15,9 +15,9 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
   const whatsappUrl = `https://wa.me/${HELPDESK_WHATSAPP}?text=${encodeURIComponent("Hello Educare Help Desk, I need help.")}`;
 
   return (
-    <footer className="bg-gradient-to-b from-slate-900 via-blue-950 to-slate-950 text-slate-100 border-t-4 border-amber-400 text-xs mt-12">
+    <footer className="bg-slate-900 bg-gradient-to-b from-slate-900 via-blue-950 to-slate-950 text-slate-100 border-t-4 border-amber-400 text-xs mt-12">
       {/* Upper Helpline Strip */}
-      <div className="bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-800 border-b border-white/15 py-4 px-4">
+      <div className="bg-blue-900 bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-800 border-b border-white/15 py-4 px-4">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <div className="flex items-center gap-2.5">
             <div className="h-10 w-10 rounded-full bg-white border border-amber-400 p-0.5 shrink-0 overflow-hidden">

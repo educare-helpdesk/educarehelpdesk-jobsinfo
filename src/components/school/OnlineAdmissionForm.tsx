@@ -356,7 +356,7 @@ export const OnlineAdmissionForm: React.FC<OnlineAdmissionFormProps> = ({
             Contact: {SCHOOL_FORM_CONTACT} · Address: {SCHOOL_FORM_ADDRESS}
           </div>
         </div>
-        <div className="bg-gradient-to-r from-blue-700 via-teal-600 to-emerald-600 text-white text-xs font-bold text-center px-3 py-2 tracking-wide">
+        <div className="bg-blue-700 bg-gradient-to-r from-blue-700 via-teal-600 to-emerald-600 text-white text-xs font-bold text-center px-3 py-2 tracking-wide">
           {SCHOOL_FORM_TAGLINE}
         </div>
         <div className="py-2 text-center text-sm sm:text-base font-extrabold text-emerald-800 border-b border-slate-800">
