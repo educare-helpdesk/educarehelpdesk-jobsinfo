@@ -145,6 +145,123 @@ export const SCHOOL_OFFICIAL_PROFILE = {
     "Term-wise assessment, classwork, homework and regular progress monitoring. Parents are encouraged to stay connected with the school regarding their child's progress.",
   admissionsCta:
     'Build a strong foundation through caring teachers, activity-based learning, confidence building and a safe, supportive school environment.',
+  mission:
+    'To nurture every child’s natural love for learning through authentic Montessori methods, caring individual attention, balanced English & Urdu foundations, creative discovery, and strong Islamic moral character in a safe, joyful, and affordable school environment.',
+  vision:
+    'To be the best, most trusted, and unique Montessori and grammar institute in Notak and surrounding areas — shaping confident, honest, curious, and academically capable young learners prepared for a bright future.',
+  coreValues: [
+    'Respect & Manners',
+    'Joyful Curiosity',
+    'Self-Confidence',
+    'Discipline & Routine',
+    'Honesty & Kindness',
+    'Strong Foundations',
+  ],
+  uniqueTagline: 'The Best & Most Unique Montessori & Grammar Institute in Ali Town, Notak',
+  advertisement: {
+    kicker: 'Admissions Open · Limited Seats Per Class',
+    headline: 'Give Your Child the Best Start at Educare Kids Grammar School Notak',
+    subheadline:
+      'Discover the area’s most caring, activity-based Montessori and grammar campus — where young learners grow with confidence, spoken English, strong basics, and timeless values.',
+    highlights: [
+      'Authentic hands-on Montessori learning environment (Playgroup to Grade 5)',
+      'Individual care from trained, patient, and dedicated teachers',
+      'Balanced focus on English phonics, Urdu reading, mathematics, and Islamic manners',
+      'Affordable excellence with transparent monthly fee — no hidden burden on families',
+    ],
+    shareMessage:
+      'ADMISSIONS OPEN — Educare Kids Grammar School Notak (Ali Town, Notak)\n\nGive your child a brighter start at the best & most unique Montessori and grammar school in the area!\n\nClasses: Playgroup • Montessori • Advanced Montessori • Pre-School • Nursery • Grade 1–5\nHighlights: Activity-based Montessori learning, caring teachers, strong English/Urdu basics, Islamic character & safe campus.\n\nFee Structure:\n• Admission Fee: Rs. 5,000\n• Monthly Tuition: Rs. 1,500 / month\n• Exam Fee: Rs. 500\n\nTimings:\n• Regular Classes: 7:30 AM – 1:30 PM\n• Pre-Classes: 7:30 AM – 2:00 PM\n\nCall / WhatsApp: 0345-1291610 / 0300-1291610\nAddress: Ali Town, Notak',
+  },
+  montessoriFeatures: [
+    {
+      title: 'Child-Sized Montessori Classrooms',
+      description: 'Low wooden tables, reachable open shelves, and calm bright spaces built for independent movement and focus.',
+    },
+    {
+      title: 'Authentic Sensory & Practical Materials',
+      description: 'Pink tower, dressing frames, pouring trays, sandpaper letters, and counting beads turn concepts into real touch.',
+    },
+    {
+      title: 'Caring & Trained Montessori Faculty',
+      description: 'Warm, patient teachers who guide each child at their own pace with kindness, encouragement, and daily care.',
+    },
+    {
+      title: 'Low Ratio & Individual Attention',
+      description: 'Small class groups ensure every shy or energetic learner is noticed, heard, and supported personally.',
+    },
+    {
+      title: 'Phonics, Spoken English & Urdu Adab',
+      description: 'Early literacy built through sounds, story circles, picture cards, and confident everyday speaking practice.',
+    },
+    {
+      title: 'Islamic Values & Character Building',
+      description: 'Daily Duas, Kalma, Nazra basics, greetings, respect for parents and elders, cleanliness, and sharing habits.',
+    },
+    {
+      title: 'Safe, Clean & Secure Campus',
+      description: 'Monitored, welcoming school environment with clean drinking water, hygienic classrooms, and careful dispersal.',
+    },
+    {
+      title: 'Close Parent-Teacher Partnership',
+      description: 'Daily home diary, term-wise progress cards, and regular meetings so parents stay informed at every milestone.',
+    },
+  ],
+  dailySchedule: [
+    { time: '7:30 AM', title: 'Warm Welcome & Morning Assembly', detail: 'Greetings, Dua, national values, and positive start to the day.' },
+    { time: '8:00 AM', title: 'Montessori Practical & Sensorial Cycle', detail: 'Hands-on trays, sorting, pouring, buttoning, and concentration work.' },
+    { time: '9:30 AM', title: 'Phonics, Language & Story Circle', detail: 'English sounds, Urdu letters, vocabulary cards, and speaking time.' },
+    { time: '10:30 AM', title: 'Snack Break & Good Manners', detail: 'Handwashing, eating etiquette, sharing, and outdoor fresh air.' },
+    { time: '11:00 AM', title: 'Numeracy, Art & Discovery', detail: 'Counting beads, shapes, painting, clay craft, and general knowledge.' },
+    { time: '12:30 PM', title: 'Nazra, Review & Safe Dispersal', detail: 'Short Islamic reminders, diary notes, and joyful home-time handover.' },
+  ],
+  parentStatements: [
+    {
+      headline: 'Every Great Future Begins with a Joyful First School',
+      statement:
+        'A child’s earliest school memories shape how they view learning for life. At Educare Kids Grammar School Notak, children walk in smiling, learn without fear, and build real confidence step by step.',
+      note: 'Warm Early-Years Transition',
+    },
+    {
+      headline: 'Choose Understanding Over Rote Memorization',
+      statement:
+        'When young minds touch, build, sort, and speak what they learn, lessons stay forever. Our Montessori approach replaces heavy pressure with curiosity, real comprehension, and joyful discovery.',
+      note: 'Active Hands-On Learning',
+    },
+    {
+      headline: 'Academic Strength Rooted in Character & Values',
+      statement:
+        'Marks matter, yet manners, honesty, respect for parents, and self-discipline matter even more. We partner closely with families so every student shines both in class and at home.',
+      note: 'Balanced Moral & Academic Growth',
+    },
+    {
+      headline: 'Quality Montessori Education Every Family Can Afford',
+      statement:
+        'Parents in Ali Town, Notak should not have to travel far or bear heavy fees for a modern, caring school. Educare delivers high standards, dedicated teachers, and transparent fees right in your neighborhood.',
+      note: 'Trusted Local Excellence',
+    },
+  ],
+  uniqueReasons: [
+    {
+      number: '01',
+      title: 'Unique Montessori-First Approach',
+      description: 'Combining classic Montessori materials with structured grammar school academics for effortless primary readiness.',
+    },
+    {
+      number: '02',
+      title: 'Strong Spoken English & Basic Numeracy',
+      description: 'Confidence in everyday communication, clear handwriting, phonics reading, and logical number sense from day one.',
+    },
+    {
+      number: '03',
+      title: 'Safe Neighborhood Campus in Ali Town',
+      description: 'A clean, family-trusted campus where parents can visit anytime, meet teachers directly, and stay connected.',
+    },
+    {
+      number: '04',
+      title: 'Honest, Transparent Fee Structure',
+      description: 'Straightforward Rs. 1,500 monthly tuition with caring full-week instruction and regular progress reporting.',
+    },
+  ],
   images: {
     banner: '/assets/school/ekgs-hero-campus.jpg',
     playgroup: '/assets/school/ekgs-playgroup-montessori.jpg',

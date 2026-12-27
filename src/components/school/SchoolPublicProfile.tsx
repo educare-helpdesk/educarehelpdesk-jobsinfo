@@ -16,6 +16,7 @@ import {
   GraduationCap,
 } from 'lucide-react';
 import { SCHOOL_OFFICIAL_PROFILE, formatCurrency } from '../../types/schoolTypes';
+import { MontessoriShowcaseSection } from './MontessoriShowcaseSection';
 
 interface SchoolPublicProfileProps {
   onOpenOnlineAdmission?: () => void;
@@ -72,6 +73,7 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
             <img
               src={p.images.banner}
               alt="Educare Kids Grammar School Notak Official Banner"
+              referrerPolicy="no-referrer"
               className="w-full h-auto max-h-[420px] object-contain mx-auto block"
             />
           </div>
@@ -119,12 +121,43 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
         </section>
       )}
 
+      {/* Quick Section Jump Bar */}
+      <nav
+        aria-label="School profile sections"
+        className="flex items-center gap-1.5 p-1.5 bg-white border border-sky-200 rounded-2xl overflow-x-auto scrollbar-none no-print"
+      >
+        {[
+          { id: 'school-admission-advertisement', label: 'Admission Ad' },
+          { id: 'school-mission-vision', label: 'Mission & Vision' },
+          { id: 'school-montessori-areas', label: 'Montessori Pillars' },
+          { id: 'school-montessori-features', label: 'School Features' },
+          { id: 'school-parent-statements', label: 'Why Choose Us' },
+          { id: 'school-programs-fees', label: 'Programs & Fees' },
+          { id: 'school-gallery', label: 'Campus Photos' },
+        ].map((nav) => (
+          <button
+            key={nav.id}
+            type="button"
+            onClick={() => {
+              document.getElementById(nav.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+            className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-sky-50/70 hover:bg-blue-700 text-blue-950 hover:text-white text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+          >
+            {nav.label}
+          </button>
+        ))}
+      </nav>
+
+      {/* Complete Montessori Features, Mission & Vision, Admission Advertisement, Parent Statements & Pictures */}
+      <MontessoriShowcaseSection onOpenOnlineAdmission={onOpenOnlineAdmission} />
+
       {/* Playgroup & Montessori Split */}
-      <section className="bg-gradient-to-br from-sky-50/70 via-white to-amber-50/60 border border-sky-200 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center shadow-xs">
+      <section className="bg-gradient-to-br from-sky-50/70 via-white to-amber-50/60 border border-sky-200 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xs">
         <div className="lg:col-span-5 bg-sky-100/60">
           <img
             src={p.images.playgroup}
             alt="Educare Kids Grammar School Playgroup student"
+            referrerPolicy="no-referrer"
             className="w-full h-72 sm:h-80 lg:h-full object-cover object-top"
           />
         </div>
@@ -197,7 +230,7 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
       </section>
 
       {/* Programs & Classes */}
-      <section className="bg-white border border-sky-200 rounded-3xl p-6 sm:p-7 space-y-4 shadow-xs">
+      <section id="school-programs-fees" className="bg-white border border-sky-200 rounded-3xl p-6 sm:p-7 space-y-4 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-100 pb-3">
           <div>
             <h3 className="text-xl font-extrabold font-serif text-blue-950">
@@ -299,7 +332,7 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
       </section>
 
       {/* School Life & Montessori Activities */}
-      <section className="space-y-4">
+      <section id="school-gallery" className="space-y-4">
         <div className="space-y-1">
           <h3 className="text-xl font-extrabold font-serif text-blue-950">
             School Life &amp; Montessori Activities
@@ -313,6 +346,7 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
           <img
             src={p.images.activities}
             alt="Educare Kids Grammar School activities"
+            referrerPolicy="no-referrer"
             className="w-full h-auto object-cover"
           />
         </div>
@@ -327,6 +361,7 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
                 <img
                   src={item.src}
                   alt={item.alt}
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
               </div>
