@@ -17,6 +17,8 @@ import {
 } from 'lucide-react';
 import { SCHOOL_OFFICIAL_PROFILE, formatCurrency } from '../../types/schoolTypes';
 import { MontessoriShowcaseSection } from './MontessoriShowcaseSection';
+import { SchoolExtrasSection } from './SchoolExtrasSection';
+import { PreClassesSyllabusSection } from './PreClassesSyllabusSection';
 
 interface SchoolPublicProfileProps {
   onOpenOnlineAdmission?: () => void;
@@ -131,8 +133,11 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
           { id: 'school-mission-vision', label: 'Mission & Vision' },
           { id: 'school-montessori-areas', label: 'Montessori Pillars' },
           { id: 'school-montessori-features', label: 'School Features' },
-          { id: 'school-parent-statements', label: 'Why Choose Us' },
-          { id: 'school-programs-fees', label: 'Programs & Fees' },
+          { id: 'school-pre-classes-syllabus', label: 'Pre-Classes Syllabus' },
+          { id: 'school-fee-calculator', label: 'Fee Estimator' },
+          { id: 'school-events-activities', label: 'Events & Sports' },
+          { id: 'school-admission-checklist', label: 'Checklist' },
+          { id: 'school-parent-faqs', label: 'FAQs' },
           { id: 'school-gallery', label: 'Campus Photos' },
         ].map((nav) => (
           <button
@@ -373,6 +378,12 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
           ))}
         </div>
       </section>
+
+      {/* Complete Pre-Classes Syllabus (Playgroup, Montessori, Advanced Montessori, Nursery) */}
+      <PreClassesSyllabusSection />
+
+      {/* Interactive Fee Estimator, Co-Curricular Events, Document Checklist, Promises & Parent FAQs */}
+      <SchoolExtrasSection onOpenOnlineAdmission={onOpenOnlineAdmission} />
 
       {/* Admissions Open Bottom Call-to-Action & Group Info */}
       <section className="bg-blue-900 bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-800 text-white rounded-3xl p-6 sm:p-8 border border-blue-700 space-y-5 shadow-md">
