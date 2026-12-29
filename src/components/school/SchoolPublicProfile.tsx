@@ -126,7 +126,7 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
       {/* Quick Section Jump Bar */}
       <nav
         aria-label="School profile sections"
-        className="flex items-center gap-1.5 p-1.5 bg-white border border-sky-200 rounded-2xl overflow-x-auto scrollbar-none no-print"
+        className="flex flex-wrap items-center gap-1.5 p-2 bg-white border border-sky-200 rounded-2xl no-print"
       >
         {[
           { id: 'school-admission-advertisement', label: 'Admission Ad' },

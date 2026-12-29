@@ -1,5 +1,11 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Header, PORTAL_NAV_ITEMS } from './components/Header';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import {
+  Header,
+  PORTAL_NAV_ITEMS,
+  MEGA_MENU_CATEGORIES,
+  FEATURED_NAV_IDS,
+  MegaMenuKey,
+} from './components/Header';
 import {
   buildPortalTabHref,
   resolveInitialTabFromLocation,
@@ -40,11 +46,11 @@ import {
   FileDown,
   Sparkles,
   Menu,
-  ChevronLeft,
-  ChevronRight,
 } from 'lucide-react';
 
+type NavGroupFilter = 'top' | MegaMenuKey | 'all';
 const VALID_TAB_IDS = PORTAL_NAV_ITEMS.map((item) => item.id);
+const FEATURED_ID_SET = new Set<string>(FEATURED_NAV_IDS);
 
 export default function App() {
   const [activeTab, setActiveTabState] = useState<string>(() =>
@@ -55,16 +61,32 @@ export default function App() {
   const [isInquiryModalOpen, setIsInquiryModalOpen] = useState<boolean>(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const [paperPreset, setPaperPreset] = useState<PaperMakerLaunchPreset | null>(null);
-  const quickBarRef = useRef<HTMLDivElement>(null);
+  const [navGroup, setNavGroup] = useState<NavGroupFilter>(() => {
+    const initial = resolveInitialTabFromLocation(VALID_TAB_IDS, 'programs');
+    if (FEATURED_ID_SET.has(initial)) return 'top';
+    const match = PORTAL_NAV_ITEMS.find((i) => i.id === initial);
+    return match ? match.menuGroup : 'top';
+  });
 
   const setActiveTab = useCallback((tab: string) => {
     setActiveTabState(tab);
     syncUrlWithTab(tab);
+    setNavGroup((prev) => {
+      if (prev === 'all') return prev;
+      if (FEATURED_ID_SET.has(tab)) return prev === 'top' ? prev : prev;
+      const match = PORTAL_NAV_ITEMS.find((i) => i.id === tab);
+      return match ? match.menuGroup : prev;
+    });
   }, []);
 
   useEffect(() => {
     const handlePopState = () => {
-      setActiveTabState(resolveInitialTabFromLocation(VALID_TAB_IDS, 'programs'));
+      const next = resolveInitialTabFromLocation(VALID_TAB_IDS, 'programs');
+      setActiveTabState(next);
+      if (!FEATURED_ID_SET.has(next)) {
+        const match = PORTAL_NAV_ITEMS.find((i) => i.id === next);
+        if (match) setNavGroup(match.menuGroup);
+      }
     };
     window.addEventListener('popstate', handlePopState);
     window.addEventListener('hashchange', handlePopState);
@@ -73,6 +95,16 @@ export default function App() {
       window.removeEventListener('hashchange', handlePopState);
     };
   }, []);
+
+  const visibleNavItems = useMemo(() => {
+    if (navGroup === 'all') return PORTAL_NAV_ITEMS;
+    if (navGroup === 'top') {
+      return FEATURED_NAV_IDS.map((id) => PORTAL_NAV_ITEMS.find((i) => i.id === id)).filter(
+        (item): item is (typeof PORTAL_NAV_ITEMS)[number] => Boolean(item)
+      );
+    }
+    return PORTAL_NAV_ITEMS.filter((item) => item.menuGroup === navGroup);
+  }, [navGroup]);
 
   const handleLaunchPaperMaker = (preset: PaperMakerLaunchPreset) => {
     setPaperPreset({ ...preset, nonce: Date.now() });
@@ -93,13 +125,6 @@ export default function App() {
     setIsInquiryModalOpen(true);
   };
 
-  const scrollQuickBar = (dir: 'left' | 'right') => {
-    quickBarRef.current?.scrollBy({
-      left: dir === 'left' ? -260 : 260,
-      behavior: 'smooth',
-    });
-  };
-
   return (
     <div className="min-h-screen bg-sky-50 bg-gradient-to-br from-sky-50 via-white to-emerald-50/70 text-slate-900 font-sans flex flex-col selection:bg-amber-200 selection:text-slate-900">
       {/* Top Header with Dropdown & Mega Menu */}
@@ -111,31 +136,61 @@ export default function App() {
         setIsMobileMenuOpen={setIsMobileMenuOpen}
       />
 
-      {/* Non-Sticky Quick Portal Ribbon for 1-Click Access Across All Tools */}
+      {/* Organized Quick Portal Navigation Bar (Grouped, Zero Horizontal Clipping) */}
       <nav
         aria-label="Quick portal navigation bar"
         className="bg-white/95 border-b border-sky-200 no-print shadow-2xs"
       >
-        <div className="max-w-7xl mx-auto px-2 sm:px-6 relative flex items-center gap-1 py-2">
-          <button
-            type="button"
-            onClick={() => scrollQuickBar('left')}
-            className="hidden md:flex w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 items-center justify-center shrink-0 border border-slate-200 cursor-pointer"
-            aria-label="Scroll quick links left"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
+          {/* Category Filter Row */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1 bg-sky-50 border border-sky-200 rounded-xl p-1 overflow-x-auto scrollbar-none">
+              <button
+                type="button"
+                onClick={() => setNavGroup('top')}
+                className={`min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  navGroup === 'top'
+                    ? 'bg-white text-blue-900 shadow-2xs'
+                    : 'text-slate-600 hover:text-blue-900'
+                }`}
+              >
+                Quick Access ({FEATURED_NAV_IDS.length})
+              </button>
+              {MEGA_MENU_CATEGORIES.map((cat) => {
+                const count = PORTAL_NAV_ITEMS.filter((i) => i.menuGroup === cat.key).length;
+                const active = navGroup === cat.key;
+                return (
+                  <button
+                    key={cat.key}
+                    type="button"
+                    onClick={() => setNavGroup(cat.key)}
+                    className={`min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-white text-blue-900 shadow-2xs'
+                        : 'text-slate-600 hover:text-blue-900'
+                    }`}
+                  >
+                    {cat.label} ({count})
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => setNavGroup('all')}
+                className={`min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  navGroup === 'all'
+                    ? 'bg-blue-700 text-white shadow-2xs'
+                    : 'text-blue-800 hover:bg-white'
+                }`}
+              >
+                All ({PORTAL_NAV_ITEMS.length})
+              </button>
+            </div>
+          </div>
 
-          <div
-            ref={quickBarRef}
-            onWheel={(e) => {
-              if (e.deltaY !== 0) {
-                e.currentTarget.scrollLeft += e.deltaY;
-              }
-            }}
-            className="flex-1 flex items-center gap-1.5 overflow-x-auto scrollbar-none scroll-smooth"
-          >
-            {PORTAL_NAV_ITEMS.map((item) => {
+          {/* Neat Wrapped Navigation Tabs (All Visible, Zero Cut-Off) */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {visibleNavItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
               return (
@@ -149,14 +204,14 @@ export default function App() {
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }
                   }}
-                  className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors border cursor-pointer ${
+                  className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors border cursor-pointer ${
                     isActive
                       ? 'bg-blue-700 bg-gradient-to-r from-blue-700 to-teal-600 text-white border-blue-800 shadow-xs'
-                      : 'bg-sky-50/80 hover:bg-amber-50 text-slate-800 hover:text-blue-900 border-sky-200 hover:border-amber-300'
+                      : 'bg-sky-50/70 hover:bg-amber-50 text-slate-800 hover:text-blue-900 border-sky-200 hover:border-amber-300'
                   }`}
                 >
                   <Icon
-                    className={`w-3.5 h-3.5 ${
+                    className={`w-3.5 h-3.5 shrink-0 ${
                       isActive ? 'text-amber-300' : 'text-teal-700'
                     }`}
                   />
@@ -165,15 +220,6 @@ export default function App() {
               );
             })}
           </div>
-
-          <button
-            type="button"
-            onClick={() => scrollQuickBar('right')}
-            className="hidden md:flex w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 items-center justify-center shrink-0 border border-slate-200 cursor-pointer"
-            aria-label="Scroll quick links right"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
         </div>
       </nav>
 

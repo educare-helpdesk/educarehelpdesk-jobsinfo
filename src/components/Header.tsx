@@ -43,7 +43,18 @@ interface HeaderProps {
   setIsMobileMenuOpen?: (open: boolean) => void;
 }
 
-type MegaMenuKey = 'admissions' | 'study-tools' | 'career' | 'portals';
+export type MegaMenuKey = 'admissions' | 'study-tools' | 'career' | 'portals';
+
+export const FEATURED_NAV_IDS = [
+  'programs',
+  'school-system',
+  'school-admission-form',
+  'bise-sargodha',
+  'paper-maker',
+  'ai-solver',
+  'forms-download',
+  'contact',
+] as const;
 
 export interface PortalNavItem {
   id: string;
@@ -57,6 +68,7 @@ export interface PortalNavItem {
 }
 
 export const PORTAL_NAV_ITEMS: PortalNavItem[] = [
+  // --- 1. Admissions & Boards ---
   {
     id: 'programs',
     label: 'AIOU Programs (Matric to Ph.D.)',
@@ -66,26 +78,6 @@ export const PORTAL_NAV_ITEMS: PortalNavItem[] = [
     menuGroup: 'admissions',
     tag: 'All 9 Levels',
     desc: 'Browse degree catalogs, eligibility criteria & semester courses',
-  },
-  {
-    id: 'student-sheet',
-    label: 'Students Detail Sheet (Owner Login)',
-    shortLabel: 'Students Sheet',
-    icon: FileSpreadsheet,
-    iconBg: 'bg-emerald-900 text-amber-300',
-    menuGroup: 'portals',
-    tag: 'Owner Only',
-    desc: 'Owner-locked AIOU student ledger, live formulas & Excel/PDF/JPG exports',
-  },
-  {
-    id: 'school-system',
-    label: 'Educare Kids Grammar School System Notak',
-    shortLabel: 'School System',
-    icon: GraduationCap,
-    iconBg: 'bg-emerald-950 text-amber-300',
-    menuGroup: 'portals',
-    tag: 'Full ERP',
-    desc: 'Complete school management: admissions, fees, 3-copy challans, attendance, exams, staff payroll & notices',
   },
   {
     id: 'school-admission-form',
@@ -107,6 +99,28 @@ export const PORTAL_NAV_ITEMS: PortalNavItem[] = [
     tag: 'Press Note 24',
     desc: 'Sargodha Board 9th, 10th, 11th & 12th schedules, fees & QR challans',
   },
+  {
+    id: 'academic-calendar',
+    label: 'Academic Calendar (2026–2027)',
+    shortLabel: 'Academic Calendar',
+    icon: CalendarDays,
+    iconBg: 'bg-teal-600 text-white',
+    menuGroup: 'admissions',
+    tag: 'Deadlines',
+    desc: 'Official AIOU timeline for admissions, assignments & final exams',
+  },
+  {
+    id: 'academic-updates',
+    label: 'Live Academic Updates Hub',
+    shortLabel: 'Academic Updates',
+    icon: Newspaper,
+    iconBg: 'bg-rose-600 text-white',
+    menuGroup: 'admissions',
+    tag: 'Verified Alerts',
+    desc: 'Real-time university notices and board announcements',
+  },
+
+  // --- 2. Study & AI Tools ---
   {
     id: 'paper-maker',
     label: 'Punjab Boards Paper Maker (9th–12th)',
@@ -136,26 +150,6 @@ export const PORTAL_NAV_ITEMS: PortalNavItem[] = [
     menuGroup: 'study-tools',
     tag: '2027 Prep Hub',
     desc: 'Chapter-wise, 1st/2nd Half, Full Book test schedule, Smart Syllabus, 2027 Date Sheet, Guess Papers & Exam Tips',
-  },
-  {
-    id: 'academic-calendar',
-    label: 'Academic Calendar (2026–2027)',
-    shortLabel: 'Academic Calendar',
-    icon: CalendarDays,
-    iconBg: 'bg-teal-600 text-white',
-    menuGroup: 'admissions',
-    tag: 'Deadlines',
-    desc: 'Official AIOU timeline for admissions, assignments & final exams',
-  },
-  {
-    id: 'academic-updates',
-    label: 'Live Academic Updates Hub',
-    shortLabel: 'Academic Updates',
-    icon: Newspaper,
-    iconBg: 'bg-rose-600 text-white',
-    menuGroup: 'admissions',
-    tag: 'Verified Alerts',
-    desc: 'Real-time university notices and board announcements',
   },
   {
     id: 'ai-solver',
@@ -235,6 +229,8 @@ export const PORTAL_NAV_ITEMS: PortalNavItem[] = [
     menuGroup: 'study-tools',
     desc: 'Compute exact tuition, technology & late admission fees',
   },
+
+  // --- 3. Career & Schemes ---
   {
     id: 'jobs',
     label: 'Govt Jobs (PPSC / Police / DEO)',
@@ -273,6 +269,28 @@ export const PORTAL_NAV_ITEMS: PortalNavItem[] = [
     iconBg: 'bg-sky-700 text-white',
     menuGroup: 'career',
     desc: 'Punjab Education Foundation QAT, admissions & partner notices',
+  },
+
+  // --- 4. Forms & Portals ---
+  {
+    id: 'school-system',
+    label: 'Educare Kids Grammar School System Notak',
+    shortLabel: 'School System',
+    icon: GraduationCap,
+    iconBg: 'bg-emerald-950 text-amber-300',
+    menuGroup: 'portals',
+    tag: 'Full ERP',
+    desc: 'Complete school management: admissions, fees, 3-copy challans, attendance, exams, staff payroll & notices',
+  },
+  {
+    id: 'student-sheet',
+    label: 'Students Detail Sheet (Owner Login)',
+    shortLabel: 'Students Sheet',
+    icon: FileSpreadsheet,
+    iconBg: 'bg-emerald-900 text-amber-300',
+    menuGroup: 'portals',
+    tag: 'Owner Only',
+    desc: 'Owner-locked AIOU student ledger, live formulas & Excel/PDF/JPG exports',
   },
   {
     id: 'forms-download',
@@ -322,7 +340,7 @@ export const PORTAL_NAV_ITEMS: PortalNavItem[] = [
   },
 ];
 
-const MEGA_MENU_CATEGORIES: {
+export const MEGA_MENU_CATEGORIES: {
   key: MegaMenuKey;
   label: string;
   headline: string;
