@@ -263,26 +263,73 @@ export const SCHOOL_OFFICIAL_PROFILE = {
     },
   ],
   images: {
-    banner: '/assets/school/ekgs-hero-campus.jpg',
+    banner: '/assets/aistudio/Welcome_to_Educare_Kids_School_4e66fedf.png',
+    principal: '/assets/aistudio/Principal_Kiran_Batool_at_Educare_Kids_School_5ebd16c4.png',
+    uniform: '/assets/aistudio/Young_Student_in_School_Uniform_e773eac9.png',
+    shapesPoster: '/assets/aistudio/Let_s_Learn_Shapes_Poster_ed5bbc17.png',
+    studyTipPoster: '/assets/aistudio/Study_Smart__Dream_Big_22bddcfa.png',
     playgroup: '/assets/school/ekgs-playgroup-montessori.jpg',
-    activities: '/assets/school/ekgs-school-activities.jpg',
-    calendar: '/assets/school/ekgs-calendar-classroom.jpg',
-    alphabet: '/assets/school/ekgs-alphabet-learning.jpg',
+    activities: '/assets/aistudio/FB_IMG_1728129755296_c2fb9379.jpg',
+    calendar: '/assets/aistudio/FB_IMG_1728129747845_d00cc614.jpg',
+    alphabet: '/assets/aistudio/aa_24673807.jpg',
   },
-  galleryActivities: [
+  learningPosters: [
     {
-      src: '/assets/school/ekgs-calendar-classroom.jpg',
-      alt: 'Educare Kids Grammar School calendar classroom activity',
-      title: 'Calendar & Classroom Learning',
+      src: '/assets/aistudio/Let_s_Learn_Shapes_Poster_ed5bbc17.png',
+      alt: "Educare Kids Grammar School Notak — Let's Learn Shapes poster",
+      title: "Let's Learn Shapes! (Daily Visual Lesson)",
       caption:
-        'Children learn months and classroom concepts through colourful, child-friendly learning displays.',
+        'Fun activity-based shapes learning covering Circle, Square, Triangle, Rectangle, Star, and Heart to build observation and early creativity.',
     },
     {
-      src: '/assets/school/ekgs-alphabet-learning.jpg',
-      alt: 'Educare Kids Grammar School alphabet learning activity',
-      title: 'Alphabet Recognition',
+      src: '/assets/aistudio/Study_Smart__Dream_Big_22bddcfa.png',
+      alt: 'Educare Kids Grammar School Notak — Study Tip of the Day poster',
+      title: 'Study Tip of the Day — Make a Study Plan!',
       caption:
-        'Visual alphabet activities support early literacy, letter recognition and confident classroom participation.',
+        'Helping students build focus, time management, homework confidence, and practical computer skills alongside Educare Help Desk.',
+    },
+  ],
+  phonicsPosters: [
+    {
+      src: '/assets/aistudio/aa_24673807.jpg',
+      alt: 'Phonics flashcard poster for letter a with apple, ant, astronaut, airplane, axe, and alligator',
+      letter: 'a /æ/',
+      words: 'apple · ant · astronaut · airplane · axe · alligator',
+    },
+    {
+      src: '/assets/aistudio/bb_bbcd3716.jpg',
+      alt: 'Phonics flashcard poster for letter b with bear, ball, bag, boat, butterfly, and banana',
+      letter: 'b /bi:/',
+      words: 'bear · ball · bag · boat · butterfly · banana',
+    },
+    {
+      src: '/assets/aistudio/cc_833a095c.jpg',
+      alt: 'Phonics flashcard poster for letter c with cat, carrot, car, crab, cake, and cow',
+      letter: 'c /k/',
+      words: 'cat · carrot · car · crab · cake · cow',
+    },
+  ],
+  galleryActivities: [
+    {
+      src: '/assets/aistudio/FB_IMG_1728129747845_d00cc614.jpg',
+      alt: 'Bright classroom reading corner with tree bookshelf and colorful 1 to 100 number chart wall',
+      title: 'Reading Corner & 1–100 Number Wall',
+      caption:
+        'Inviting library tree and bold colorful 1–100 counting chart helping early learners recognize numbers and love reading.',
+    },
+    {
+      src: '/assets/aistudio/FB_IMG_1728129588711_678b86c6.jpg',
+      alt: 'Montessori classroom display shelf decorated with colorful butterflies and flowers',
+      title: 'Butterfly & Flower Creative Display',
+      caption:
+        'Organized, child-friendly shelves decorated with handmade butterflies, flowers, and color-coded learning bins.',
+    },
+    {
+      src: '/assets/aistudio/FB_IMG_1728129786687_0cc5befa.jpg',
+      alt: 'Cheerful early-years room with colorful 1 to 10 caterpillar number wall and Montessori cubbies',
+      title: '1–10 Number Caterpillar & Play Area',
+      caption:
+        'Playful counting caterpillar, open cubby shelves, chalkboard corner, and soft rug built for joyful discovery.',
     },
   ],
 } as const;

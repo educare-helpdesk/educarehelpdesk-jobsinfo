@@ -842,6 +842,39 @@ export const PreClassesSyllabusSection: React.FC = () => {
           </div>
         </div>
 
+        {/* Visual Phonics Flashcards (a, b, c) */}
+        <div className="space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <h4 className="text-base font-extrabold font-serif text-blue-950">
+              Visual Phonics Flashcards (a, b, c)
+            </h4>
+            <span className="text-xs font-semibold text-teal-700">
+              Playgroup · Montessori · Nursery
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {SCHOOL_OFFICIAL_PROFILE.phonicsPosters.map((card) => (
+              <figure
+                key={card.letter}
+                className="bg-white border border-sky-200 rounded-2xl overflow-hidden flex flex-col shadow-2xs"
+              >
+                <div className="bg-slate-50 p-2 flex items-center justify-center border-b border-sky-100">
+                  <img
+                    src={card.src}
+                    alt={card.alt}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-auto object-contain rounded-xl block"
+                  />
+                </div>
+                <figcaption className="p-3.5 text-center space-y-0.5">
+                  <div className="text-sm font-extrabold text-blue-950">{card.letter}</div>
+                  <div className="text-xs text-slate-600">{card.words}</div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+
         {/* Subject-wise Syllabus Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {selectedSyllabus.subjects.map((subj) => {

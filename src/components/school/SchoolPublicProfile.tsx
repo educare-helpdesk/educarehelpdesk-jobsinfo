@@ -14,6 +14,8 @@ import {
   Mail,
   ExternalLink,
   GraduationCap,
+  CheckCircle2,
+  Shirt,
 } from 'lucide-react';
 import { SCHOOL_OFFICIAL_PROFILE, formatCurrency } from '../../types/schoolTypes';
 import { MontessoriShowcaseSection } from './MontessoriShowcaseSection';
@@ -71,12 +73,12 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
           <div className="bg-blue-700 bg-gradient-to-r from-blue-700 via-teal-600 to-emerald-600 text-amber-200 text-center text-xs font-bold tracking-wide px-4 py-2.5">
             {p.shortBannerText}
           </div>
-          <div className="bg-sky-50/50 border-b border-sky-200">
+          <div className="bg-emerald-50/40 border-b border-sky-200 p-2 sm:p-4">
             <img
               src={p.images.banner}
-              alt="Educare Kids Grammar School Notak Official Banner"
+              alt="Welcome to Educare Kids Grammar School Notak — Admissions Open"
               referrerPolicy="no-referrer"
-              className="w-full h-auto max-h-[420px] object-contain mx-auto block"
+              className="w-full h-auto max-h-[540px] object-contain mx-auto block rounded-2xl"
             />
           </div>
           <div className="p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -130,9 +132,12 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
       >
         {[
           { id: 'school-admission-advertisement', label: 'Admission Ad' },
+          { id: 'school-principal', label: 'Principal' },
           { id: 'school-mission-vision', label: 'Mission & Vision' },
+          { id: 'school-uniform', label: 'Uniform' },
           { id: 'school-montessori-areas', label: 'Montessori Pillars' },
           { id: 'school-montessori-features', label: 'School Features' },
+          { id: 'school-learning-posters', label: 'Posters' },
           { id: 'school-pre-classes-syllabus', label: 'Pre-Classes Syllabus' },
           { id: 'school-fee-calculator', label: 'Fee Estimator' },
           { id: 'school-events-activities', label: 'Events & Sports' },
@@ -153,8 +158,94 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
         ))}
       </nav>
 
+      {/* Principal's Message & Leadership Portrait */}
+      <section
+        id="school-principal"
+        className="bg-white border border-emerald-200 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xs"
+      >
+        <div className="lg:col-span-6 bg-emerald-50/50 p-3 sm:p-4 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-emerald-100">
+          <img
+            src={p.images.principal}
+            alt="Principal Kiran Batool at Educare Kids Grammar School Notak"
+            referrerPolicy="no-referrer"
+            className="w-full h-auto max-h-[420px] object-contain rounded-2xl block"
+          />
+        </div>
+        <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center space-y-4">
+          <div className="space-y-1">
+            <div className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+              Leadership &amp; Guidance · {p.schoolName}
+            </div>
+            <h3 className="text-2xl font-extrabold font-serif text-blue-950">
+              Message from Principal Kiran Batool
+            </h3>
+          </div>
+          <p className="text-sm text-slate-700 leading-relaxed">
+            Guided by Quaid-e-Azam’s golden motto of <strong>Faith, Unity, and Discipline</strong> and Allama Iqbal’s message of self-belief, we welcome every child into a warm, disciplined, and joyful campus where strong foundations and noble character grow side by side.
+          </p>
+          <p className="text-sm text-slate-700 leading-relaxed">
+            Our dedicated faculty combines child psychology, modern Montessori methods, and close parent communication so every student learns with curiosity, confidence, and pride.
+          </p>
+          <div className="pt-3 border-t border-emerald-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-bold text-emerald-900">Together for a Better Tomorrow</span>
+            <span className="text-slate-600">{p.mottoLine}</span>
+          </div>
+        </div>
+      </section>
+
       {/* Complete Montessori Features, Mission & Vision, Admission Advertisement, Parent Statements & Pictures */}
       <MontessoriShowcaseSection onOpenOnlineAdmission={onOpenOnlineAdmission} />
+
+      {/* Official School Uniform Showcase */}
+      <section
+        id="school-uniform"
+        className="bg-white border border-sky-200 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xs"
+      >
+        <div className="lg:col-span-5 bg-slate-50 p-4 sm:p-5 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-sky-100">
+          <img
+            src={p.images.uniform}
+            alt="Educare Kids Grammar School Notak student in official school uniform: black pant, white shirt, and green striped tie"
+            referrerPolicy="no-referrer"
+            className="w-full max-w-[360px] h-auto max-h-[480px] object-contain rounded-2xl shadow-2xs block"
+          />
+        </div>
+        <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-4">
+          <div className="space-y-1">
+            <div className="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
+              <Shirt className="w-4 h-4 shrink-0" />
+              <span>Discipline &amp; Identity</span>
+            </div>
+            <h3 className="text-2xl font-extrabold font-serif text-blue-950">
+              Official School Uniform
+            </h3>
+            <p className="text-sm text-slate-700 leading-relaxed">
+              Our neat and smart uniform reflects pride, cleanliness, and equality for every learner at {p.schoolName}.
+            </p>
+          </div>
+          <ul className="space-y-2.5 text-sm text-slate-800">
+            {[
+              { label: 'White Dress Shirt', detail: 'Clean, full-sleeve collared white shirt' },
+              { label: 'Black Pant', detail: 'Smart tailored black formal trousers' },
+              { label: 'Green Striped Tie', detail: 'Signature emerald green school tie' },
+              { label: 'Black Belt & Polished Shoes', detail: 'Neat black buckle belt and black school shoes' },
+            ].map((item) => (
+              <li
+                key={item.label}
+                className="flex items-start gap-2.5 p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-100"
+              >
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span>
+                  <strong className="text-blue-950">{item.label}:</strong>{' '}
+                  <span className="text-slate-700 text-xs sm:text-sm">{item.detail}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-slate-600 pt-1">
+            Uniform guidance and winter sweater details are provided at the campus office ({p.location}) during admission.
+          </p>
+        </div>
+      </section>
 
       {/* Playgroup & Montessori Split */}
       <section className="bg-gradient-to-br from-sky-50/70 via-white to-amber-50/60 border border-sky-200 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xs">
@@ -336,27 +427,77 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
         </div>
       </section>
 
+      {/* Official Learning Posters & Study Tips */}
+      <section id="school-learning-posters" className="space-y-4">
+        <div className="space-y-1">
+          <div className="text-xs font-bold text-teal-700 tracking-wide">
+            Daily Visual Learning &amp; Study Habits
+          </div>
+          <h3 className="text-xl sm:text-2xl font-extrabold font-serif text-blue-950">
+            Learning Posters &amp; Student Tips
+          </h3>
+          <p className="text-xs sm:text-sm text-slate-700">
+            Engaging classroom visuals and practical study guidance shared regularly with students and parents at {p.schoolName}.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {p.learningPosters.map((poster) => (
+            <article
+              key={poster.title}
+              className="bg-white border border-sky-200 rounded-3xl overflow-hidden flex flex-col shadow-xs"
+            >
+              <div className="bg-sky-50/50 p-3 flex items-center justify-center border-b border-sky-100">
+                <img
+                  src={poster.src}
+                  alt={poster.alt}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto max-h-[520px] object-contain rounded-2xl block"
+                />
+              </div>
+              <div className="p-5 space-y-1.5">
+                <h4 className="text-base font-extrabold font-serif text-blue-950">
+                  {poster.title}
+                </h4>
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  {poster.caption}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* School Life & Montessori Activities */}
       <section id="school-gallery" className="space-y-4">
         <div className="space-y-1">
           <h3 className="text-xl font-extrabold font-serif text-blue-950">
-            School Life &amp; Montessori Activities
+            School Life &amp; Montessori Classrooms
           </h3>
           <p className="text-xs sm:text-sm text-slate-700">
-            Real moments from EduCare Kids Grammar School Notak — our pre-classes and Montessori learners explore concepts through colourful displays, recognition activities and hands-on classroom learning.
+            Colorful, welcoming classrooms and learning corners at {p.schoolName} — designed so pre-classes and Montessori learners explore concepts through displays, numbers, reading, and joyful play.
           </p>
         </div>
 
-        <div className="bg-white border border-sky-200 rounded-3xl overflow-hidden shadow-xs">
-          <img
-            src={p.images.activities}
-            alt="Educare Kids Grammar School activities"
-            referrerPolicy="no-referrer"
-            className="w-full h-auto object-cover"
-          />
-        </div>
+        <article className="bg-white border border-sky-200 rounded-3xl overflow-hidden shadow-xs">
+          <div className="bg-sky-50/50">
+            <img
+              src={p.images.activities}
+              alt="Play, Learn and Grow Together colorful classroom wall mural"
+              referrerPolicy="no-referrer"
+              className="w-full h-auto max-h-[460px] object-contain mx-auto block"
+            />
+          </div>
+          <div className="p-5 border-t border-sky-100">
+            <h4 className="text-base font-extrabold font-serif text-blue-950">
+              Play, Learn and Grow… Together!
+            </h4>
+            <p className="text-xs sm:text-sm text-slate-700 mt-1">
+              Bright, joyful wall murals create an encouraging atmosphere where every child feels excited to participate, play, and learn alongside friends.
+            </p>
+          </div>
+        </article>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {p.galleryActivities.map((item) => (
             <div
               key={item.title}
@@ -370,7 +511,7 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="p-5 space-y-1">
+              <div className="p-5 space-y-1 flex-1">
                 <h4 className="text-sm font-bold text-blue-950">{item.title}</h4>
                 <p className="text-xs text-slate-700 leading-relaxed">{item.caption}</p>
               </div>
