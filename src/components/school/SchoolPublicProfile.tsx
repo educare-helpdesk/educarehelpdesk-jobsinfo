@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Phone,
   MessageCircle,
@@ -16,15 +16,31 @@ import {
   GraduationCap,
   CheckCircle2,
   Shirt,
+  LogIn,
+  LogOut,
+  AlertTriangle,
+  Lock,
 } from 'lucide-react';
 import { SCHOOL_OFFICIAL_PROFILE, formatCurrency } from '../../types/schoolTypes';
 import { MontessoriShowcaseSection } from './MontessoriShowcaseSection';
 import { SchoolExtrasSection } from './SchoolExtrasSection';
 import { PreClassesSyllabusSection } from './PreClassesSyllabusSection';
 
+export interface SchoolOwnerAuthControls {
+  onSignIn: () => void;
+  signingIn: boolean;
+  authError: string | null;
+  signedInEmail: string | null;
+  ownerEmail: string;
+  onSignOut: () => void;
+  isInIframe: boolean;
+}
+
 interface SchoolPublicProfileProps {
   onOpenOnlineAdmission?: () => void;
   showHeroBanner?: boolean;
+  ownerAuth?: SchoolOwnerAuthControls;
+  bottomLinksSlot?: React.ReactNode;
 }
 
 const WHY_ICONS = [BookOpen, HeartHandshake, ShieldCheck, Sparkles];
@@ -62,64 +78,188 @@ const PROGRAM_THEMES = [
 export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
   onOpenOnlineAdmission,
   showHeroBanner = true,
+  ownerAuth,
+  bottomLinksSlot,
 }) => {
   const p = SCHOOL_OFFICIAL_PROFILE;
+  const [activeJumpId, setActiveJumpId] = useState<string>('school-principal');
+
+  const jumpItems = [
+    { id: 'school-principal', label: 'Principal' },
+    { id: 'school-admission-advertisement', label: 'Admission Ad' },
+    { id: 'school-mission-vision', label: 'Mission & Vision' },
+    { id: 'school-uniform', label: 'Uniform' },
+    { id: 'school-montessori-areas', label: 'Montessori Pillars' },
+    { id: 'school-montessori-features', label: 'School Features' },
+    { id: 'school-learning-posters', label: 'Posters' },
+    { id: 'school-pre-classes-syllabus', label: 'Pre-Classes Syllabus' },
+    { id: 'school-fee-calculator', label: 'Fee Estimator' },
+    { id: 'school-events-activities', label: 'Events & Sports' },
+    { id: 'school-admission-checklist', label: 'Checklist' },
+    { id: 'school-parent-faqs', label: 'FAQs' },
+    { id: 'school-gallery', label: 'Campus Photos' },
+  ];
+
+  const handleJump = (id: string) => {
+    setActiveJumpId(id);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
-    <div className="space-y-6">
-      {/* Official Campus Banner */}
+    <div className="space-y-6 pb-8">
+      {/* Attractive School Dashboard Header (Immediate Entry Point) */}
       {showHeroBanner && (
-        <section className="bg-white border border-sky-200 rounded-3xl overflow-hidden shadow-xs">
-          <div className="bg-blue-700 bg-gradient-to-r from-blue-700 via-teal-600 to-emerald-600 text-amber-200 text-center text-xs font-bold tracking-wide px-4 py-2.5">
-            {p.shortBannerText}
-          </div>
-          <div className="bg-emerald-50/40 border-b border-sky-200 p-2 sm:p-4">
-            <img
-              src={p.images.banner}
-              alt="Welcome to Educare Kids Grammar School Notak — Admissions Open"
-              referrerPolicy="no-referrer"
-              className="w-full h-auto max-h-[540px] object-contain mx-auto block rounded-2xl"
-            />
-          </div>
-          <div className="p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="space-y-1.5 max-w-2xl">
-              <div className="text-xs font-bold text-blue-700 tracking-wide">
-                {p.groupName} · {p.mottoLine}
+        <section className="bg-white border border-sky-200 rounded-3xl overflow-hidden shadow-md">
+          <div className="bg-blue-900 bg-gradient-to-br from-blue-900 via-teal-800 to-emerald-800 text-white p-6 sm:p-8 lg:p-9 space-y-5">
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5">
+              <div className="space-y-2 max-w-2xl">
+                <div className="text-xs font-semibold text-amber-300 tracking-wide">
+                  {p.groupName} · {p.mottoLine} · {p.location}
+                </div>
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-serif text-white leading-tight [text-wrap:balance]">
+                  {p.schoolName}
+                </h1>
+                <p className="text-sm sm:text-base text-sky-100 leading-relaxed">
+                  {p.heroSummary}
+                </p>
               </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold font-serif text-slate-900">
-                {p.schoolName}
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                {p.heroSummary}
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              {onOpenOnlineAdmission && (
-                <button
-                  type="button"
-                  onClick={onOpenOnlineAdmission}
-                  className="min-h-[42px] px-4 py-2 rounded-xl bg-blue-700 bg-gradient-to-r from-blue-700 to-teal-600 hover:from-blue-600 hover:to-teal-500 text-white text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-xs"
+
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0 no-print">
+                {onOpenOnlineAdmission && (
+                  <button
+                    type="button"
+                    onClick={onOpenOnlineAdmission}
+                    className="min-h-[42px] px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-xs"
+                  >
+                    <FilePlus2 className="w-4 h-4" />
+                    <span>Online Admission Form</span>
+                  </button>
+                )}
+                <a
+                  href={p.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[42px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap shadow-xs"
                 >
-                  <FilePlus2 className="w-4 h-4 text-amber-300" />
-                  <span>Online Admission Form</span>
-                </button>
-              )}
-              <a
-                href={p.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[42px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap shadow-xs"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>Admission on WhatsApp</span>
-              </a>
-              <a
-                href={`tel:${p.phoneDisplay.replace(/[^0-9]/g, '')}`}
-                className="min-h-[42px] px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold inline-flex items-center gap-2 whitespace-nowrap shadow-xs"
-              >
-                <Phone className="w-4 h-4" />
-                <span>Call {p.phoneDisplay}</span>
-              </a>
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Admission on WhatsApp</span>
+                </a>
+                <a
+                  href={`tel:${p.phoneDisplay.replace(/[^0-9]/g, '')}`}
+                  className="min-h-[42px] px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap"
+                >
+                  <Phone className="w-4 h-4 text-amber-300" />
+                  <span className="tabular-nums">Call {p.phoneDisplay}</span>
+                </a>
+                {ownerAuth && (
+                  <button
+                    type="button"
+                    disabled={ownerAuth.signingIn}
+                    onClick={ownerAuth.onSignIn}
+                    className="min-h-[42px] px-4 py-2 rounded-xl bg-slate-950/35 hover:bg-slate-950/55 text-white border border-white/30 text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+                  >
+                    <LogIn className="w-4 h-4 text-amber-300" />
+                    <span>{ownerAuth.signingIn ? 'Signing in...' : 'Principal Sign In'}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Optional Owner Auth Feedback Only When Relevant */}
+            {ownerAuth && (ownerAuth.authError || ownerAuth.signedInEmail) && (
+              <div className="space-y-2.5 pt-2 border-t border-white/20 no-print">
+                {ownerAuth.authError && (
+                  <div className="bg-amber-950/75 border border-amber-400/50 rounded-xl p-3 text-xs font-semibold text-amber-200 flex items-start gap-2">
+                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-300" />
+                    <span>{ownerAuth.authError}</span>
+                  </div>
+                )}
+                {ownerAuth.signedInEmail && (
+                  <div className="bg-rose-950/65 border border-rose-400/40 rounded-xl p-3 text-xs text-amber-100 flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-start gap-2">
+                      <Lock className="w-4 h-4 shrink-0 mt-0.5 text-amber-300" />
+                      <span>
+                        Signed in as <strong>{ownerAuth.signedInEmail}</strong>. School records are restricted to <strong>{ownerAuth.ownerEmail}</strong>.
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={ownerAuth.onSignOut}
+                      className="min-h-[34px] px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      <span>Sign Out</span>
+                    </button>
+                  </div>
+                )}
+                {(ownerAuth.isInIframe || ownerAuth.authError) && typeof window !== 'undefined' && (
+                  <div className="bg-white/10 border border-white/25 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <p className="text-xs text-sky-100">
+                      Popup blocked inside the preview frame? Open in a full browser tab to sign in.
+                    </p>
+                    <a
+                      href={window.location.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[36px] inline-flex items-center justify-center gap-1.5 bg-white hover:bg-sky-50 text-blue-950 font-bold px-3.5 py-1.5 rounded-lg text-xs whitespace-nowrap shrink-0"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>Open in Full Window</span>
+                    </a>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* 4-Column At-a-Glance School Dashboard Strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-sky-100 bg-sky-50/45">
+            <div className="p-4 sm:px-6 flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
+                <GraduationCap className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-medium text-slate-600">Classes Offered</div>
+                <div className="text-sm sm:text-base font-extrabold text-blue-950 tabular-nums">
+                  Playgroup – Grade 5
+                </div>
+              </div>
+            </div>
+
+            <div className="p-4 sm:px-6 flex items-center gap-3 border-l border-sky-100 lg:border-l-0">
+              <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                <Wallet className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-medium text-slate-600">Monthly Tuition</div>
+                <div className="text-sm sm:text-base font-extrabold text-emerald-800 tabular-nums">
+                  {formatCurrency(p.fees.tuitionFeeMonthly)} / mo
+                </div>
+              </div>
+            </div>
+
+            <div className="p-4 sm:px-6 flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shrink-0">
+                <Clock className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-medium text-slate-600">School Timings</div>
+                <div className="text-sm sm:text-base font-extrabold text-slate-900 tabular-nums">
+                  {p.timings.preClasses}
+                </div>
+              </div>
+            </div>
+
+            <div className="p-4 sm:px-6 flex items-center gap-3 border-l border-sky-100 lg:border-l-0">
+              <div className="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0">
+                <MapPin className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-medium text-slate-600">Main Campus</div>
+                <div className="text-sm sm:text-base font-extrabold text-blue-950 truncate">
+                  {p.location}
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -128,34 +268,25 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
       {/* Quick Section Jump Bar */}
       <nav
         aria-label="School profile sections"
-        className="flex flex-wrap items-center gap-1.5 p-2 bg-white border border-sky-200 rounded-2xl no-print"
+        className="flex flex-wrap items-center gap-1.5 p-2 bg-white border border-sky-200 rounded-2xl shadow-2xs no-print"
       >
-        {[
-          { id: 'school-admission-advertisement', label: 'Admission Ad' },
-          { id: 'school-principal', label: 'Principal' },
-          { id: 'school-mission-vision', label: 'Mission & Vision' },
-          { id: 'school-uniform', label: 'Uniform' },
-          { id: 'school-montessori-areas', label: 'Montessori Pillars' },
-          { id: 'school-montessori-features', label: 'School Features' },
-          { id: 'school-learning-posters', label: 'Posters' },
-          { id: 'school-pre-classes-syllabus', label: 'Pre-Classes Syllabus' },
-          { id: 'school-fee-calculator', label: 'Fee Estimator' },
-          { id: 'school-events-activities', label: 'Events & Sports' },
-          { id: 'school-admission-checklist', label: 'Checklist' },
-          { id: 'school-parent-faqs', label: 'FAQs' },
-          { id: 'school-gallery', label: 'Campus Photos' },
-        ].map((nav) => (
-          <button
-            key={nav.id}
-            type="button"
-            onClick={() => {
-              document.getElementById(nav.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }}
-            className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-sky-50/70 hover:bg-blue-700 text-blue-950 hover:text-white text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
-          >
-            {nav.label}
-          </button>
-        ))}
+        {jumpItems.map((nav) => {
+          const isActive = activeJumpId === nav.id;
+          return (
+            <button
+              key={nav.id}
+              type="button"
+              onClick={() => handleJump(nav.id)}
+              className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                isActive
+                  ? 'bg-blue-700 bg-gradient-to-r from-blue-700 to-teal-600 text-white shadow-2xs'
+                  : 'bg-sky-50/80 hover:bg-sky-100 text-blue-950'
+              }`}
+            >
+              {nav.label}
+            </button>
+          );
+        })}
       </nav>
 
       {/* Principal's Message & Leadership Portrait */}
@@ -190,6 +321,21 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
             <span className="font-bold text-emerald-900">Together for a Better Tomorrow</span>
             <span className="text-slate-600">{p.mottoLine}</span>
           </div>
+        </div>
+      </section>
+
+      {/* Official Welcome Poster & Admissions Spotlight */}
+      <section className="bg-white border border-emerald-200 rounded-3xl overflow-hidden shadow-xs">
+        <div className="bg-blue-700 bg-gradient-to-r from-blue-700 via-teal-600 to-emerald-600 text-amber-200 text-center text-xs font-bold tracking-wide px-4 py-2">
+          {p.shortBannerText}
+        </div>
+        <div className="bg-emerald-50/40 p-3 sm:p-5 flex items-center justify-center">
+          <img
+            src={p.images.banner}
+            alt="Welcome to Educare Kids Grammar School Notak — Admissions Open"
+            referrerPolicy="no-referrer"
+            className="w-full h-auto max-h-[540px] object-contain mx-auto block rounded-2xl"
+          />
         </div>
       </section>
 
@@ -525,6 +671,9 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
 
       {/* Interactive Fee Estimator, Co-Curricular Events, Document Checklist, Promises & Parent FAQs */}
       <SchoolExtrasSection onOpenOnlineAdmission={onOpenOnlineAdmission} />
+
+      {/* Optional Shareable Direct Links Slot */}
+      {bottomLinksSlot}
 
       {/* Admissions Open Bottom Call-to-Action & Group Info */}
       <section className="bg-blue-900 bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-800 text-white rounded-3xl p-6 sm:p-8 border border-blue-700 space-y-5 shadow-md">
