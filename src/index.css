@@ -129,6 +129,43 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .print-page-break {
     page-break-before: always;
   }
+  body.prospectus-printing-mode {
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+  body.prospectus-printing-mode #root {
+    display: none !important;
+  }
+  body.prospectus-printing-mode #school-prospectus-print-root {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  body.prospectus-printing-mode .prospectus-page {
+    display: flex !important;
+    page-break-after: always;
+    break-after: page;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    min-height: 98vh;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.prospectus-printing-mode .prospectus-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  body.prospectus-printing-mode .prospectus-page * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
 }
 
 /* Legacy Browser Compatibility (Windows 7 Chrome 109 / Edge 109 / older Firefox & Safari):

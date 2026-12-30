@@ -20,12 +20,14 @@ import {
   LogOut,
   AlertTriangle,
   Lock,
+  Printer,
 } from 'lucide-react';
 import { SCHOOL_OFFICIAL_PROFILE, formatCurrency } from '../../types/schoolTypes';
 import { MontessoriShowcaseSection } from './MontessoriShowcaseSection';
 import { SchoolExtrasSection } from './SchoolExtrasSection';
 import { PreClassesSyllabusSection } from './PreClassesSyllabusSection';
 import { SchoolAutoSlideshow } from './SchoolAutoSlideshow';
+import { SchoolProspectusModal } from './SchoolProspectusModal';
 
 export interface SchoolOwnerAuthControls {
   onSignIn: () => void;
@@ -84,9 +86,11 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
 }) => {
   const p = SCHOOL_OFFICIAL_PROFILE;
   const [activeJumpId, setActiveJumpId] = useState<string>('school-slideshow');
+  const [prospectusOpen, setProspectusOpen] = useState<boolean>(false);
 
   const jumpItems = [
     { id: 'school-slideshow', label: 'Gallery Slideshow' },
+    { id: 'school-prospectus', label: 'Prospectus' },
     { id: 'school-principal', label: 'Principal' },
     { id: 'school-admission-advertisement', label: 'Admission Ad' },
     { id: 'school-mission-vision', label: 'Mission & Vision' },
@@ -159,6 +163,14 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
                   <span>Online Admission Form</span>
                 </button>
               )}
+              <button
+                type="button"
+                onClick={() => setProspectusOpen(true)}
+                className="min-h-[42px] px-4 py-2 rounded-xl bg-white hover:bg-sky-50 text-blue-950 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-xs"
+              >
+                <BookOpen className="w-4 h-4 text-blue-700" />
+                <span>School Prospectus</span>
+              </button>
               <a
                 href={p.whatsappUrl}
                 target="_blank"
@@ -314,6 +326,86 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
           );
         })}
       </nav>
+
+      {/* Official 8-Page School Prospectus Spotlight */}
+      <section
+        id="school-prospectus"
+        className="bg-blue-900 bg-gradient-to-br from-blue-900 via-teal-800 to-emerald-800 text-white rounded-3xl p-6 sm:p-8 border border-blue-700 shadow-md no-print"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-8 space-y-3">
+            <div className="text-xs font-bold text-amber-300 tracking-wide">
+              Official Booklet · Session 2026–2027 · 8 Colorful Printable Pages
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold font-serif text-white leading-tight [text-wrap:balance]">
+              {p.schoolName} — School Prospectus
+            </h2>
+            <p className="text-sm sm:text-base text-sky-100 leading-relaxed max-w-2xl">
+              Explore our complete illustrated prospectus containing Principal Kiran Batool’s message, Mission &amp; Vision, Montessori pillars, all school features, Pre-Classes syllabus, phonics &amp; learning posters, campus gallery, official uniform, fee structure, and enrollment guide.
+            </p>
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => setProspectusOpen(true)}
+                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-xs"
+              >
+                <BookOpen className="w-4 h-4" />
+                <span>Open Full Prospectus (8 Pages)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setProspectusOpen(true)}
+                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+              >
+                <Printer className="w-4 h-4 text-amber-300" />
+                <span>View &amp; Print PDF</span>
+              </button>
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`${p.schoolName} — Official Prospectus (2026–2027)\nClasses: Playgroup – Grade 5 | Tuition: ${formatCurrency(p.fees.tuitionFeeMonthly)}/mo\nAddress: ${p.location} | Call/WhatsApp: ${p.phoneDisplay}\nView online: ${typeof window !== 'undefined' ? `${window.location.origin}/?tab=school-system` : p.blogUrl}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Share Prospectus</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setProspectusOpen(true)}
+              aria-label="Open full 8-page school prospectus"
+              className="group w-full max-w-[270px] bg-white text-slate-900 rounded-2xl p-4 shadow-xl border-2 border-amber-300 text-center space-y-2.5 transition-transform hover:-translate-y-1 cursor-pointer"
+            >
+              <img
+                src={p.images.logo}
+                alt="Educare Kids Grammar School Notak Logo"
+                referrerPolicy="no-referrer"
+                className="w-16 h-16 rounded-full object-cover mx-auto ring-2 ring-blue-700 block"
+              />
+              <div className="text-xs font-extrabold text-teal-700 tracking-wide">
+                PROSPECTUS · 2026–2027
+              </div>
+              <div className="text-sm font-extrabold font-serif text-blue-950 leading-snug">
+                {p.schoolName}
+              </div>
+              <div className="rounded-lg overflow-hidden border border-slate-200">
+                <img
+                  src={p.images.heroStrip}
+                  alt="Prospectus preview banner"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto object-contain block"
+                />
+              </div>
+              <div className="text-xs font-bold text-blue-700 group-hover:underline">
+                Click to Read All 8 Pages →
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
 
       {/* Principal's Message & Leadership Portrait */}
       <section
@@ -806,6 +898,13 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
           </span>
         </div>
       </section>
+
+      {/* Full-Screen Colorful 8-Page Print-Ready Prospectus Viewer */}
+      <SchoolProspectusModal
+        isOpen={prospectusOpen}
+        onClose={() => setProspectusOpen(false)}
+        onOpenOnlineAdmission={onOpenOnlineAdmission}
+      />
     </div>
   );
 };
