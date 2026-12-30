@@ -111,58 +111,79 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
       {showHeroBanner && (
         <section className="bg-white border border-sky-200 rounded-3xl overflow-hidden shadow-md">
           <div className="bg-blue-900 bg-gradient-to-br from-blue-900 via-teal-800 to-emerald-800 text-white p-6 sm:p-8 lg:p-9 space-y-5">
-            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5">
-              <div className="space-y-2 max-w-2xl">
-                <div className="text-xs font-semibold text-amber-300 tracking-wide">
-                  {p.groupName} · {p.mottoLine} · {p.location}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div className="lg:col-span-6 space-y-4">
+                <div className="flex items-center gap-4">
+                  <img
+                    src={p.images.logo}
+                    alt="Educare Kids Grammar School Notak Official Logo"
+                    referrerPolicy="no-referrer"
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover bg-white ring-2 ring-amber-300 shadow-md shrink-0 block"
+                  />
+                  <div className="space-y-1 min-w-0">
+                    <div className="text-xs font-semibold text-amber-300 tracking-wide">
+                      {p.groupName} · {p.mottoLine}
+                    </div>
+                    <h1 className="text-2xl sm:text-3xl font-extrabold font-serif text-white leading-tight [text-wrap:balance]">
+                      {p.schoolName}
+                    </h1>
+                  </div>
                 </div>
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-serif text-white leading-tight [text-wrap:balance]">
-                  {p.schoolName}
-                </h1>
-                <p className="text-sm sm:text-base text-sky-100 leading-relaxed">
+                <p className="text-sm sm:text-base text-sky-100 leading-relaxed max-w-xl">
                   {p.heroSummary}
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 shrink-0 no-print">
-                {onOpenOnlineAdmission && (
-                  <button
-                    type="button"
-                    onClick={onOpenOnlineAdmission}
-                    className="min-h-[42px] px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-xs"
-                  >
-                    <FilePlus2 className="w-4 h-4" />
-                    <span>Online Admission Form</span>
-                  </button>
-                )}
-                <a
-                  href={p.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[42px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap shadow-xs"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Admission on WhatsApp</span>
-                </a>
-                <a
-                  href={`tel:${p.phoneDisplay.replace(/[^0-9]/g, '')}`}
-                  className="min-h-[42px] px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap"
-                >
-                  <Phone className="w-4 h-4 text-amber-300" />
-                  <span className="tabular-nums">Call {p.phoneDisplay}</span>
-                </a>
-                {ownerAuth && (
-                  <button
-                    type="button"
-                    disabled={ownerAuth.signingIn}
-                    onClick={ownerAuth.onSignIn}
-                    className="min-h-[42px] px-4 py-2 rounded-xl bg-slate-950/35 hover:bg-slate-950/55 text-white border border-white/30 text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
-                  >
-                    <LogIn className="w-4 h-4 text-amber-300" />
-                    <span>{ownerAuth.signingIn ? 'Signing in...' : 'Principal Sign In'}</span>
-                  </button>
-                )}
+              <div className="lg:col-span-6">
+                <div className="bg-white p-1.5 rounded-2xl shadow-lg overflow-hidden">
+                  <img
+                    src={p.images.heroStrip}
+                    alt="Educare Kids Grammar School Notak — Playgroup, Montessori, Pre-School, Nursery, and Classes 1–5 banner"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-auto object-contain rounded-xl block"
+                  />
+                </div>
               </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/15 no-print">
+              {onOpenOnlineAdmission && (
+                <button
+                  type="button"
+                  onClick={onOpenOnlineAdmission}
+                  className="min-h-[42px] px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-xs"
+                >
+                  <FilePlus2 className="w-4 h-4" />
+                  <span>Online Admission Form</span>
+                </button>
+              )}
+              <a
+                href={p.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[42px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap shadow-xs"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Admission on WhatsApp</span>
+              </a>
+              <a
+                href={`tel:${p.phoneDisplay.replace(/[^0-9]/g, '')}`}
+                className="min-h-[42px] px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap"
+              >
+                <Phone className="w-4 h-4 text-amber-300" />
+                <span className="tabular-nums">Call {p.phoneDisplay}</span>
+              </a>
+              {ownerAuth && (
+                <button
+                  type="button"
+                  disabled={ownerAuth.signingIn}
+                  onClick={ownerAuth.onSignIn}
+                  className="min-h-[42px] px-4 py-2 rounded-xl bg-slate-950/35 hover:bg-slate-950/55 text-white border border-white/30 text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+                >
+                  <LogIn className="w-4 h-4 text-amber-300" />
+                  <span>{ownerAuth.signingIn ? 'Signing in...' : 'Principal Sign In'}</span>
+                </button>
+              )}
             </div>
 
             {/* Optional Owner Auth Feedback Only When Relevant */}

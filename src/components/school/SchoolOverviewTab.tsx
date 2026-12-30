@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import {
   SCHOOL_CLASSES,
+  SCHOOL_OFFICIAL_PROFILE,
   SchoolAdmissionDoc,
   SchoolAttendanceDoc,
   SchoolExamResultDoc,
@@ -118,16 +119,24 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
     <div className="space-y-6">
       {/* Attractive Principal Dashboard Header */}
       <section className="bg-blue-900 bg-gradient-to-br from-blue-900 via-teal-800 to-emerald-800 text-white rounded-3xl p-6 sm:p-7 border border-blue-700 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-        <div className="space-y-1.5 max-w-2xl">
-          <div className="text-xs font-semibold text-amber-300 tracking-wide">
-            Principal Dashboard · Session {settings.academicSession} · {today}
+        <div className="flex items-center gap-4 max-w-2xl min-w-0">
+          <img
+            src={SCHOOL_OFFICIAL_PROFILE.images.logo}
+            alt="Educare Kids Grammar School Notak Official Logo"
+            referrerPolicy="no-referrer"
+            className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white ring-2 ring-amber-300 shadow-md shrink-0 block"
+          />
+          <div className="space-y-1 min-w-0">
+            <div className="text-xs font-semibold text-amber-300 tracking-wide">
+              Principal Dashboard · Session {settings.academicSession} · {today}
+            </div>
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-serif text-white leading-tight">
+              {settings.schoolName}
+            </h2>
+            <p className="text-xs sm:text-sm text-sky-100 leading-relaxed">
+              Manage admissions, attendance, monthly fee challans, exam results, staff payroll, and parent notices from one calm workspace.
+            </p>
           </div>
-          <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-serif text-white leading-tight">
-            {settings.schoolName}
-          </h2>
-          <p className="text-xs sm:text-sm text-sky-100 leading-relaxed">
-            Manage admissions, attendance, monthly fee challans, exam results, staff payroll, and parent notices from one calm workspace.
-          </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <button

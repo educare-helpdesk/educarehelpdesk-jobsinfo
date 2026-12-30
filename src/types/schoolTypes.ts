@@ -263,6 +263,8 @@ export const SCHOOL_OFFICIAL_PROFILE = {
     },
   ],
   images: {
+    logo: '/assets/aistudio/Mo_e2488797.jpg',
+    heroStrip: '/assets/aistudio/ss_54f0f988.jpg',
     banner: '/assets/aistudio/Welcome_to_Educare_Kids_School_4e66fedf.png',
     principal: '/assets/aistudio/Principal_Kiran_Batool_at_Educare_Kids_School_5ebd16c4.png',
     uniform: '/assets/aistudio/Young_Student_in_School_Uniform_e773eac9.png',
