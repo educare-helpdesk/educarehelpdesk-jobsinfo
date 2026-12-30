@@ -25,6 +25,7 @@ import { SCHOOL_OFFICIAL_PROFILE, formatCurrency } from '../../types/schoolTypes
 import { MontessoriShowcaseSection } from './MontessoriShowcaseSection';
 import { SchoolExtrasSection } from './SchoolExtrasSection';
 import { PreClassesSyllabusSection } from './PreClassesSyllabusSection';
+import { SchoolAutoSlideshow } from './SchoolAutoSlideshow';
 
 export interface SchoolOwnerAuthControls {
   onSignIn: () => void;
@@ -82,9 +83,10 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
   bottomLinksSlot,
 }) => {
   const p = SCHOOL_OFFICIAL_PROFILE;
-  const [activeJumpId, setActiveJumpId] = useState<string>('school-principal');
+  const [activeJumpId, setActiveJumpId] = useState<string>('school-slideshow');
 
   const jumpItems = [
+    { id: 'school-slideshow', label: 'Gallery Slideshow' },
     { id: 'school-principal', label: 'Principal' },
     { id: 'school-admission-advertisement', label: 'Admission Ad' },
     { id: 'school-mission-vision', label: 'Mission & Vision' },
@@ -285,6 +287,9 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
           </div>
         </section>
       )}
+
+      {/* Auto-Playing Sequential School Picture Slideshow */}
+      <SchoolAutoSlideshow />
 
       {/* Quick Section Jump Bar */}
       <nav
