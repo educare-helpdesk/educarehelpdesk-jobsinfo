@@ -246,6 +246,10 @@ export const MontessoriShowcaseSection: React.FC<MontessoriShowcaseSectionProps>
                 <span>Pre-Classes</span>
                 <strong className="text-slate-900 tabular-nums">{p.timings.preClasses}</strong>
               </div>
+              <div className="flex items-center justify-between gap-2">
+                <span>Friday</span>
+                <strong className="text-teal-800 tabular-nums">{p.timings.friday}</strong>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 no-print">

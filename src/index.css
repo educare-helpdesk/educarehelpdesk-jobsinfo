@@ -129,9 +129,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .print-page-break {
     page-break-before: always;
   }
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
   body.prospectus-printing-mode {
     background: #ffffff !important;
     overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
   body.prospectus-printing-mode #root {
     display: none !important;
@@ -144,23 +150,48 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
     display: block !important;
     padding: 0 !important;
     margin: 0 !important;
-    width: 100% !important;
+    width: 210mm !important;
     height: auto !important;
+  }
+  body.prospectus-printing-mode .prospectus-scroll-body {
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+  body.prospectus-printing-mode .prospectus-sheet-block {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  body.prospectus-printing-mode .prospectus-sheet-block:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  body.prospectus-printing-mode .prospectus-scale-frame {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+  body.prospectus-printing-mode .prospectus-scale-inner {
+    transform: none !important;
+    width: 210mm !important;
+    height: 297mm !important;
   }
   body.prospectus-printing-mode .prospectus-page {
     display: flex !important;
-    page-break-after: always;
-    break-after: page;
     margin: 0 !important;
     border-radius: 0 !important;
     border: none !important;
-    min-height: 98vh;
+    box-shadow: none !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    overflow: hidden !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
-  }
-  body.prospectus-printing-mode .prospectus-page:last-child {
-    page-break-after: auto;
-    break-after: auto;
   }
   body.prospectus-printing-mode .prospectus-page * {
     -webkit-print-color-adjust: exact !important;

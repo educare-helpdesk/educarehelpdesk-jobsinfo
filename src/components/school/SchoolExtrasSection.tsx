@@ -124,7 +124,7 @@ const PARENT_FAQS = [
   },
   {
     q: 'What are the daily school timings?',
-    a: 'Regular classes run from 7:30 AM to 1:30 PM, and Pre-Classes run from 7:30 AM to 2:00 PM at our Ali Town, Notak campus.',
+    a: 'Regular Classes run from 08:00 AM to 2:00 PM, Pre-Classes run from 08:00 AM to 12:00 PM, and Friday timings are 08:00 AM to 12:00 PM at our Ali Town, Notak campus.',
   },
   {
     q: 'How is the fee structure calculated?',

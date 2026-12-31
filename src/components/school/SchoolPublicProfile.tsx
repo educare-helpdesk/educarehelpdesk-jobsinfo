@@ -280,7 +280,10 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
               <div className="min-w-0">
                 <div className="text-xs font-medium text-slate-600">School Timings</div>
                 <div className="text-sm sm:text-base font-extrabold text-slate-900 tabular-nums">
-                  {p.timings.preClasses}
+                  {p.timings.regularClasses}
+                </div>
+                <div className="text-[11px] font-medium text-teal-700 tabular-nums">
+                  Pre &amp; Fri: {p.timings.friday}
                 </div>
               </div>
             </div>
@@ -672,6 +675,12 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
                 {p.timings.preClasses}
               </dd>
             </div>
+            <div className="flex items-center justify-between pt-2 gap-2">
+              <dt className="text-slate-700">Friday</dt>
+              <dd className="font-bold text-teal-800 tabular-nums whitespace-nowrap">
+                {p.timings.friday}
+              </dd>
+            </div>
           </dl>
           <p className="text-xs text-slate-700 pt-1">
             Campus: <strong className="text-blue-950">{p.location}</strong>
@@ -831,6 +840,10 @@ export const SchoolPublicProfile: React.FC<SchoolPublicProfileProps> = ({
             <div className="flex justify-between gap-2">
               <span className="text-sky-100">Pre-Classes</span>
               <span className="font-semibold text-white tabular-nums">{p.timings.preClasses}</span>
+            </div>
+            <div className="flex justify-between gap-2">
+              <span className="text-sky-100">Friday</span>
+              <span className="font-semibold text-amber-200 tabular-nums">{p.timings.friday}</span>
             </div>
           </div>
         </div>

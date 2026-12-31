@@ -60,7 +60,7 @@ const PRE_CLASSES_SYLLABUS: PreClassSyllabusData[] = [
     key: 'playgroup',
     label: 'Playgroup',
     ageGroup: 'Age 3+ Years',
-    timing: '7:30 AM – 2:00 PM',
+    timing: '08:00 AM – 12:00 PM',
     focus: 'Gentle school adjustment, listening & speaking confidence, sensory exploration, tracing readiness, and happy daily habits.',
     subjects: [
       {
@@ -224,7 +224,7 @@ const PRE_CLASSES_SYLLABUS: PreClassSyllabusData[] = [
     key: 'montessori',
     label: 'Montessori',
     ageGroup: 'Age 3.5 – 5 Years',
-    timing: '7:30 AM – 2:00 PM',
+    timing: '08:00 AM – 12:00 PM',
     focus: 'Authentic hands-on Montessori materials, sandpaper letters, independent writing readiness, early number sense, and spoken English.',
     subjects: [
       {
@@ -388,7 +388,7 @@ const PRE_CLASSES_SYLLABUS: PreClassSyllabusData[] = [
     key: 'advanced-montessori',
     label: 'Advanced Montessori',
     ageGroup: 'Age 5 – 6 Years',
-    timing: '7:30 AM – 2:00 PM',
+    timing: '08:00 AM – 12:00 PM',
     focus: 'Smooth bridge into primary school: fluent phonics reading, independent short sentences, Urdu word building, addition/subtraction, and presentation skills.',
     subjects: [
       {
@@ -552,7 +552,7 @@ const PRE_CLASSES_SYLLABUS: PreClassSyllabusData[] = [
     key: 'nursery',
     label: 'Nursery / Pre-School',
     ageGroup: 'Age 4 – 5.5 Years',
-    timing: '7:30 AM – 2:00 PM',
+    timing: '08:00 AM – 12:00 PM',
     focus: 'Balanced academic readiness in English, Urdu, Math, GK, Islamic manners, and neat handwriting for confident entry into Prep / Grade 1.',
     subjects: [
       {
@@ -839,6 +839,9 @@ export const PreClassesSyllabusSection: React.FC = () => {
           <div className="text-xs text-slate-700 space-y-0.5 sm:text-right shrink-0">
             <div className="font-bold text-blue-900">{selectedSyllabus.ageGroup}</div>
             <div className="tabular-nums text-slate-600">{selectedSyllabus.timing}</div>
+            <div className="tabular-nums text-[11px] font-medium text-teal-700">
+              Friday: 08:00 AM – 12:00 PM
+            </div>
           </div>
         </div>
 

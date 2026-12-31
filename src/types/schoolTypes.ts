@@ -138,8 +138,9 @@ export const SCHOOL_OFFICIAL_PROFILE = {
     examinationFee: 500,
   },
   timings: {
-    regularClasses: '7:30 AM – 1:30 PM',
-    preClasses: '7:30 AM – 2:00 PM',
+    regularClasses: '08:00 AM – 2:00 PM',
+    preClasses: '08:00 AM – 12:00 PM',
+    friday: '08:00 AM – 12:00 PM',
   },
   examinationSystem:
     "Term-wise assessment, classwork, homework and regular progress monitoring. Parents are encouraged to stay connected with the school regarding their child's progress.",
@@ -170,7 +171,7 @@ export const SCHOOL_OFFICIAL_PROFILE = {
       'Affordable excellence with transparent monthly fee — no hidden burden on families',
     ],
     shareMessage:
-      'ADMISSIONS OPEN — Educare Kids Grammar School Notak (Ali Town, Notak)\n\nGive your child a brighter start at the best & most unique Montessori and grammar school in the area!\n\nClasses: Playgroup • Montessori • Advanced Montessori • Pre-School • Nursery • Grade 1–5\nHighlights: Activity-based Montessori learning, caring teachers, strong English/Urdu basics, Islamic character & safe campus.\n\nFee Structure:\n• Admission Fee: Rs. 5,000\n• Monthly Tuition: Rs. 1,500 / month\n• Exam Fee: Rs. 500\n\nTimings:\n• Regular Classes: 7:30 AM – 1:30 PM\n• Pre-Classes: 7:30 AM – 2:00 PM\n\nCall / WhatsApp: 0345-1291610 / 0300-1291610\nAddress: Ali Town, Notak',
+      'ADMISSIONS OPEN — Educare Kids Grammar School Notak (Ali Town, Notak)\n\nGive your child a brighter start at the best & most unique Montessori and grammar school in the area!\n\nClasses: Playgroup • Montessori • Advanced Montessori • Pre-School • Nursery • Grade 1–5\nHighlights: Activity-based Montessori learning, caring teachers, strong English/Urdu basics, Islamic character & safe campus.\n\nFee Structure:\n• Admission Fee: Rs. 5,000\n• Monthly Tuition: Rs. 1,500 / month\n• Exam Fee: Rs. 500\n\nTimings:\n• Regular Classes: 08:00 AM – 2:00 PM\n• Pre-Classes: 08:00 AM – 12:00 PM\n• Friday: 08:00 AM – 12:00 PM\n\nCall / WhatsApp: 0345-1291610 / 0300-1291610\nAddress: Ali Town, Notak',
   },
   montessoriFeatures: [
     {
@@ -207,12 +208,12 @@ export const SCHOOL_OFFICIAL_PROFILE = {
     },
   ],
   dailySchedule: [
-    { time: '7:30 AM', title: 'Warm Welcome & Morning Assembly', detail: 'Greetings, Dua, national values, and positive start to the day.' },
-    { time: '8:00 AM', title: 'Montessori Practical & Sensorial Cycle', detail: 'Hands-on trays, sorting, pouring, buttoning, and concentration work.' },
-    { time: '9:30 AM', title: 'Phonics, Language & Story Circle', detail: 'English sounds, Urdu letters, vocabulary cards, and speaking time.' },
-    { time: '10:30 AM', title: 'Snack Break & Good Manners', detail: 'Handwashing, eating etiquette, sharing, and outdoor fresh air.' },
-    { time: '11:00 AM', title: 'Numeracy, Art & Discovery', detail: 'Counting beads, shapes, painting, clay craft, and general knowledge.' },
-    { time: '12:30 PM', title: 'Nazra, Review & Safe Dispersal', detail: 'Short Islamic reminders, diary notes, and joyful home-time handover.' },
+    { time: '08:00 AM', title: 'Warm Welcome & Morning Assembly', detail: 'Greetings, Dua, national values, and positive start to the day.' },
+    { time: '08:25 AM', title: 'Montessori Practical & Sensorial Cycle', detail: 'Hands-on trays, sorting, pouring, buttoning, and concentration work.' },
+    { time: '09:30 AM', title: 'Phonics, Language & Story Circle', detail: 'English sounds, Urdu letters, vocabulary cards, and speaking time.' },
+    { time: '10:15 AM', title: 'Snack Break & Good Manners', detail: 'Handwashing, eating etiquette, sharing, and outdoor fresh air.' },
+    { time: '10:45 AM', title: 'Numeracy, Art & Discovery', detail: 'Counting beads, shapes, painting, clay craft, and general knowledge.' },
+    { time: '12:00 PM', title: 'Pre-Classes & Friday Dispersal', detail: 'Nazra review, diary notes & home-time (Regular Classes continue till 2:00 PM).' },
   ],
   parentStatements: [
     {
