@@ -1,5 +1,5 @@
 import React from 'react';
-import { HELPDESK_PHONE, HELPDESK_PHONE_ALT, HELPDESK_WHATSAPP, HELPDESK_EMAIL, HELPDESK_LOCATION } from '../data/aiouData';
+import { HELPDESK_PHONE, HELPDESK_PHONE_ALT, HELPDESK_WHATSAPP, HELPDESK_EMAIL, HELPDESK_LOCATION, AIOU_OFFICIAL_FACEBOOK_URL } from '../data/aiouData';
 import { GraduationCap, Phone, MessageCircle, Heart } from 'lucide-react';
 import {
   ADMISSION_FORM_TAB,
@@ -119,6 +119,16 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
             <li><button onClick={() => setActiveTab('exam-countdown')} className="hover:text-amber-300 cursor-pointer">Exam Countdown Timer</button></li>
             <li><button onClick={() => setActiveTab('programs')} className="hover:text-amber-300 cursor-pointer">AIOU Programs (Matric to PhD)</button></li>
             <li><button onClick={() => setActiveTab('portals')} className="hover:text-amber-300 cursor-pointer">CMS &amp; LMS Official Links</button></li>
+            <li>
+              <a
+                href={AIOU_OFFICIAL_FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-amber-300 font-semibold text-blue-300"
+              >
+                AIOU Official Facebook Page
+              </a>
+            </li>
           </ul>
         </div>
 

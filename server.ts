@@ -465,6 +465,7 @@ const FALLBACK_ACADEMIC_UPDATES = [
     tags: ['AIOU Exam', 'Date Sheet', 'Roll No Slip', 'CMS Portal', 'Schedule'],
     groundingSources: [
       { title: 'AIOU Official Examination Directorate', uri: 'https://aiou.edu.pk' },
+      { title: 'AIOU Official Facebook Page', uri: 'https://web.facebook.com/AIOU.OfficialAccount' },
       { title: 'AIOU CMS Student Enrollment Portal', uri: 'https://enrollment.aiou.edu.pk' }
     ]
   },
@@ -490,6 +491,7 @@ const FALLBACK_ACADEMIC_UPDATES = [
     tags: ['Result', 'Result Gazette', 'DMC', 'Rechecking', 'Verification'],
     groundingSources: [
       { title: 'AIOU Online Result Gazette', uri: 'https://aiou.edu.pk' },
+      { title: 'AIOU Official Facebook Page', uri: 'https://web.facebook.com/AIOU.OfficialAccount' },
       { title: 'AIOU Degree Tracking System', uri: 'https://dts.aiou.edu.pk' }
     ]
   },
@@ -515,6 +517,7 @@ const FALLBACK_ACADEMIC_UPDATES = [
     tags: ['Admissions 2027', 'Spring 2027', 'OAS Portal', 'HSSC 2027', 'Online Registration'],
     groundingSources: [
       { title: 'AIOU Online Admission System (OAS)', uri: 'https://oas.aiou.edu.pk' },
+      { title: 'AIOU Official Facebook Page', uri: 'https://web.facebook.com/AIOU.OfficialAccount' },
       { title: 'AIOU Official Prospectus Download', uri: 'https://aiou.edu.pk' }
     ]
   },
@@ -1377,7 +1380,7 @@ app.get("/api/news/latest", async (req, res) => {
 1. PBCC (Punjab Boards Committee of Chairmen) & 9 Punjab BISEs (Sargodha, Lahore, Rawalpindi, Multan, Faisalabad, etc.) Matric/Inter 2027 schedules & fee registration.
 2. HEC Pakistan (LAT/USAT/HAT online registration, degree attestation, scholarships).
 3. Punjab Education Department (SED & HED) winter timings, winter vacations, smog/weather advisories, and exam postponement/rescheduling alerts.
-4. Allama Iqbal Open University (AIOU) exam date sheets, roll no slips, results, Spring 2027 admissions, and LMS deadlines.
+4. Allama Iqbal Open University (AIOU) exam date sheets, roll no slips, results, Spring 2027 admissions, and LMS deadlines (cross-check with aiou.edu.pk and AIOU Official Facebook page: web.facebook.com/AIOU.OfficialAccount).
 
 Return 6 to 8 recent, accurate news alerts.
 Return ONLY a valid JSON array of objects with these exact properties:
@@ -1428,6 +1431,7 @@ Return ONLY a valid JSON array of objects with these exact properties:
         ? searchSources
         : [
             { title: "AIOU Official Portal", uri: "https://aiou.edu.pk" },
+            { title: "AIOU Official Facebook Page", uri: "https://web.facebook.com/AIOU.OfficialAccount" },
             { title: "BISE Sargodha / PBCC Portal", uri: "https://www.bisesargodha.edu.pk" },
             { title: "HEC Pakistan E-Services", uri: "https://hec.gov.pk" },
             { title: "Punjab School Education Dept", uri: "https://schools.punjab.gov.pk" }
@@ -1453,6 +1457,7 @@ Return ONLY a valid JSON array of objects with these exact properties:
       alerts: FALLBACK_AIOU_NEWS,
       searchSources: [
         { title: "AIOU Official Portal", uri: "https://aiou.edu.pk" },
+        { title: "AIOU Official Facebook Page", uri: "https://web.facebook.com/AIOU.OfficialAccount" },
         { title: "BISE Sargodha / PBCC Portal", uri: "https://www.bisesargodha.edu.pk" },
         { title: "HEC Pakistan", uri: "https://hec.gov.pk" },
         { title: "Punjab School Education Dept", uri: "https://schools.punjab.gov.pk" }
@@ -1494,7 +1499,7 @@ app.post("/api/academic-updates/search", async (req, res) => {
 - PBCC (Punjab Boards Committee of Chairmen) & 9 Punjab BISEs (admissions, double/triple fee registration, date sheets, exams, results, rechecking)
 - HEC Pakistan (LAT/USAT/HAT online registration, degree attestation, scholarships, equivalence)
 - Punjab Education Department (SED & HED: winter timings, winter vacations, smog closures, exam postponement/rescheduling alerts, SIS e-Transfer, college notices)
-- Allama Iqbal Open University (AIOU Islamabad: date sheets, roll no slips, Spring 2027 admissions, results, LMS workshops, assignments)
+- Allama Iqbal Open University (AIOU Islamabad: date sheets, roll no slips, Spring 2027 admissions, results, LMS workshops, assignments — cross-check aiou.edu.pk and AIOU Official Facebook: web.facebook.com/AIOU.OfficialAccount)
 
 Category Filter Requested: "${category}"
 Specific Search Query: "${query || `Latest ${monthYearStr} education, PBCC, HEC, Punjab Education Department admissions, exam schedule, results, postponement alerts, and online registration`}"
@@ -1563,6 +1568,7 @@ Return ONLY a valid JSON array of objects adhering to this schema:
       ? searchSources
       : [
           { title: "AIOU Official Portal", uri: "https://aiou.edu.pk" },
+          { title: "AIOU Official Facebook Page", uri: "https://web.facebook.com/AIOU.OfficialAccount" },
           { title: "BISE Sargodha / PBCC Portal", uri: "https://www.bisesargodha.edu.pk" },
           { title: "HEC Pakistan", uri: "https://hec.gov.pk" },
           { title: "Punjab School Education Dept", uri: "https://schools.punjab.gov.pk" },
@@ -1640,6 +1646,7 @@ Return ONLY a valid JSON array of objects adhering to this schema:
       updates: filteredFallback,
       searchSources: [
         { title: "AIOU Official Portal (aiou.edu.pk)", uri: "https://aiou.edu.pk" },
+        { title: "AIOU Official Facebook Page", uri: "https://web.facebook.com/AIOU.OfficialAccount" },
         { title: "BISE Sargodha / PBCC Official Portal", uri: "https://www.bisesargodha.edu.pk" },
         { title: "HEC Pakistan E-Services", uri: "https://eservices.hec.gov.pk" },
         { title: "Punjab School Education Dept (SED)", uri: "https://schools.punjab.gov.pk" },

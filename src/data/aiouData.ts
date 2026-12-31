@@ -6,6 +6,7 @@ export const HELPDESK_WHATSAPP = '923451291610';
 export const HELPDESK_EMAIL = 'educarehelpdesk@gmail.com';
 export const HELPDESK_LOCATION = 'Ali Town, Notak';
 export const HELPDESK_NAME = 'Educare Help Desk';
+export const AIOU_OFFICIAL_FACEBOOK_URL = 'https://web.facebook.com/AIOU.OfficialAccount';
 
 export const AIOU_NEWS_ALERTS: AiouNewsAlert[] = [
   {
@@ -452,6 +453,13 @@ export const PORTAL_LINKS: PortalLink[] = [
     url: 'https://degree.aiou.edu.pk',
     iconName: 'Award',
     badge: 'Degree Desk'
+  },
+  {
+    title: 'AIOU Official Facebook Page',
+    description: 'Follow Allama Iqbal Open University’s verified official Facebook page for real-time notifications, Spring 2027 admissions, date sheets, results, and workshop updates.',
+    url: AIOU_OFFICIAL_FACEBOOK_URL,
+    iconName: 'Globe',
+    badge: 'Official Social'
   }
 ];
 
