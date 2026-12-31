@@ -18,48 +18,48 @@ export interface ExamSession {
 
 export const AIOU_EXAM_SESSIONS: ExamSession[] = [
   {
-    id: 'assignment-deadline-2',
-    level: 'Assignment #2 Deadline (Autumn 2026)',
-    sessionName: 'Second Assignment LMS / Dispatch Cutoff Date',
-    targetDateISO: '2026-12-08T23:59:59',
+    id: 'bise-matric-triple-fee',
+    level: 'BISE Sargodha Matric 2027 (Triple Fee Active)',
+    sessionName: 'SSC (9th & 10th) 1st Annual 2027 Final Admission Window',
+    targetDateISO: '2027-01-11T23:59:59',
     status: 'Urgent',
-    rollNumberSlipStatus: 'N/A (LMS / Postal Cutoff)',
-    dateSheetStatus: 'Official Academic Calendar',
-    description: 'Final cutoff date to upload Assignment 2 on AAGHI LMS for B.Ed and BS programs, and dispatch by post for Matric, FA, and BA courses.',
-    keyPreparationSteps: [
-      'Format typed assignments in single PDF (under 5MB) for AAGHI LMS.',
-      'Verify upload status shows "Submitted for Grading" on LMS dashboard.',
-      'Check tutor postal address on CMS for handwritten Matric/FA/BA submissions.',
-      'Contact Educare Help Desk (03451291610) for instant solved assignments.'
-    ]
-  },
-  {
-    id: 'bise-matric-single-fee',
-    level: 'BISE Sargodha Matric 2027 (Single Fee Extended)',
-    sessionName: 'SSC (9th & 10th) 1st Annual 2027 Revised Admission Deadline',
-    targetDateISO: '2026-12-21T23:59:59',
-    status: 'Urgent',
-    rollNumberSlipStatus: 'PBCC Notification (11-12-2026) & Press Note 24',
+    rollNumberSlipStatus: 'Single (Dec 21) & Double (Dec 28) Closed · Triple Open',
     dateSheetStatus: 'Exam: 16-03-2027 · Result: 20-07-2027',
-    description: 'Revised Single Fee deadline extended to Dec 21, 2026 for all Punjab BISEs Matric (9th & 10th) 1st Annual Exam 2027. Double Fee runs Dec 22–28 and Triple Fee Dec 29–Jan 11.',
+    description: 'Final Triple Fee window runs Dec 29, 2026 – Jan 11, 2027 across all 9 Punjab BISEs for Matric (9th & 10th) 1st Annual Exam 2027. After Jan 11, Rs. 500/day fine applies.',
     keyPreparationSteps: [
       'Review Proofread Slip carefully before paying; pay linked challan at UBL or via QR Code (JazzCash / EasyPaisa / UBL Digital).',
       'First-time private candidates include PKR 3,330 registration fee; 10th/Combined candidates include PKR 1,000 Sanad fee.',
-      'Punjab Govt school regular students pay PKR 1,830 total before Dec 21, 2026 Single Fee cutoff.',
-      'Print Finalized Form after payment, attest from affiliated school, and submit via post or 49-Tail Facilitation Center.'
+      'Submit finalized attested form promptly before January 11, 2027 to avoid daily fine.',
+      'Call Educare Help Desk (0345-1291610 / 0300-1291610) for urgent admission help.'
+    ]
+  },
+  {
+    id: 'assignment-deadline-2',
+    level: 'Assignment #2 Deadline (AAGHI LMS)',
+    sessionName: 'BS, B.Ed & Master LMS PDF Upload Cutoff',
+    targetDateISO: '2027-01-25T23:59:59',
+    status: 'Urgent',
+    rollNumberSlipStatus: 'Active LMS Upload Window (Matric/FA Post Closed Dec 20)',
+    dateSheetStatus: 'Official Academic Calendar 2026–2027',
+    description: 'Final cutoff date to upload typed Assignment #2 PDFs on AAGHI LMS for BS, B.Ed, Associate Degree, and Master programs.',
+    keyPreparationSteps: [
+      'Format typed assignments in single PDF (under 5MB) for AAGHI LMS.',
+      'Verify upload status shows "Submitted for Grading" on LMS dashboard.',
+      'Maintain 70%+ online MS Teams workshop attendance for final grading.',
+      'Contact Educare Help Desk (0345-1291610 / 0300-1291610) for solved assignments.'
     ]
   },
   {
     id: 'exam-ba-bs-bed',
     level: 'BA / BS 4-Year / B.Ed',
-    sessionName: 'Autumn Term Final Examinations 2026-2027',
-    targetDateISO: '2026-12-16T09:00:00',
-    status: 'Urgent',
-    rollNumberSlipStatus: 'Uploaded on CMS Portal (Check Roll No. Slips)',
-    dateSheetStatus: 'Official Date Sheet Available',
+    sessionName: 'Autumn Final Written Examinations (Phase II · 2027)',
+    targetDateISO: '2027-04-15T09:00:00',
+    status: 'Upcoming',
+    rollNumberSlipStatus: 'Expected Early April 2027 on CMS',
+    dateSheetStatus: 'Official Autumn Phase II Schedule',
     description: 'Term-end written examinations for Associate Degree (BA / B.Com), B.Ed (1.5, 2.5, 4-Yr), and BS 4-Year programs.',
     keyPreparationSteps: [
-      'Download Roll Number Slip from AIOU CMS Portal (enrollment.aiou.edu.pk).',
+      'Download Roll Number Slip from AIOU CMS Portal (enrollment.aiou.edu.pk) in April 2027.',
       'Review AIOU solved assignments and 5-year past papers on Educare Portal.',
       'Confirm mandatory online LMS workshop attendance (70%+) for B.Ed & BS subjects.',
       'Keep original CNIC and printed Roll Number Slip ready for exam center entry.'

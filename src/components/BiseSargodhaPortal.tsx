@@ -78,7 +78,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
   const [calcPart, setCalcPart] = useState<'part1' | 'part2' | 'combined'>('part1');
   const [calcCategory, setCalcCategory] = useState<'regular' | 'private'>('private');
   const [calcGroup, setCalcGroup] = useState<'science' | 'arts'>('science');
-  const [calcTiming, setCalcTiming] = useState<'single' | 'double' | 'triple'>('single');
+  const [calcTiming, setCalcTiming] = useState<'single' | 'double' | 'triple'>('triple');
   const [isFirstTimePrivate, setIsFirstTimePrivate] = useState<boolean>(true);
   const [isSanadRequired, setIsSanadRequired] = useState<boolean>(false);
   const [isGovtSchoolRegular, setIsGovtSchoolRegular] = useState<boolean>(false);
@@ -659,8 +659,8 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div className="lg:col-span-7 space-y-4">
                 <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-                  <span className="bg-amber-400 text-slate-950 font-black uppercase tracking-wider px-3 py-1 rounded-lg">
-                    REVISED SCHEDULE · Dated 11-12-2026
+                  <span className="bg-rose-500 text-white font-black uppercase tracking-wider px-3 py-1 rounded-lg">
+                    TRIPLE FEE ACTIVE · Dec 29 – Jan 11, 2027
                   </span>
                   <span className="text-emerald-200 font-mono">
                     Ref: SO(Boards)Meetings/PBCC/2026
@@ -669,24 +669,24 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
 
                 <div className="space-y-1.5">
                   <h2 className="text-2xl sm:text-3xl font-bold font-serif text-white">
-                    SSC (9th &amp; 10th) 1st Annual Examination 2027 — Single Fee Extended
+                    SSC (9th &amp; 10th) 1st Annual Examination 2027 — Triple Fee Window Open
                   </h2>
                   <p className="text-emerald-100/90 text-xs sm:text-sm leading-relaxed">
-                    Per PBCC Notification dated <strong className="text-amber-300">11-12-2026</strong>, Single Fee has been extended through <strong className="text-amber-300">December 21, 2026</strong> across all Punjab BISEs. Exams commence on <strong className="text-amber-300">16-03-2027</strong> and SSC (10th Class) Result will be declared on <strong className="text-amber-300">20-07-2027</strong>.
+                    Single Fee (<strong className="text-slate-300">21-12-2026</strong>) and Double Fee (<strong className="text-slate-300">28-12-2026</strong>) have closed. Triple Fee admission is <strong className="text-amber-300">ACTIVE through January 11, 2027</strong> (+PKR 500/day fine afterward). Exams commence on <strong className="text-amber-300">16-03-2027</strong> and SSC (10th Class) Result will be declared on <strong className="text-amber-300">20-07-2027</strong>.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs font-mono tabular-nums">
-                  <div className="bg-slate-900/85 p-3 rounded-xl border border-amber-400">
-                    <span className="text-[10px] font-sans font-bold text-amber-300 uppercase block">1. Single Fee (Active)</span>
-                    <span className="font-extrabold text-white">10-11-2026 to 21-12-2026</span>
+                  <div className="bg-slate-900/60 p-3 rounded-xl border border-slate-700 opacity-80">
+                    <span className="text-[10px] font-sans font-bold text-slate-300 uppercase block">1. Single Fee (Closed)</span>
+                    <span className="font-extrabold text-slate-200">10-11-2026 to 21-12-2026</span>
                   </div>
-                  <div className="bg-slate-900/85 p-3 rounded-xl border border-emerald-700/70">
-                    <span className="text-[10px] font-sans font-bold text-emerald-300 uppercase block">2. Double Fee</span>
-                    <span className="font-extrabold text-white">22-12-2026 to 28-12-2026</span>
+                  <div className="bg-slate-900/60 p-3 rounded-xl border border-slate-700 opacity-80">
+                    <span className="text-[10px] font-sans font-bold text-slate-300 uppercase block">2. Double Fee (Closed)</span>
+                    <span className="font-extrabold text-slate-200">22-12-2026 to 28-12-2026</span>
                   </div>
-                  <div className="bg-slate-900/85 p-3 rounded-xl border border-rose-500/60">
-                    <span className="text-[10px] font-sans font-bold text-rose-300 uppercase block">3. Triple Fee</span>
+                  <div className="bg-slate-900/90 p-3 rounded-xl border-2 border-amber-400">
+                    <span className="text-[10px] font-sans font-bold text-amber-300 uppercase block">3. Triple Fee (Active Now)</span>
                     <span className="font-extrabold text-white">29-12-2026 to 11-01-2027</span>
                   </div>
                   <div className="bg-slate-900/85 p-3 rounded-xl border border-emerald-600/70">
@@ -1428,7 +1428,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      Single Fee (up to 21-12)
+                      Single (Closed 21-12)
                     </button>
                     <button
                       onClick={() => setCalcTiming('double')}
@@ -1438,7 +1438,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      Double Fee (22–28 Dec)
+                      Double (Closed 28-12)
                     </button>
                     <button
                       onClick={() => setCalcTiming('triple')}
@@ -1448,7 +1448,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      Triple Fee (29 Dec–11 Jan)
+                      Triple Active (29 Dec–11 Jan)
                     </button>
                   </div>
                 </div>
@@ -1498,7 +1498,7 @@ export const BiseSargodhaPortal: React.FC<BiseSargodhaPortalProps> = ({
                       <span>
                         <strong>Punjab Govt School Regular Concession (PKR 1,830 total)</strong>
                         <span className="block text-[11px] text-slate-500">
-                          Valid up to extended Single Fee cutoff (21-12-2026): Dev Fund Rs. 350 + Processing Rs. 1,000 + Scholarship Rs. 180 + Sports Rs. 300. Standard Double/Triple rates apply after cutoff.
+                          Valid up to Single Fee cutoff (closed 21-12-2026): Dev Fund Rs. 350 + Processing Rs. 1,000 + Scholarship Rs. 180 + Sports Rs. 300. Standard Triple Fee rates apply Dec 29 – Jan 11, 2027.
                         </span>
                       </span>
                     </label>

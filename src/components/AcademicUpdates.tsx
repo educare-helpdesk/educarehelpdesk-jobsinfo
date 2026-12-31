@@ -49,7 +49,7 @@ const CATEGORIES = [
 ];
 
 const POPULAR_QUERIES = [
-  'PBCC Double Fee Dec 2026',
+  'PBCC Triple Fee Jan 2027',
   'Postpone / Winter Schedule Alert',
   'HEC LAT / USAT Registration',
   'HEC Degree Attestation',
@@ -166,7 +166,7 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
               Education, PBCC, HEC &amp; Department Notifications Hub
             </h1>
             <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-              Verified December 2026 – 2027 announcements covering Admissions, Exam Schedules, Date Sheets, Results, Postponement &amp; Reschedule Alerts, and Online Registrations across AIOU, PBCC / Punjab BISEs, HEC Pakistan, and Punjab Education Departments (SED &amp; HED).
+              Verified December 2026 – 2027 announcements covering Educare Kids Grammar School Notak, Admissions, Exam Schedules, Date Sheets, Results, Postponement &amp; Reschedule Alerts, and Online Registrations across AIOU, PBCC / Punjab BISEs, HEC Pakistan, and Punjab Education Departments (SED &amp; HED).
             </p>
           </div>
 
@@ -329,9 +329,9 @@ export const AcademicUpdates: React.FC<AcademicUpdatesProps> = ({ onNavigateTab,
         <div className="bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs text-amber-900 flex items-start gap-3">
           <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
           <div className="space-y-0.5">
-            <p className="font-bold text-amber-950">Serving Verified Educare Academic Repository (Dec 2026)</p>
+            <p className="font-bold text-amber-950">Serving Verified Educare Academic Repository (Updated Dec 31, 2026)</p>
             <p className="text-amber-800">
-              Live web search quota is temporarily busy; displaying verified Dec 2026 – 2027 PBCC, HEC, Education Dept, and AIOU notifications.
+              Live web search quota is temporarily busy; displaying updated Dec 2026 – 2027 PBCC, HEC, Education Dept, AIOU, and School notifications.
             </p>
           </div>
         </div>

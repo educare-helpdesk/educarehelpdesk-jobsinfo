@@ -1,17 +1,30 @@
 import { ProgramInfo, SolvedAssignmentItem, PortalLink, AiouNewsAlert, FaqItem } from '../types';
 
 export const HELPDESK_PHONE = '03451291610';
+export const HELPDESK_PHONE_ALT = '03001291610';
 export const HELPDESK_WHATSAPP = '923451291610';
+export const HELPDESK_EMAIL = 'educarehelpdesk@gmail.com';
+export const HELPDESK_LOCATION = 'Ali Town, Notak';
 export const HELPDESK_NAME = 'Educare Help Desk';
 
 export const AIOU_NEWS_ALERTS: AiouNewsAlert[] = [
   {
+    id: 'news-ekgs-notak-2027',
+    category: 'Admission',
+    tagText: 'SCHOOL ADMISSIONS 2027',
+    headline: 'Educare Kids Grammar School Notak: Admissions Open • Prospectus & Online Form Live',
+    detail: 'Playgroup, Montessori, Advanced Montessori, Pre-School, Nursery & Grade 1–5 at Ali Town, Notak. Updated Timings — Regular: 08:00 AM–2:00 PM | Pre-Classes & Friday: 08:00 AM–12:00 PM. Download our 8-page high-quality Prospectus (PDF/JPG) or apply online now!',
+    date: 'Open for 2027 Session',
+    isUrgent: true,
+    actionTab: 'school-system'
+  },
+  {
     id: 'news-pbcc-matric-2027',
     category: 'PBCC',
-    tagText: 'PBCC SINGLE FEE EXTENDED',
-    headline: 'PBCC & BISEs Revised Matric 2027: Single Fee Extended to Dec 21 • Exam Mar 16 • Result Jul 20',
-    detail: 'Per PBCC Notification No. SO(Boards)Meetings/PBCC/2026 (11-12-2026): Single Fee extended to Dec 21, 2026; Double Fee runs Dec 22–28; Triple Fee Dec 29–Jan 11 across all 9 Punjab BISEs. SSC Exam starts 16-03-2027 & 10th Result declares 20-07-2027.',
-    date: 'Dec 11 – Dec 21, 2026 (Single Fee)',
+    tagText: 'PBCC TRIPLE FEE ACTIVE',
+    headline: 'PBCC & BISEs Matric 2027: Triple Fee Dec 29 – Jan 11 • Exam Mar 16 • Result Jul 20',
+    detail: 'Per PBCC Notification No. SO(Boards)Meetings/PBCC/2026: Single Fee (Dec 21) and Double Fee (Dec 28) closed. Triple Fee registration runs Dec 29, 2026 – Jan 11, 2027 across all 9 Punjab BISEs. SSC Exam starts March 16, 2027 & 10th Result declares July 20, 2027.',
+    date: 'Dec 29, 2026 – Jan 11, 2027',
     isUrgent: true,
     actionTab: 'bise-sargodha',
     linkUrl: 'https://bisesargodha.edu.pk'
@@ -22,7 +35,7 @@ export const AIOU_NEWS_ALERTS: AiouNewsAlert[] = [
     tagText: 'POSTPONE & SCHEDULE ALERT',
     headline: 'Education Dept (SED/HED) Winter Timings, Vacations & Exam Rescheduling Protocol',
     detail: 'Punjab School & Higher Education Departments notified Winter School Timings, Dec 2026–Jan 2027 Winter Vacation schedule, and zero-disruption SOPs for dense fog/smog advisories. Any district-level test postponement or revised practical schedule is notified via official BISE/SED circulars.',
-    date: 'December 12, 2026',
+    date: 'Dec 2026 – Jan 2027',
     isUrgent: true,
     actionTab: 'academic-updates',
     linkUrl: 'https://schools.punjab.gov.pk'
@@ -97,9 +110,9 @@ export const AIOU_NEWS_ALERTS: AiouNewsAlert[] = [
     id: 'news-assign-workshop-dec',
     category: 'Deadline',
     tagText: 'ASSIGNMENT #2 & LMS',
-    headline: 'Assignment #2 Submission Windows (Dec 20 / Jan 25) & MS Teams Workshops Live',
-    detail: 'Matric/FA Assignment #2 deadline is Dec 20, 2026 (by post); BS/B.Ed/Master typed PDF uploads on Aaghi LMS run through Dec 20 / Jan 25, 2027. Maintain 70%+ MS Teams workshop attendance.',
-    date: 'Dec 2026 – Jan 2027',
+    headline: 'AIOU Assignment #2 LMS Uploads (through Jan 25, 2027) & MS Teams Workshops Live',
+    detail: 'BS/B.Ed/Master typed PDF Assignment #2 uploads on AAGHI LMS run through Jan 25, 2027 (Matric/FA postal window concluded Dec 20). Maintain 70%+ MS Teams workshop attendance for final grading.',
+    date: 'Active – Jan 25, 2027',
     isUrgent: true,
     actionTab: 'solved-assignments',
     linkUrl: 'https://aaghi.aiou.edu.pk'
@@ -107,10 +120,10 @@ export const AIOU_NEWS_ALERTS: AiouNewsAlert[] = [
   {
     id: 'news-helpdesk-support',
     category: 'HelpDesk',
-    tagText: 'EDUCARE HELPDESK 03451291610',
-    headline: '24/7 Support: Board Forms, HEC Attestation, Solved Assignments & Postpone Alerts',
-    detail: 'Get verified solved assignments, BISE/PBCC double-fee challan verification, AIOU CMS password resets, and instant exam schedule alerts via Educare Help Desk at 03451291610.',
-    date: 'Updated Dec 12, 2026',
+    tagText: 'EDUCARE HELPDESK 0345-1291610',
+    headline: 'Support Desk: School Prospectus, Board Forms, Solved Assignments & Live Alerts',
+    detail: 'Reach Educare Help Desk & Educare Kids Grammar School Notak (Ali Town, Notak) at 0345-1291610 / 0300-1291610 for admissions, solved assignments, BISE/PBCC challans, typing tests & student guidance.',
+    date: 'Updated Dec 31, 2026',
     isUrgent: false,
     actionTab: 'contact'
   }

@@ -279,8 +279,8 @@ export const PORTAL_NAV_ITEMS: PortalNavItem[] = [
     icon: GraduationCap,
     iconBg: 'bg-emerald-950 text-amber-300',
     menuGroup: 'portals',
-    tag: 'Full ERP',
-    desc: 'Complete school management: admissions, fees, 3-copy challans, attendance, exams, staff payroll & notices',
+    tag: 'Prospectus & ERP',
+    desc: 'Official 8-page prospectus (PDF/300 DPI JPG), Pre-Classes syllabus, gallery, admissions, fees, challans & payroll',
   },
   {
     id: 'student-sheet',
@@ -336,7 +336,7 @@ export const PORTAL_NAV_ITEMS: PortalNavItem[] = [
     icon: Phone,
     iconBg: 'bg-slate-900 text-amber-300',
     menuGroup: 'portals',
-    desc: 'Phone helpline 03451291610 & direct online student inquiry form',
+    desc: 'Helplines 0345-1291610 / 0300-1291610, Ali Town Notak campus, timings & online inquiry form',
   },
 ];
 

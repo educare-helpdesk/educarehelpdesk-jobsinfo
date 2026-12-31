@@ -176,7 +176,7 @@ export const PAKISTAN_JOB_UPDATES: JobItem[] = [
     category: 'Punjab (PPSC)',
     advertisementNo: 'PPSC Adv. No. 28/2026',
     startDate: 'Dec 09, 2026',
-    lastDate: 'Dec 24, 2026',
+    lastDate: 'Dec 24, 2026 (Closed — Test Jan 2027)',
     challanFee: 'PKR 600 (1Link PSID)',
     vacancies: '680+ Posts (Excise & Taxation, Board of Revenue, Labour, Zakat & Ushr)',
     payScale: 'BS-11 to BS-17 (Regular Punjab Civil Service)',
@@ -1550,15 +1550,34 @@ export const PAKISTAN_JOB_UPDATES: JobItem[] = [
 
 export const PUNJAB_GOV_NOTIFICATIONS: PunjabGovNotification[] = [
   {
+    id: 'notif-ekgs-notak-2027',
+    title: 'Educare Kids Grammar School Notak — 2027 Admissions, Updated Timings & Official Prospectus',
+    notificationNumber: 'EKGS-Notak / Admission-2027',
+    department: 'Educare Kids Grammar School Notak (Ali Town, Notak)',
+    category: 'Admissions & Online Registration',
+    dateIssued: 'December 31, 2026',
+    summary: 'Admissions are open for Playgroup, Montessori, Advanced Montessori, Pre-School, Nursery & Grade 1–5. Updated timings apply: Regular Classes 08:00 AM–2:00 PM; Pre-Classes & Friday 08:00 AM–12:00 PM. Download our colorful 8-page Official Prospectus (PDF & 300 DPI JPG) or apply online now.',
+    keyDirectives: [
+      'Regular Classes: 08:00 AM – 2:00 PM | Pre-Classes: 08:00 AM – 12:00 PM | Friday: 08:00 AM – 12:00 PM.',
+      'Fee Structure: Admission Fee Rs. 5,000 | Monthly Tuition Rs. 1,500 | Examination Fee Rs. 500.',
+      'Official Uniform: White shirt, black pant, green striped tie, black belt & black shoes.',
+      'Contact Principal Kiran Batool / Admissions Desk: 0345-1291610 / 0300-1291610 (Ali Town, Notak).'
+    ],
+    applicableTo: 'Parents & Students (Playgroup through Grade 5) in Notak & Surrounding Areas',
+    downloadUrl: '/?tab=school-system',
+    verified: true,
+    tags: ['Educare Kids School', 'Admissions 2027', 'Prospectus', 'Updated Timings', 'Notak']
+  },
+  {
     id: 'notif-pbcc-2027',
-    title: 'PBCC & 9 Punjab BISEs Matric 2027 Revised Admission Schedule Notification (Single Fee Extended Dec 21)',
-    notificationNumber: 'No. SO(Boards)Meetings/PBCC/2026 • Dated 11-12-2026',
+    title: 'PBCC & 9 Punjab BISEs Matric 2027 Schedule — Triple Fee ACTIVE (Dec 29 – Jan 11, 2027)',
+    notificationNumber: 'No. SO(Boards)Meetings/PBCC/2026',
     department: 'Punjab Boards Committee of Chairmen (PBCC) & BISEs Punjab',
     category: 'PBCC & Board Schedules',
-    dateIssued: 'December 11, 2026',
-    summary: 'Per PBCC Notification SO(Boards)Meetings/PBCC/2026 (11-12-2026) & BISE Sargodha Revised Schedule: Single Fee for SSC (9th & 10th) 1st Annual Exam 2027 is extended to Dec 21, 2026. Double Fee runs Dec 22–28, 2026; Triple Fee Dec 29–Jan 11, 2027. Exam commences March 16, 2027; Result declares July 20, 2027.',
+    dateIssued: 'December 31, 2026',
+    summary: 'Per PBCC Notification SO(Boards)Meetings/PBCC/2026: Single Fee (Dec 21) and Double Fee (Dec 28) have closed. Triple Fee window for SSC (9th & 10th) 1st Annual Exam 2027 is ACTIVE Dec 29, 2026 – Jan 11, 2027 (+Rs. 500/day fine afterward). Exam commences March 16, 2027; Result declares July 20, 2027.',
     keyDirectives: [
-      'Single Fee Extended: 10-11-2026 to 21-12-2026 | Double Fee: 22-12-2026 to 28-12-2026 | Triple Fee: 29-12-2026 to 11-01-2027 (+Rs. 500/day fine afterward).',
+      'Single Fee (10-11 to 21-12 Closed) | Double Fee (22-12 to 28-12 Closed) | Triple ACTIVE (29-12-2026 to 11-01-2027, +Rs. 500/day fine from 12-01-2027).',
       'SSC Part-II (10th Class) 1st Annual Exam 2027 commences on 16-03-2027; Declaration of Result on 20-07-2027.',
       'Applicable uniformly across Sargodha, Lahore, Rawalpindi, Faisalabad, Multan, Gujranwala, Bahawalpur, DG Khan, and Sahiwal boards.',
       'Pay ONLY the linked challan downloaded with the Proofread Form via UBL or QR Scan & Pay (JazzCash, EasyPaisa, UBL Digital).'
@@ -1566,7 +1585,7 @@ export const PUNJAB_GOV_NOTIFICATIONS: PunjabGovNotification[] = [
     applicableTo: 'All Regular & Private 9th, 10th, 11th & 12th Candidates across all 9 Punjab Boards',
     downloadUrl: 'https://www.bisesargodha.edu.pk',
     verified: true,
-    tags: ['PBCC', 'BISE Schedule', 'Single Fee Extended', 'Matric 2027', 'Online Registration']
+    tags: ['PBCC', 'BISE Schedule', 'Triple Fee Active', 'Matric 2027', 'Online Registration']
   },
   {
     id: 'notif-sed-postpone-winter',
@@ -1574,7 +1593,7 @@ export const PUNJAB_GOV_NOTIFICATIONS: PunjabGovNotification[] = [
     notificationNumber: 'No. SO(A-I)1-31/2026-Winter',
     department: 'School Education Department (SED) & HED, Government of Punjab',
     category: 'Exams, Results & Postponements',
-    dateIssued: 'December 12, 2026',
+    dateIssued: 'December 31, 2026',
     summary: 'Official directive governing winter school hours, Dec 2026–Jan 2027 winter vacations, fog/smog safety closures, and verification rules for any postponed or rescheduled school, board, or university examinations.',
     keyDirectives: [
       'Schools observe notified winter timings (08:45 AM start during peak winter/fog advisories) and scheduled winter break from late Dec 2026 to early Jan 2027.',

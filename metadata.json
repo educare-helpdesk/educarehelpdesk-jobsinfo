@@ -1,6 +1,6 @@
 {
   "name": "Educare Help Desk - AIOU Student Portal",
-  "description": "Educare Help Desk - Your Guide to a Brighter Future! Providing easy-to-understand guidance on university, college, and school admissions, scholarships, entry tests, career planning, typing speed test, solved assignments, official downloadable forms, and student support. Helpline: 03451291610.",
+  "description": "Educare Help Desk & Educare Kids Grammar School Notak (Ali Town, Notak) — Complete guidance for AIOU (Matric to Ph.D.), BISE Sargodha, Punjab Boards Paper Maker (9th–12th), Montessori & Playgroup–Grade 5 admissions with 8-page official prospectus & Pre-Classes syllabus, Spoken English, Touch Typing, Jobs, Scholarships, CM Punjab Schemes, and downloadable Forms & NOC Hub. Helpline: 0345-1291610 / 0300-1291610.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

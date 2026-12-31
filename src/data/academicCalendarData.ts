@@ -34,6 +34,31 @@ export interface AcademicCalendarEvent {
 }
 
 export const AIOU_ACADEMIC_CALENDAR_EVENTS: AcademicCalendarEvent[] = [
+  // ==================== SCHOOL & ADMISSIONS ====================
+  {
+    id: 'cal-adm-ekgs-notak-2027',
+    title: 'Educare Kids Grammar School Notak — 2027 Admissions Open (PG to Grade 5)',
+    semesterCycle: 'Continuous',
+    phase: 'Annual Campus Intake (Ali Town, Notak)',
+    category: 'Admissions',
+    targetPrograms: ['Playgroup', 'Montessori', 'Advanced Montessori', 'Pre-School', 'Nursery', 'Grade 1–5'],
+    startDate: 'Open Now',
+    endDate: 'Limited Seats Per Class',
+    deadlineLabel: 'Regular: 08:00 AM–2:00 PM · Pre & Fri: 08:00 AM–12:00 PM',
+    status: 'Active / Open',
+    urgency: 'Active Window',
+    badge: 'SCHOOL ADMISSIONS 2027',
+    iconName: 'admission',
+    description: 'Admissions open for Playgroup, Montessori, Advanced Montessori, Pre-School, Nursery, and Grade 1–5 at Ali Town, Notak. View our 8-page official Prospectus (PDF & 300 DPI JPG), Pre-Classes syllabus, and submit the Online Admission Form.',
+    keyActionItems: [
+      'Updated School Timings — Regular Classes: 08:00 AM – 2:00 PM | Pre-Classes & Friday: 08:00 AM – 12:00 PM.',
+      'Transparent Fees: Admission Fee Rs. 5,000 | Monthly Tuition Rs. 1,500 | Term Exam Fee Rs. 500.',
+      'Official Uniform: White shirt, black pant, green striped tie, black belt & shoes.',
+      'Call / WhatsApp: 0345-1291610 / 0300-1291610 for campus visits and seat booking.'
+    ],
+    helplineHelpTopic: 'Educare Kids Grammar School Notak Admissions & Prospectus',
+    isHighImpact: true
+  },
   // ==================== ADMISSIONS ====================
   {
     id: 'cal-adm-aut-phase1',
@@ -136,28 +161,28 @@ export const AIOU_ACADEMIC_CALENDAR_EVENTS: AcademicCalendarEvent[] = [
   },
   {
     id: 'cal-adm-bise-sargodha-2027',
-    title: 'PBCC & Punjab Boards SSC (Matric) 1st Annual 2027 — Single Fee Extended',
+    title: 'PBCC & Punjab Boards SSC (Matric) 1st Annual 2027 — Triple Fee Active',
     semesterCycle: 'Continuous',
     phase: 'Annual Board Admission (Starts 16-03-2027)',
     category: 'Admissions',
     targetPrograms: ['Matric (9th & 10th)', 'Intermediate (11th & 12th / FA/FSc/ICS/I.Com)'],
-    startDate: 'November 10, 2026',
-    endDate: 'December 21, 2026 (Single) · Jan 11 (Triple)',
-    deadlineLabel: 'Single Fee Extended: Dec 21 | Double: Dec 22–28 | Triple: Dec 29–Jan 11',
+    startDate: 'December 29, 2026',
+    endDate: 'January 11, 2027 (Triple Fee)',
+    deadlineLabel: 'Single (Dec 21) & Double (Dec 28) Closed · Triple Active: Dec 29 – Jan 11',
     status: 'Active / Open',
     urgency: 'Critical Milestone',
-    badge: 'PBCC REVISED SCHEDULE',
+    badge: 'PBCC TRIPLE FEE ACTIVE',
     iconName: 'admission',
-    description: 'Per PBCC Notification No. SO(Boards)Meetings/PBCC/2026 (11-12-2026): Revised admission schedule across all 9 Punjab BISEs (Sargodha, Lahore, Rawalpindi, Faisalabad, Multan, Gujranwala, Bahawalpur, DG Khan, Sahiwal) for SSC 1st Annual Exam 2027 (commencing 16-03-2027; Result 20-07-2027).',
+    description: 'Per PBCC Notification No. SO(Boards)Meetings/PBCC/2026: Single Fee (Dec 21) and Double Fee (Dec 28) have closed. Triple Fee admission window is ACTIVE from Dec 29, 2026 to Jan 11, 2027 across all 9 Punjab BISEs for SSC 1st Annual Exam 2027 (starts 16-03-2027; Result 20-07-2027).',
     keyActionItems: [
-      'Single Fee Extended: 10-11-2026 to 21-12-2026 | Double Fee: 22-12-2026 to 28-12-2026 | Triple: 29-12-2026 to 11-01-2027.',
+      'Fee Schedule: Single (10-11 to 21-12 Closed) | Double (22-12 to 28-12 Closed) | Triple ACTIVE (29-12-2026 to 11-01-2027, +PKR 500/day from 12-01-2027).',
       'SSC Part-II (10th Class) Exam Commences: 16-03-2027 | SSC (10th) Result Declaration: 20-07-2027.',
       'Pay ONLY the linked challan downloaded with your Proofread Form at any UBL branch or via QR Scan & Pay (JazzCash, EasyPaisa, UBL Digital).',
-      'Educare Help Desk (03451291610) provides admission form submission, proofread review, and challan verification.'
+      'Educare Help Desk (0345-1291610 / 0300-1291610) provides urgent form submission, proofread review, and challan verification.'
     ],
     officialPortalUrl: 'https://bisesargodha.edu.pk',
     officialPortalName: 'BISE Sargodha / PBCC Portal',
-    helplineHelpTopic: 'PBCC & BISE Matric 2027 Revised Schedule Help',
+    helplineHelpTopic: 'PBCC & BISE Matric 2027 Triple Fee Urgent Submission',
     isHighImpact: true
   },
   {
@@ -247,10 +272,10 @@ export const AIOU_ACADEMIC_CALENDAR_EVENTS: AcademicCalendarEvent[] = [
     targetPrograms: ['Matric (SSC)', 'FA / I.Com (HSSC)'],
     startDate: 'October 15, 2026',
     endDate: 'December 20, 2026',
-    deadlineLabel: 'Ass #1: Nov 15 | Ass #2: Dec 20, 2026',
-    status: 'Active / Open',
-    urgency: 'Critical Milestone',
-    badge: 'MANUAL BY POST',
+    deadlineLabel: 'Concluded Dec 20, 2026 (Verify Tutor Receipt)',
+    status: 'Closed / Archive',
+    urgency: 'Standard',
+    badge: 'POSTAL WINDOW CLOSED',
     iconName: 'assignment',
     description: 'Matric and FA students must submit handwritten assignments directly by registered postal mail or courier to their allocated tutor address before the designated cutoff dates.',
     keyActionItems: [
@@ -325,10 +350,10 @@ export const AIOU_ACADEMIC_CALENDAR_EVENTS: AcademicCalendarEvent[] = [
     targetPrograms: ['B.Ed (1.5, 2.5, 4-Year)', 'BS (4-Year)', 'Associate Degree in Education', 'Master Level'],
     startDate: 'December 15, 2026',
     endDate: 'February 15, 2027',
-    deadlineLabel: 'Batch Schedule Released Weekly (70%+ Attendance Req)',
-    status: 'Upcoming',
+    deadlineLabel: 'Active Weekly Batches (70%+ Attendance Req)',
+    status: 'Active / Open',
     urgency: 'Critical Milestone',
-    badge: 'MANDATORY ATTENDANCE',
+    badge: 'ACTIVE NOW',
     iconName: 'workshop',
     description: 'Online interactive workshops conducted via Microsoft Teams integrated inside AAGHI LMS. Students must attend daily scheduled lectures for 6 days per course code.',
     keyActionItems: [
@@ -450,10 +475,10 @@ export const AIOU_ACADEMIC_CALENDAR_EVENTS: AcademicCalendarEvent[] = [
     targetPrograms: ['BS', 'B.Ed', 'BA / AD', 'Master'],
     startDate: 'October 15, 2026',
     endDate: 'December 05, 2026',
-    deadlineLabel: 'Roll No Slips: Early October 2026',
-    status: 'Active / Open',
-    urgency: 'Critical Milestone',
-    badge: 'EXAMS IN PROGRESS',
+    deadlineLabel: 'Concluded Dec 05, 2026 (Results Expected Jan–Feb 2027)',
+    status: 'Closed / Archive',
+    urgency: 'Standard',
+    badge: 'EXAMS CONCLUDED',
     iconName: 'exam',
     description: 'Final semester examinations for all Bachelor, Teacher Education, and Postgraduate candidates.',
     keyActionItems: [
@@ -526,10 +551,10 @@ export const AIOU_ACADEMIC_CALENDAR_EVENTS: AcademicCalendarEvent[] = [
     targetPrograms: ['Matric', 'FA', 'I.Com'],
     startDate: 'December 20, 2026',
     endDate: 'January 15, 2027',
-    deadlineLabel: 'Late December 2026',
-    status: 'Upcoming',
-    urgency: 'Standard',
-    badge: 'SPRING RESULTS',
+    deadlineLabel: 'Active Window (Dec 20, 2026 – Jan 15, 2027)',
+    status: 'Active / Open',
+    urgency: 'Active Window',
+    badge: 'CHECK CMS RESULTS',
     iconName: 'result',
     description: 'Spring semester complete result notifications for school-level certificate and intermediate programs.',
     keyActionItems: [

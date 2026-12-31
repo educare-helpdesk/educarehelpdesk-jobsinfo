@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
+import { HELPDESK_PHONE, HELPDESK_PHONE_ALT, HELPDESK_WHATSAPP } from '../data/aiouData';
 import {
   GraduationCap,
   BookOpen,
@@ -49,12 +49,28 @@ export const WebsiteDescriptionCard: React.FC<WebsiteDescriptionCardProps> = ({
 
   const corePillars = [
     {
-      title: "University, College & School Admission Guides",
-      desc: "Step-by-step guidance for AIOU, BISE Sargodha, colleges, and top universities across Pakistan.",
+      title: "Educare Kids Grammar School Notak & Prospectus",
+      desc: "Playgroup to Grade 5 Montessori campus at Ali Town, Notak. 8-page official prospectus (PDF & 300 DPI JPG), Pre-Classes syllabus, gallery & online admission form.",
       icon: GraduationCap,
-      color: "bg-blue-600 text-white",
-      badge: "Admissions 2026-27",
+      color: "bg-blue-700 text-white",
+      badge: "Admissions 2027",
+      tab: "school-system"
+    },
+    {
+      title: "University, College & Board Admission Guides",
+      desc: "Step-by-step guidance for AIOU (Matric–Ph.D.), BISE Sargodha, colleges, and top universities across Pakistan.",
+      icon: GraduationCap,
+      color: "bg-emerald-700 text-white",
+      badge: "AIOU & BISE",
       tab: "programs"
+    },
+    {
+      title: "Punjab Boards Paper Maker & 9th/10th Notes",
+      desc: "Generate 9th–12th board question papers (MCQs, Short, Long, Practical) for all 9 Punjab BISEs with Word/PDF print and bilingual notes.",
+      icon: FileCheck,
+      color: "bg-teal-700 text-white",
+      badge: "All 9 Boards",
+      tab: "paper-maker"
     },
     {
       title: "Career Counseling & Career Planning",
@@ -250,17 +266,24 @@ export const WebsiteDescriptionCard: React.FC<WebsiteDescriptionCardProps> = ({
             </div>
 
             <div className="pt-2">
-              <div className="bg-slate-900 text-white rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
-                <div>
-                  <span className="text-[10px] text-amber-400 font-bold block">HELPLINE & WHATSAPP</span>
-                  <span className="font-mono font-black text-sm">03451291610</span>
+              <div className="bg-slate-900 text-white rounded-xl p-3 space-y-2 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] text-amber-400 font-bold block">HELPLINES &amp; WHATSAPP</span>
+                    <span className="font-mono font-black text-sm">{HELPDESK_PHONE}</span>
+                    <span className="font-mono font-bold text-xs text-emerald-300 block">{HELPDESK_PHONE_ALT}</span>
+                  </div>
+                  <a
+                    href={`tel:${HELPDESK_PHONE}`}
+                    className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1.5 rounded-lg text-xs transition-colors shrink-0"
+                  >
+                    Call Now
+                  </a>
                 </div>
-                <a
-                  href={`tel:${HELPDESK_PHONE}`}
-                  className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1.5 rounded-lg text-xs transition-colors"
-                >
-                  Call Now
-                </a>
+                <div className="border-t border-slate-700/80 pt-2 text-[11px] text-sky-200 space-y-0.5 tabular-nums">
+                  <div>School Regular: <strong className="text-white">08:00 AM – 2:00 PM</strong></div>
+                  <div>Pre-Classes &amp; Fri: <strong className="text-white">08:00 AM – 12:00 PM</strong></div>
+                </div>
               </div>
             </div>
           </div>
@@ -278,7 +301,7 @@ export const WebsiteDescriptionCard: React.FC<WebsiteDescriptionCardProps> = ({
               </p>
             </div>
             <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full self-start sm:self-auto">
-              7 Core Service Pillars
+              9 Complete Service Pillars
             </span>
           </div>
 

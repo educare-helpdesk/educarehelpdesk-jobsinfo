@@ -321,13 +321,13 @@ export const JobsPortal: React.FC<JobsPortalProps> = ({ initialTab = 'jobs', onN
           <div className="space-y-2">
             <div className="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider px-3.5 py-1 rounded-lg shadow-xs">
               <Briefcase className="w-4 h-4 text-slate-950" />
-              <span>All Punjab Jobs, Tests, Slips, Results &amp; Notifications (Dec 2026)</span>
+              <span>All Punjab Jobs, Tests, Slips, Results &amp; Notifications (Dec 2026 – Jan 2027)</span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold font-serif text-white tracking-tight">
               Punjab Jobs Updates, Criteria, Dates, Roll No. Slips &amp; Call Letters
             </h1>
             <p className="text-emerald-100/90 text-xs sm:text-sm max-w-3xl leading-relaxed">
-              Verified December 2026 Punjab &amp; Federal job advertisements with Advertisement Numbers, Opening &amp; Closing Dates, Eligibility Criteria, Written Test Dates, Roll Number Slips, Results, Interview Call Letters, and direct official links.
+              Updated December 2026 – January 2027 Punjab &amp; Federal job tracker with Advertisement Numbers, Opening &amp; Closing Dates, Eligibility Criteria, Written Test Dates, Roll Number Slips, Results, Interview Call Letters, and direct official links.
             </p>
           </div>
 

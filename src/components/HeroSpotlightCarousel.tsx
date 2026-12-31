@@ -52,8 +52,8 @@ const SLIDES: FeaturedSlide[] = [
       'Complete admission schedule, single/double/triple fee challans, QR Pay rules, and roll number slip guidance from Matric to Ph.D.',
     highlights: [
       'BISE Sargodha Matric 2027 Exam Begins March 16, 2027',
-      'Single Fee Cutoff: December 11, 2026 (QR Challan)',
-      'AIOU Spring & Autumn Semester Calendars',
+      'Triple Fee Window: Dec 29, 2026 – Jan 11, 2027 (QR Challan)',
+      'AIOU Spring 2027 Phase I Opens January 15, 2027',
     ],
     ctaLabel: 'Open BISE Sargodha Portal',
     targetTab: 'bise-sargodha',
@@ -64,6 +64,27 @@ const SLIDES: FeaturedSlide[] = [
     accentGradient: 'from-emerald-950/95 via-emerald-950/80 to-slate-950/40',
     chipColor: 'text-emerald-300',
     buttonColor: 'bg-emerald-600 hover:bg-emerald-500 text-white',
+  },
+  {
+    id: 'slide-school-notak',
+    category: 'Educare Kids Grammar School Notak · Admissions 2027',
+    title: 'Playgroup to Grade 5 Montessori & Grammar Campus',
+    subtitle:
+      'Explore our 8-page Official Prospectus (PDF & 300 DPI JPG), Pre-Classes syllabus, auto-playing campus gallery, updated school timings, and online admission form.',
+    highlights: [
+      'Regular: 08:00 AM – 2:00 PM · Pre-Classes & Fri: 08:00 AM – 12:00 PM',
+      'Monthly Tuition: Rs. 1,500 · Admission Fee: Rs. 5,000',
+      'Ali Town, Notak · Call 0345-1291610 / 0300-1291610',
+    ],
+    ctaLabel: 'Open School & Prospectus',
+    targetTab: 'school-system',
+    secondaryLabel: 'Online Admission Form',
+    secondaryTab: 'school-admission-form',
+    imageSrc: '/assets/aistudio/ss_54f0f988.jpg',
+    imageAlt: 'Educare Kids Grammar School Notak official landscape campus banner',
+    accentGradient: 'from-blue-950/95 via-teal-950/80 to-slate-950/40',
+    chipColor: 'text-amber-300',
+    buttonColor: 'bg-amber-400 hover:bg-amber-300 text-slate-950',
   },
   {
     id: 'slide-assignments',
@@ -220,7 +241,7 @@ export const HeroSpotlightCarousel: React.FC<HeroSpotlightCarouselProps> = ({
               </h1>
 
               <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-2xl">
-                Easy-to-understand guidance for AIOU admissions (Matric to Ph.D.), BISE Sargodha schedules, AI assignment solving, Spoken English by Instructor Nusrat Waqar, government jobs, and merit scholarships.
+                Complete guidance for Educare Kids Grammar School Notak (Playgroup–Grade 5 &amp; Prospectus), AIOU admissions (Matric to Ph.D.), BISE Sargodha, Punjab Boards Paper Maker, Spoken English, Touch Typing, jobs, and scholarships.
               </p>
 
               {/* Primary + Secondary CTA Row */}
@@ -256,12 +277,12 @@ export const HeroSpotlightCarousel: React.FC<HeroSpotlightCarouselProps> = ({
             {/* Key Educational Coverage Bar */}
             <div className="pt-4 border-t border-emerald-800/70 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div>
-                <span className="block font-mono font-bold text-lg text-amber-300 tabular-nums">9 Levels</span>
-                <span className="text-emerald-200/80">Matric to Ph.D.</span>
+                <span className="block font-mono font-bold text-lg text-amber-300 tabular-nums">PG – Ph.D.</span>
+                <span className="text-emerald-200/80">School to University</span>
               </div>
               <div>
-                <span className="block font-mono font-bold text-lg text-emerald-300 tabular-nums">18+ Tools</span>
-                <span className="text-emerald-200/80">AI, Typing &amp; Forms</span>
+                <span className="block font-mono font-bold text-lg text-emerald-300 tabular-nums">27+ Tools</span>
+                <span className="text-emerald-200/80">Prospectus, AI &amp; Forms</span>
               </div>
               <div>
                 <span className="block font-mono font-bold text-lg text-sky-300 tabular-nums">2026–27</span>

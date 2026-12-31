@@ -202,15 +202,26 @@ app.post("/api/inquiry", (req, res) => {
   });
 });
 
-// Fallback curated news & education alerts when search quota is reached (Updated: Dec 12, 2026)
+// Fallback curated news & education alerts when search quota is reached (Updated: Dec 31, 2026)
 const FALLBACK_AIOU_NEWS = [
   {
+    id: 'alert-ekgs-notak-2027',
+    headline: 'Educare Kids Grammar School Notak: 2027 Admissions, Prospectus & Online Form Open',
+    category: 'Admission',
+    tagText: 'SCHOOL ADMISSIONS 2027',
+    date: 'Open for 2027 Session',
+    detail: 'Playgroup to Grade 5 at Ali Town, Notak. Updated Timings — Regular: 08:00 AM–2:00 PM | Pre-Classes & Friday: 08:00 AM–12:00 PM. Call / WhatsApp: 0345-1291610 / 0300-1291610.',
+    isUrgent: true,
+    actionTab: 'school-system',
+    linkUrl: 'https://educarekids.notak.pk'
+  },
+  {
     id: 'alert-pbcc-matric-2027',
-    headline: 'PBCC & BISEs Revised Matric 2027: Single Fee Extended Dec 21 • Exam Mar 16 • Result Jul 20',
+    headline: 'PBCC & BISEs Matric 2027: Triple Fee Dec 29 – Jan 11 • Exam Mar 16 • Result Jul 20',
     category: 'PBCC',
-    tagText: 'PBCC SINGLE FEE EXTENDED',
-    date: 'Dec 11 – Dec 21, 2026 (Single Fee)',
-    detail: 'Per PBCC Notification No. SO(Boards)Meetings/PBCC/2026 (11-12-2026): Single Fee extended to Dec 21, 2026; Double Fee runs Dec 22–28; Triple Fee Dec 29–Jan 11 across all 9 Punjab BISEs (Sargodha, Lahore, Rawalpindi, Faisalabad, Multan, Gujranwala, Bahawalpur, DG Khan, Sahiwal). SSC Exam starts 16-03-2027 & 10th Result declares 20-07-2027.',
+    tagText: 'PBCC TRIPLE FEE ACTIVE',
+    date: 'Dec 29, 2026 – Jan 11, 2027',
+    detail: 'Per PBCC Notification No. SO(Boards)Meetings/PBCC/2026: Single Fee (Dec 21) and Double Fee (Dec 28) closed. Triple Fee runs Dec 29, 2026 – Jan 11, 2027 across all 9 Punjab BISEs (Sargodha, Lahore, Rawalpindi, Faisalabad, Multan, Gujranwala, Bahawalpur, DG Khan, Sahiwal). SSC Exam starts March 16, 2027 & 10th Result declares July 20, 2027.',
     isUrgent: true,
     actionTab: 'bise-sargodha',
     linkUrl: 'https://www.bisesargodha.edu.pk'
@@ -220,7 +231,7 @@ const FALLBACK_AIOU_NEWS = [
     headline: 'Education Dept (SED/HED): Winter Vacations, Timings & Exam Reschedule Alert',
     category: 'Postpone',
     tagText: 'POSTPONE & WEATHER ALERT',
-    date: 'December 12, 2026',
+    date: 'Dec 2026 – Jan 2027',
     detail: 'Punjab School Education Department (SED) & HED issued Dec 2026–Jan 2027 winter timing, smog/fog precaution, and winter vacation directives. Any district-level exam or practical postponement is notified officially by BISE Controllers / SED.',
     isUrgent: true,
     actionTab: 'academic-updates',
@@ -272,39 +283,61 @@ const FALLBACK_AIOU_NEWS = [
   },
   {
     id: 'alert-assign-lms',
-    headline: 'AIOU Assignment #2 (Dec 20 / Jan 25) & MS Teams Online Workshops Active',
+    headline: 'AIOU Assignment #2 LMS Uploads Active (till Jan 25, 2027) & MS Teams Workshops Live',
     category: 'Deadline',
     tagText: 'ASSIGNMENTS & LMS',
-    date: 'Dec 2026 – Jan 2027',
-    detail: 'Matric/FA Assignment #2 postal deadline is Dec 20, 2026; BS/B.Ed LMS typed PDF uploads run through Dec 20 / Jan 25, 2027. Maintain 70%+ online MS Teams workshop attendance.',
+    date: 'Active – Jan 25, 2027',
+    detail: 'BS/B.Ed/Master typed PDF Assignment #2 uploads on AAGHI LMS run through Jan 25, 2027 (Matric/FA postal window concluded Dec 20, 2026). Maintain 70%+ online MS Teams workshop attendance.',
     isUrgent: true,
     actionTab: 'solved-assignments',
     linkUrl: 'https://aaghi.aiou.edu.pk'
   }
 ];
 
-// Rich Fallback Academic Updates for AIOU, PBCC, HEC, Education Dept, Exams, Results & Postponement Alerts (Updated: Dec 12, 2026)
+// Rich Fallback Academic Updates for AIOU, PBCC, HEC, Education Dept, Exams, Results & Postponement Alerts (Updated: Dec 31, 2026)
 const FALLBACK_ACADEMIC_UPDATES = [
   {
-    id: 'acad-pbcc-matric-2027',
-    title: 'PBCC Revised Schedule: SSC (9th/10th) Annual 2027 Single Fee Extended to Dec 21',
-    category: 'BISE & Punjab Boards',
-    badge: 'SINGLE FEE EXTENDED',
-    badgeType: 'urgent',
-    publishedDate: 'December 12, 2026',
-    source: 'PBCC (No. SO(Boards)Meetings/PBCC/2026) & BISE Sargodha',
-    summary: 'Per PBCC Official Notification Dated 11-12-2026 & BISE Sargodha Revised Admission Schedule: Single Fee for SSC (9th & 10th) 1st Annual Examination 2027 has been EXTENDED from 10-11-2026 to 21-12-2026 across all 9 Punjab Boards (Sargodha, Lahore, Rawalpindi, Faisalabad, Multan, Gujranwala, Bahawalpur, DG Khan, Sahiwal). SSC (10th) exams commence 16-03-2027 and Result will be declared on 20-07-2027.',
+    id: 'acad-ekgs-notak-2027',
+    title: 'Educare Kids Grammar School Notak: 2027 Admissions, Prospectus & Updated Timings',
+    category: 'Admissions',
+    badge: 'SCHOOL ADMISSIONS 2027',
+    badgeType: 'new',
+    publishedDate: 'December 31, 2026',
+    source: 'Educare Kids Grammar School Notak (Ali Town, Notak)',
+    summary: 'Admissions open for Playgroup, Montessori, Advanced Montessori, Pre-School, Nursery & Grade 1–5. Download our colorful 8-page Official Prospectus (PDF & 300 DPI JPG), explore the Pre-Classes syllabus & campus gallery, or submit the Online Admission Form directly.',
     keyHighlights: [
-      'Revised Fee Timeline: Single Fee Extended (10-11-2026 to 21-12-2026), Double Fee (22-12-2026 to 28-12-2026), Triple Fee (29-12-2026 to 11-01-2027, +PKR 500/day from 12-01-2027).',
+      'Updated School Timings — Regular Classes: 08:00 AM–2:00 PM | Pre-Classes & Friday: 08:00 AM–12:00 PM.',
+      'Fee Structure: Admission Fee Rs. 5,000 | Monthly Tuition Rs. 1,500 | Examination Fee Rs. 500.',
+      'Official Uniform: White shirt, black pant, green striped tie, black belt & shoes.',
+      'Helplines: 0345-1291610 / 0300-1291610 · Ali Town, Notak.'
+    ],
+    actionLabel: 'Open School & Prospectus',
+    actionUrl: 'https://educarekids.notak.pk',
+    actionTab: 'school-system',
+    isUrgent: true,
+    tags: ['Educare Kids School', 'Admissions 2027', 'Prospectus', 'Notak', 'Timings'],
+    groundingSources: []
+  },
+  {
+    id: 'acad-pbcc-matric-2027',
+    title: 'PBCC Schedule Update: SSC (9th/10th) Annual 2027 — Triple Fee ACTIVE (Jan 11 Cutoff)',
+    category: 'BISE & Punjab Boards',
+    badge: 'TRIPLE FEE ACTIVE',
+    badgeType: 'urgent',
+    publishedDate: 'December 31, 2026',
+    source: 'PBCC (No. SO(Boards)Meetings/PBCC/2026) & BISE Sargodha',
+    summary: 'Single Fee (Dec 21) and Double Fee (Dec 28) have closed. Triple Fee admission window for SSC (9th & 10th) 1st Annual Examination 2027 is ACTIVE from Dec 29, 2026 to Jan 11, 2027 across all 9 Punjab Boards (+PKR 500/day fine from Jan 12). Exams commence 16-03-2027 and Result declares 20-07-2027.',
+    keyHighlights: [
+      'Fee Timeline: Single (Closed 21-12-2026), Double (Closed 28-12-2026), Triple ACTIVE (29-12-2026 to 11-01-2027, +PKR 500/day from 12-01-2027).',
       'Commencement of SSC Part-II (10th Class) 1st Annual Exam 2027: 16-03-2027 · Declaration of SSC (10th Class) Result: 20-07-2027.',
       'Pay ONLY the linked challan generated with your Proofread Form via UBL or QR Scan & Pay (JazzCash, EasyPaisa, UBL Digital).',
-      'Educare Help Desk (03451291610) assists with proofread forms, challan generation & private admissions.'
+      'Educare Help Desk (0345-1291610 / 0300-1291610) assists with urgent triple-fee submissions.'
     ],
     actionLabel: 'Open BISE & PBCC Portal',
     actionUrl: 'https://www.bisesargodha.edu.pk',
     actionTab: 'bise-sargodha',
     isUrgent: true,
-    tags: ['PBCC', 'BISE Sargodha', 'Matric 2027', 'Revised Schedule', 'Single Fee Extended', 'Result Date'],
+    tags: ['PBCC', 'BISE Sargodha', 'Matric 2027', 'Triple Fee Active', 'Result Date'],
     groundingSources: [
       { title: 'BISE Sargodha Official Portal', uri: 'https://www.bisesargodha.edu.pk' },
       { title: 'Punjab Boards Committee of Chairmen', uri: 'https://pbcc.punjab.gov.pk' }
@@ -316,9 +349,9 @@ const FALLBACK_ACADEMIC_UPDATES = [
     category: 'Postponed & Alerts',
     badge: 'POSTPONE & SCHEDULE ALERT',
     badgeType: 'urgent',
-    publishedDate: 'December 12, 2026',
+    publishedDate: 'December 31, 2026',
     source: 'Punjab School & Higher Education Departments (SED / HED)',
-    summary: 'Official winter schedule and postponement verification advisory for Dec 2026 – Jan 2027: Punjab SED and HED enforce winter school timings, smog/fog protective restrictions, and December winter break circulars. Students are advised to verify any district-level test postponement or revised practical dates strictly from official BISE/SED notifications rather than unverified social media rumors.',
+    summary: 'Official winter schedule and postponement verification advisory for Dec 2026 – Jan 2027: Punjab SED and HED enforce winter school timings, smog/fog protective restrictions, and winter break circulars. Students are advised to verify any district-level test postponement or revised practical dates strictly from official BISE/SED notifications rather than unverified social media rumors.',
     keyHighlights: [
       'Winter Vacations & Timings: Follow official SED/HED district circulars (Dec 20, 2026 – early Jan 2027 window).',
       'Exam Postponement Policy: If weather, dense fog, or public holidays affect any paper, BISE/AIOU Controllers issue a revised Date Sheet & Roll No Slip notice.',
@@ -370,7 +403,7 @@ const FALLBACK_ACADEMIC_UPDATES = [
     source: 'PBCC Boards, AIOU Regional Services & Punjab HED',
     summary: 'Multiple official online registration portals are active for students, private candidates, and teachers: Punjab BISEs 9th/11th late registration returns & Matric 2027 admission forms, AIOU Part-Time Tutor / Resource Person e-registration, and CM Honhaar / Free Laptop merit portals.',
     keyHighlights: [
-      'PBCC / BISE Online Admission & Registration: Submit private/regular Matric 2027 forms with Extended Single Fee until Dec 21, 2026 (Double Fee Dec 22–28).',
+      'PBCC / BISE Online Admission & Registration: Single & Double Fee closed; submit Matric 2027 forms under Triple Fee until January 11, 2027.',
       'AIOU Tutor Portal (tutor.aiou.edu.pk): Register as Course Tutor / Aaghi Workshop Resource Person using CNIC and PKR 1,000 1Link challan.',
       'AIOU Spring 2027 Phase I Online Registration (Matric/FA/I.Com) opens January 15, 2027 on oas.aiou.edu.pk.',
       'HEC ETC & University BS 4-Year Spring admission registrations active across public sector campuses.'
@@ -512,13 +545,13 @@ const FALLBACK_ACADEMIC_UPDATES = [
   },
   {
     id: 'acad-up-4',
-    title: 'Autumn Assignment #2 Active Deadlines (Dec 20 / Jan 25) & Tutor Directory',
+    title: 'Autumn Assignment #2 LMS Uploads Active (through Jan 25, 2027) & Tutor Directory',
     category: 'Tutors & Assignments',
-    badge: 'DEADLINE ACTIVE',
+    badge: 'LMS DEADLINE ACTIVE',
     badgeType: 'urgent',
     publishedDate: 'Dec 2026 – Jan 2027',
     source: 'AIOU Assignment Section',
-    summary: 'Tutor allocations are live on CMS. Matric and FA students must dispatch handwritten Assignment #2 to assigned tutors by December 20, 2026, while BS, B.Ed, and Master students upload typed PDF files on Aaghi LMS through Dec 20 / Jan 25, 2027.',
+    summary: 'Tutor allocations are live on CMS. BS, B.Ed, and Master students must upload typed PDF Assignment #2 files on AAGHI LMS through January 25, 2027 (Matric/FA postal dispatch window concluded December 20, 2026).',
     keyHighlights: [
       'Upload typed PDF files strictly under 5MB on Aaghi LMS and confirm status shows "Submitted for Grading".',
       'Check tutor postal addresses and contact numbers under "Tutor Information" on CMS.',
@@ -1338,8 +1371,10 @@ app.get("/api/news/latest", async (req, res) => {
   }
 
   try {
-    const prompt = `Today is December 12, 2026. Find the latest verified official notifications, alerts, admissions, exam schedules, results, postponement/rescheduled paper notices, and online registration deadlines across Pakistan for December 2026 and early 2027 covering:
-1. PBCC (Punjab Boards Committee of Chairmen) & 9 Punjab BISEs (Sargodha, Lahore, Rawalpindi, Multan, Faisalabad, etc.) Matric/Inter 2027 schedules & double/triple fee registration.
+    const todayStr = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    const monthYearStr = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    const prompt = `Today is ${todayStr}. Find the latest verified official notifications, alerts, admissions, exam schedules, results, postponement/rescheduled paper notices, and online registration deadlines across Pakistan for ${monthYearStr} and upcoming 2027 sessions covering:
+1. PBCC (Punjab Boards Committee of Chairmen) & 9 Punjab BISEs (Sargodha, Lahore, Rawalpindi, Multan, Faisalabad, etc.) Matric/Inter 2027 schedules & fee registration.
 2. HEC Pakistan (LAT/USAT/HAT online registration, degree attestation, scholarships).
 3. Punjab Education Department (SED & HED) winter timings, winter vacations, smog/weather advisories, and exam postponement/rescheduling alerts.
 4. Allama Iqbal Open University (AIOU) exam date sheets, roll no slips, results, Spring 2027 admissions, and LMS deadlines.
@@ -1350,7 +1385,7 @@ Return ONLY a valid JSON array of objects with these exact properties:
 - "headline": string (concise, clear headline under 85 characters)
 - "category": string (one of: "PBCC", "HEC", "Education Dept", "Admission", "Exam", "Result", "Postpone", "Registration", "Deadline", "Workshop", "LMS", "HelpDesk")
 - "tagText": string (short uppercase label like "PBCC 2027", "HEC ONLINE REG", "POSTPONE ALERT", "EDUCATION DEPT", "EXAM SCHEDULE", "RESULT GAZETTE")
-- "date": string (e.g. "December 12, 2026" or "Dec 2026 - Jan 2027")
+- "date": string (e.g. "${todayStr}" or "Dec 2026 - Jan 2027")
 - "detail": string (2-3 sentences explaining the official announcement, key dates, or action required)
 - "isUrgent": boolean
 - "linkUrl": string (official URL if available, default to "https://aiou.edu.pk")`;
@@ -1453,14 +1488,16 @@ app.post("/api/academic-updates/search", async (req, res) => {
   }
 
   try {
-    const prompt = `Today is December 12, 2026. Perform a grounded Google Search for the latest verified official notifications and educational announcements across Pakistan for December 2026 and Spring 2027 covering:
+    const todayStr = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    const monthYearStr = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    const prompt = `Today is ${todayStr}. Perform a grounded Google Search for the latest verified official notifications and educational announcements across Pakistan for ${monthYearStr} and Spring 2027 covering:
 - PBCC (Punjab Boards Committee of Chairmen) & 9 Punjab BISEs (admissions, double/triple fee registration, date sheets, exams, results, rechecking)
 - HEC Pakistan (LAT/USAT/HAT online registration, degree attestation, scholarships, equivalence)
 - Punjab Education Department (SED & HED: winter timings, winter vacations, smog closures, exam postponement/rescheduling alerts, SIS e-Transfer, college notices)
 - Allama Iqbal Open University (AIOU Islamabad: date sheets, roll no slips, Spring 2027 admissions, results, LMS workshops, assignments)
 
 Category Filter Requested: "${category}"
-Specific Search Query: "${query || 'Latest Dec 2026 education, PBCC, HEC, Punjab Education Department admissions, exam schedule, results, postponement alerts, and online registration'}"
+Specific Search Query: "${query || `Latest ${monthYearStr} education, PBCC, HEC, Punjab Education Department admissions, exam schedule, results, postponement alerts, and online registration`}"
 
 Extract 6 to 8 accurate, structured, and informative notifications.
 Return ONLY a valid JSON array of objects adhering to this schema:
@@ -1469,9 +1506,9 @@ Return ONLY a valid JSON array of objects adhering to this schema:
     "id": "string (unique kebab-case id like pbcc-matric-2027)",
     "title": "string (clear, official headline under 95 characters)",
     "category": "string (must be one of: 'Admissions', 'Exams & Date Sheets', 'Results & Gazettes', 'Postponed & Alerts', 'Online Registration', 'BISE & Punjab Boards', 'HEC & Policies', 'Education Dept (SED/HED)', 'LMS & Workshops', 'Tutors & Assignments', 'General')",
-    "badge": "string (e.g. 'PBCC DOUBLE FEE', 'POSTPONE ALERT', 'HEC ONLINE REG', 'EDUCATION DEPT', 'ADMISSION 2027', 'DATE SHEET', 'RESULT ANNOUNCED')",
+    "badge": "string (e.g. 'PBCC TRIPLE FEE', 'POSTPONE ALERT', 'HEC ONLINE REG', 'EDUCATION DEPT', 'ADMISSION 2027', 'DATE SHEET', 'RESULT ANNOUNCED')",
     "badgeType": "string (one of: 'urgent', 'verified', 'new', 'info')",
-    "publishedDate": "string (e.g. 'December 12, 2026' or 'Dec 2026 - Jan 2027')",
+    "publishedDate": "string (e.g. '${todayStr}' or 'Dec 2026 - Jan 2027')",
     "source": "string (e.g. 'PBCC / BISE Sargodha', 'HEC Pakistan', 'Punjab Education Dept (SED/HED)', 'AIOU Official')",
     "summary": "string (3-4 informative sentences explaining the notification, key dates, eligibility, and portal guidance)",
     "keyHighlights": [
@@ -1626,16 +1663,16 @@ Return ONLY a valid JSON array of objects adhering to this schema:
   }
 });
 
-// Fallback Curated Punjab Jobs Tracker (Advertisements, Criteria, Start/Last Dates, Tests, Roll No. Slips, Results, Call Letters - Dec 12, 2026)
+// Fallback Curated Punjab Jobs Tracker (Updated: Dec 31, 2026 – Jan 2027)
 const FALLBACK_PUNJAB_JOB_UPDATES = [
   {
     id: 'pjob-ppsc-adv28',
-    updateType: 'Advertisement',
-    title: 'PPSC Consolidated Adv. No. 28/2026 — Excise Inspector, Assistant (BS-16), Junior Clerk & Zakat Officer',
+    updateType: 'Test Dates',
+    title: 'PPSC Adv. No. 28/2026 — Excise Inspector, Assistant (BS-16), Junior Clerk & Zakat Officer',
     department: 'Punjab Public Service Commission (PPSC) Lahore',
     advertisementNo: 'Adv. No. 28/2026',
     startDate: 'Dec 09, 2026',
-    closingDate: 'Dec 24, 2026',
+    closingDate: 'Dec 24, 2026 (Closed — Test Jan 2027)',
     criteriaSummary: 'Inter / BA / BSc / BS / LLB · Age 18–35 (M), 18–38 (F) · Punjab Domicile · PKR 600 PSID',
     testInfo: 'Single Paper 100-MCQ Test Expected Mid-Jan 2027 (0.25 Negative Marking)',
     resultInfo: 'Adv. No. 22–25/2026 Written & Final Merit Lists Active on PPSC Portal',
@@ -1650,11 +1687,11 @@ const FALLBACK_PUNJAB_JOB_UPDATES = [
   {
     id: 'pjob-ppsc-slips-dec',
     updateType: 'Roll No. Slips',
-    title: 'PPSC Written Test Schedule & Roll No. Slips Live (Dec 19–27, 2026 Weekend Exams)',
+    title: 'PPSC January 2027 Written Test Planner & Admission Letters Portal',
     department: 'Punjab Public Service Commission (PPSC) Exam Wing',
-    advertisementNo: 'PPSC Exam Planner Dec-2026',
-    startDate: 'Dec 12, 2026',
-    closingDate: 'Exam Window Dec 19–27',
+    advertisementNo: 'PPSC Exam Planner Jan-2027',
+    startDate: 'Dec 31, 2026',
+    closingDate: 'Weekend Exams Jan 2027',
     criteriaSummary: 'Original CNIC + Printed Admission Letter Compulsory at Lahore, Sargodha, RWP, Multan & Faisalabad Centers',
     testInfo: 'Saturday & Sunday Morning/Evening Shifts (90 Minutes · 100 MCQs)',
     resultInfo: 'Provisional Merit Keys & Shortlists Released Within 10–14 Working Days',
@@ -1692,7 +1729,7 @@ const FALLBACK_PUNJAB_JOB_UPDATES = [
     department: 'Punjab Police & Punjab Safe Cities Authority (Home Dept Punjab)',
     advertisementNo: 'Police Phase-II / PSCA Dec-2026',
     startDate: 'Dec 01, 2026',
-    closingDate: 'Dec 26–29, 2026',
+    closingDate: 'Dec 26–29, 2026 (Closed — Physical Tests Jan 2027)',
     criteriaSummary: 'Matric (50%+) for Constable (18–22 Yrs) · Graduation for PCO BS-14 · Height 5\'7"(M) / 5\'2"(F)',
     testInfo: 'District Physical Measurement & 1.6 KM Running Tests Active Across All 36 Districts',
     resultInfo: 'District-Wise Physical & Written Results Displayed at DPO Lines & Portal',
@@ -1706,12 +1743,12 @@ const FALLBACK_PUNJAB_JOB_UPDATES = [
   },
   {
     id: 'pjob-educators-pef',
-    updateType: 'Advertisement',
+    updateType: 'Test Dates',
     title: 'Punjab Educators (ESE/SESE/SSE BS-14/16) & PEF QAO / MEO / Subject Specialists',
     department: 'School Education Dept (SED) & Punjab Education Foundation (PEF)',
     advertisementNo: 'SED / PEF QAO Batch 2026-27',
     startDate: 'Dec 02, 2026',
-    closingDate: 'Dec 27–30, 2026',
+    closingDate: 'Dec 27–30, 2026 (Closed — Screening Jan 2027)',
     criteriaSummary: '16-Year Education (BA/BSc/BS/MA) + B.Ed · Age 20–38 Yrs · Punjab District Domicile',
     testInfo: 'Phase-I District Screening & PEF Divisional Written Tests Scheduled Jan 2027',
     resultInfo: 'Cluster-Wise & District Merit Lists Uploaded on PEF & PPSC Portals',
@@ -1728,9 +1765,9 @@ const FALLBACK_PUNJAB_JOB_UPDATES = [
     updateType: 'Call Letters',
     title: 'Punjab Health Charge Nurses (BS-16), Medical Officers (BS-17) & Rescue 1122 (PTS)',
     department: 'P&SHD Health Punjab & Rescue 1122 Emergency Service',
-    advertisementNo: 'P&SHD / Rescue PTS Cycle 2026',
+    advertisementNo: 'P&SHD / Rescue PTS Cycle 2026-27',
     startDate: 'Nov 30, 2026',
-    closingDate: 'Dec 26–28, 2026',
+    closingDate: 'Dec 26–28, 2026 (Closed — Interviews / PTS Jan 2027)',
     criteriaSummary: 'B.Sc Nursing + PNC / MBBS + PMDC / F.Sc Pre-Medical (EMT) · Punjab Domicile',
     testInfo: 'PTS Written + Rescue Physical Endurance & PPSC Health Screening Active',
     resultInfo: 'PTS Scorecards & PPSC Health Merit Lists Published Online',
@@ -1747,9 +1784,9 @@ const FALLBACK_PUNJAB_JOB_UPDATES = [
     updateType: 'Advertisement',
     title: 'Punjab Job Portal (jobs.punjab.gov.pk) — PITB IT Staff & PLRA SCO (BS-14)',
     department: 'Punjab IT Board (PITB) & Punjab Land Record Authority (PLRA)',
-    advertisementNo: 'PITB / PLRA Dec-2026',
+    advertisementNo: 'PITB / PLRA Dec 2026 – Jan 2027',
     startDate: 'Nov 28, 2026',
-    closingDate: 'Dec 22–31, 2026',
+    closingDate: 'Dec 31, 2026 (Final Day — Verify Portal)',
     criteriaSummary: 'BCS / BS-CS / BS-IT / B.Com + 30 WPM Typing · Zero Fee on jobs.punjab.gov.pk',
     testInfo: 'Weekly Technical Assessments & SCO 30-WPM Typing Tests',
     resultInfo: 'Shortlist & Written Merit Status Updated Inside Applicant Portal',
@@ -1768,7 +1805,7 @@ const FALLBACK_PUNJAB_JOB_UPDATES = [
     department: 'Federal Public Service Commission (FPSC) & AIOU Regional Services',
     advertisementNo: 'FPSC 12/2026 · AIOU Tutor',
     startDate: 'Dec 06, 2026',
-    closingDate: 'Dec 23, 2026 (FPSC) | Jan 12, 2027 (AIOU)',
+    closingDate: 'FPSC Closed Dec 23 | AIOU Tutor Open till Jan 12, 2027',
     criteriaSummary: 'Master / BS 4-Year / B.Ed · PKR 300 FPSC Challan · PKR 1,000 AIOU Tutor Fee',
     testInfo: 'FPSC General Recruitment Phase-I Screening Test Dates Uploaded',
     resultInfo: 'FPSC Written Shortlists & AIOU Tutor Group Allocation Live Online',
@@ -1804,13 +1841,15 @@ async function handlePunjabJobsLatest(categoryInput: string, queryInput: string,
   }
 
   try {
-    const prompt = `Today is December 12, 2026. Perform a grounded Google Search for the latest verified Punjab Pakistan government & semi-government job updates for December 2026 – January 2027 covering:
+    const todayStr = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    const monthYearStr = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    const prompt = `Today is ${todayStr}. Perform a grounded Google Search for the latest verified Punjab Pakistan government & semi-government job updates for ${monthYearStr} and early 2027 covering:
 - PPSC (ppsc.gop.pk) latest Consolidated Advertisements, start & closing/last dates, criteria, written test schedule, roll no slips, written/final results, and interview call letters
 - Punjab Job Portal (jobs.punjab.gov.pk), Punjab Police, Rescue 1122 (PTS), School Education Dept / PEF, Health (P&SHD), PLRA, Excise & Taxation
 - Federal (FPSC Punjab Quota) & AIOU Tutor/Invigilator updates
 
 Filter Requested: "${category}"
-Query: "${query || 'All jobs in Punjab advertisements criteria start closing dates test dates roll number slips results interview call letters links Dec 2026'}"
+Query: "${query || `All jobs in Punjab advertisements criteria start closing dates test dates roll number slips results interview call letters links ${monthYearStr}`}"
 
 Return ONLY a valid JSON array of 6 to 8 structured objects adhering strictly to this schema:
 [

@@ -1,5 +1,5 @@
 import React from 'react';
-import { HELPDESK_PHONE, HELPDESK_WHATSAPP } from '../data/aiouData';
+import { HELPDESK_PHONE, HELPDESK_PHONE_ALT, HELPDESK_WHATSAPP, HELPDESK_EMAIL, HELPDESK_LOCATION } from '../data/aiouData';
 import { GraduationCap, Phone, MessageCircle, Heart } from 'lucide-react';
 import {
   ADMISSION_FORM_TAB,
@@ -29,7 +29,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
               />
             </div>
             <span className="font-bold text-slate-100 text-sm">
-              Educare Help Desk · Allama Iqbal Open University &amp; Career Support Portal
+              Educare Help Desk &amp; Educare Kids Grammar School Notak · Complete Education Portal
             </span>
           </div>
 
@@ -67,11 +67,14 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
             />
           </div>
           <p className="text-sky-100 leading-relaxed text-xs">
-            Comprehensive student support &amp; practical skills training center (Ali Town, Notak &amp; online) for AIOU, BISE Sargodha, Spoken English, Typing &amp; CV preparation.
+            Educare Kids Grammar School Notak (Playgroup–Grade 5) &amp; student support center ({HELPDESK_LOCATION} &amp; online) for AIOU, BISE Sargodha, Punjab Boards Paper Maker, Spoken English, Typing &amp; Career Guidance.
           </p>
-          <div className="font-bold text-amber-300 text-xs space-y-0.5">
-            <div>Helpline: {HELPDESK_PHONE}</div>
-            <div className="text-teal-200 font-semibold">educarehelpdesk@gmail.com</div>
+          <div className="font-bold text-amber-300 text-xs space-y-0.5 tabular-nums">
+            <div>Helpline: {HELPDESK_PHONE} / {HELPDESK_PHONE_ALT}</div>
+            <div className="text-teal-200 font-semibold">{HELPDESK_EMAIL}</div>
+            <div className="text-sky-200 font-medium text-[11px] pt-1">
+              Regular: 08:00 AM–2:00 PM · Pre &amp; Fri: 08:00 AM–12:00 PM
+            </div>
           </div>
         </div>
 
@@ -129,6 +132,10 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
             <li><button onClick={() => setActiveTab('ai-solver')} className="hover:text-amber-300 cursor-pointer">AI Assignment Solver</button></li>
             <li><button onClick={() => setActiveTab('solved-assignments')} className="hover:text-amber-300 cursor-pointer">Solved Assignments Catalog</button></li>
             <li><button onClick={() => setActiveTab('paper-maker')} className="hover:text-amber-300 font-semibold text-amber-200 cursor-pointer">Punjab Boards Paper Maker (9th–12th)</button></li>
+            <li><button onClick={() => setActiveTab('bise-notes')} className="hover:text-amber-300 font-semibold text-emerald-200 cursor-pointer">BISE 9th &amp; 10th Notes (EN/اردو)</button></li>
+            <li><button onClick={() => setActiveTab('test-session')} className="hover:text-amber-300 font-semibold text-sky-200 cursor-pointer">Punjab Test Session 2027</button></li>
+            <li><button onClick={() => setActiveTab('scholarships')} className="hover:text-amber-300 cursor-pointer">Student Scholarships</button></li>
+            <li><button onClick={() => setActiveTab('schemes')} className="hover:text-amber-300 cursor-pointer">CM Punjab Schemes &amp; PEF</button></li>
             <li><button onClick={() => setActiveTab('cover-page')} className="hover:text-amber-300 cursor-pointer">Assignment Cover Page Maker</button></li>
             <li><button onClick={() => setActiveTab('fee-calculator')} className="hover:text-amber-300 cursor-pointer">Fee Estimator</button></li>
             <li><button onClick={() => setActiveTab('portals')} className="hover:text-amber-300 cursor-pointer">CMS &amp; AAGHI LMS Portals</button></li>
@@ -155,9 +162,9 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
       {/* Copyright */}
       <div className="border-t border-white/10 py-4 px-4 text-center text-sky-100 text-xs">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-          <p>© {new Date().getFullYear()} Educare Help Desk (03451291610). Independent Student Support Desk for AIOU Learners.</p>
+          <p>© {new Date().getFullYear()} Educare Help Desk &amp; Educare Kids Grammar School Notak ({HELPDESK_PHONE} / {HELPDESK_PHONE_ALT}).</p>
           <p className="flex items-center gap-1">
-            <span>Crafted for Allama Iqbal Open University Students</span>
+            <span>{HELPDESK_LOCATION} · Learn, Grow &amp; Succeed</span>
             <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-400" />
           </p>
         </div>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ProgramLevel, ServiceInquiry } from '../types';
-import { HELPDESK_PHONE, HELPDESK_WHATSAPP, AIOU_FAQS } from '../data/aiouData';
-import { Phone, MessageCircle, Clock, MapPin, Send, HelpCircle, CheckCircle2, AlertCircle, Sparkles } from 'lucide-react';
+import { HELPDESK_PHONE, HELPDESK_PHONE_ALT, HELPDESK_WHATSAPP, HELPDESK_EMAIL, HELPDESK_LOCATION, AIOU_FAQS } from '../data/aiouData';
+import { Phone, MessageCircle, Clock, MapPin, Mail, Send, HelpCircle, CheckCircle2, AlertCircle, Sparkles } from 'lucide-react';
 import { FaqSection } from './FaqSection';
 import { StudentFeedback } from './StudentFeedback';
 
@@ -48,13 +48,9 @@ export const ContactEducare: React.FC<ContactEducareProps> = ({
 
       setStatus({
         type: 'success',
-        message: 'Inquiry registered! Opening direct WhatsApp link with Educare Help Desk...',
+        message: 'Inquiry registered! Click the button below to continue directly on WhatsApp with Educare Help Desk.',
         whatsappUrl: data.whatsappUrl
       });
-
-      if (data.whatsappUrl) {
-        window.open(data.whatsappUrl, '_blank');
-      }
     } catch (err: any) {
       setStatus({ type: 'error', message: err.message || 'Network error occurred.' });
     } finally {
@@ -79,7 +75,7 @@ export const ContactEducare: React.FC<ContactEducareProps> = ({
               Contact Educare Help Desk: 03451291610
             </h2>
             <p className="text-emerald-100/90 text-xs sm:text-base leading-relaxed">
-              Have queries regarding Allama Iqbal Open University (AIOU) admissions, solved assignments, LMS workshops, CMS portal, or degree verification? Reach out to our helpline directly.
+              Have queries regarding Educare Kids Grammar School Notak admissions &amp; prospectus, AIOU (Matric to Ph.D.), solved assignments, BISE Sargodha, Punjab Boards Paper Maker, or career guidance? Reach our helpline directly.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
@@ -195,12 +191,13 @@ export const ContactEducare: React.FC<ContactEducareProps> = ({
                 onChange={(e) => setFormData(prev => ({ ...prev, serviceNeeded: e.target.value as any }))}
                 className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-sm font-medium focus:ring-2 focus:ring-emerald-600 focus:outline-none"
               >
-                <option value="Assignment Assistance">Assignment Assistance & Solved Papers</option>
-                <option value="Admission Help">AIOU New Admission Help & Form Filling</option>
-                <option value="Fee Information">Fee Structure & Challan Query</option>
-                <option value="Past Papers">Past Papers & Exam Guidance</option>
+                <option value="School Admission">Educare Kids Grammar School Admission / Prospectus</option>
+                <option value="Assignment Assistance">Assignment Assistance &amp; Solved Papers</option>
+                <option value="Admission Help">AIOU New Admission Help &amp; Form Filling</option>
+                <option value="Fee Information">Fee Structure &amp; Challan Query</option>
+                <option value="Past Papers">BISE / Punjab Boards Past Papers &amp; Exam Guidance</option>
                 <option value="LMS / CMS Support">AAGHI LMS / CMS Portal Support</option>
-                <option value="Degree Verification">Degree Verification & Result Cards</option>
+                <option value="Degree Verification">Degree Verification &amp; Result Cards</option>
                 <option value="Other">Other Query</option>
               </select>
             </div>
@@ -263,8 +260,11 @@ export const ContactEducare: React.FC<ContactEducareProps> = ({
               <div className="flex items-center gap-3 bg-slate-800 p-3 rounded-xl border border-slate-700">
                 <Phone className="w-5 h-5 text-amber-400 shrink-0" />
                 <div>
-                  <span className="block text-[10px] uppercase font-bold text-slate-400">Helpline Phone</span>
-                  <a href={`tel:${HELPDESK_PHONE}`} className="text-sm font-bold text-white hover:underline">{HELPDESK_PHONE}</a>
+                  <span className="block text-[10px] uppercase font-bold text-slate-400">Helpline Phones</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 tabular-nums">
+                    <a href={`tel:${HELPDESK_PHONE}`} className="text-sm font-bold text-white hover:underline">{HELPDESK_PHONE}</a>
+                    <a href={`tel:${HELPDESK_PHONE_ALT}`} className="text-sm font-bold text-amber-200 hover:underline">{HELPDESK_PHONE_ALT}</a>
+                  </div>
                 </div>
               </div>
 
@@ -272,15 +272,33 @@ export const ContactEducare: React.FC<ContactEducareProps> = ({
                 <MessageCircle className="w-5 h-5 text-emerald-400 shrink-0" />
                 <div>
                   <span className="block text-[10px] uppercase font-bold text-slate-400">WhatsApp Desk</span>
-                  <a href={whatsappDirectUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-white hover:underline">{HELPDESK_PHONE}</a>
+                  <a href={whatsappDirectUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-white hover:underline tabular-nums">{HELPDESK_PHONE}</a>
                 </div>
               </div>
 
               <div className="flex items-center gap-3 bg-slate-800 p-3 rounded-xl border border-slate-700">
-                <Clock className="w-5 h-5 text-amber-400 shrink-0" />
+                <Mail className="w-5 h-5 text-sky-400 shrink-0" />
                 <div>
-                  <span className="block text-[10px] uppercase font-bold text-slate-400">Working Hours</span>
-                  <span className="text-xs font-semibold text-white">Mon - Sat: 8:00 AM to 10:00 PM</span>
+                  <span className="block text-[10px] uppercase font-bold text-slate-400">Official Email</span>
+                  <a href={`mailto:${HELPDESK_EMAIL}`} className="text-xs font-semibold text-white hover:underline">{HELPDESK_EMAIL}</a>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 bg-slate-800 p-3 rounded-xl border border-slate-700">
+                <MapPin className="w-5 h-5 text-rose-400 shrink-0" />
+                <div>
+                  <span className="block text-[10px] uppercase font-bold text-slate-400">Campus Address</span>
+                  <span className="text-xs font-semibold text-white">{HELPDESK_LOCATION}</span>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 bg-slate-800 p-3 rounded-xl border border-slate-700">
+                <Clock className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                  <span className="block text-[10px] uppercase font-bold text-slate-400">Timings</span>
+                  <div className="text-xs font-semibold text-white tabular-nums">Help Desk: Mon – Sat, 8:00 AM – 10:00 PM</div>
+                  <div className="text-[11px] text-emerald-300 tabular-nums">School Regular: 08:00 AM – 2:00 PM</div>
+                  <div className="text-[11px] text-sky-200 tabular-nums">Pre-Classes &amp; Friday: 08:00 AM – 12:00 PM</div>
                 </div>
               </div>
             </div>
