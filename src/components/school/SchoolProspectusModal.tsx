@@ -57,6 +57,58 @@ const A4_WIDTH = 794;
 const A4_HEIGHT = 1123;
 const TOTAL_PAGES = 8;
 
+type JpgQualityKey = 'hd' | 'social' | 'print';
+
+interface JpgQualityPreset {
+  key: JpgQualityKey;
+  label: string;
+  shortLabel: string;
+  pixelRatio: number;
+  quality: number;
+  dpi: number;
+  dimensions: string;
+  fileTag: string;
+  usage: string;
+}
+
+const JPG_QUALITY_PRESETS: Record<JpgQualityKey, JpgQualityPreset> = {
+  hd: {
+    key: 'hd',
+    label: 'HD 2× (1588×2246)',
+    shortLabel: '2× HD',
+    pixelRatio: 2,
+    quality: 0.96,
+    dpi: 192,
+    dimensions: '1588×2246',
+    fileTag: '2x-HD',
+    usage: 'Fast WhatsApp sharing',
+  },
+  social: {
+    key: 'social',
+    label: 'Social HD 3× (2382×3369)',
+    shortLabel: '3× Social',
+    pixelRatio: 3,
+    quality: 0.98,
+    dpi: 300,
+    dimensions: '2382×3369',
+    fileTag: '3x-Social-HD',
+    usage: 'Facebook, Instagram & Status',
+  },
+  print: {
+    key: 'print',
+    label: 'Ultra 4× (3176×4492)',
+    shortLabel: '4× Ultra',
+    pixelRatio: 4,
+    quality: 1,
+    dpi: 300,
+    dimensions: '3176×4492',
+    fileTag: '4x-Ultra',
+    usage: 'Sharpest zoom & print',
+  },
+};
+
+const PRESET_ORDER: JpgQualityKey[] = ['hd', 'social', 'print'];
+
 const PAGE_LABELS = [
   '1. Cover',
   '2. Principal & Vision',
@@ -145,6 +197,8 @@ export const SchoolProspectusModal: React.FC<SchoolProspectusModalProps> = ({
   const [exportStatus, setExportStatus] = useState<string | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [qualityKey, setQualityKey] = useState<JpgQualityKey>('social');
+  const activePreset = JPG_QUALITY_PRESETS[qualityKey];
 
   const pageRefs = useRef<Array<HTMLElement | null>>([]);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
@@ -180,50 +234,83 @@ export const SchoolProspectusModal: React.FC<SchoolProspectusModalProps> = ({
     };
   }, [isOpen, onClose, busy]);
 
-  // Capture a single exact A4 page element cleanly as a crisp high-res JPEG data URL
-  const capturePageJpeg = useCallback(async (pageNum: number): Promise<string> => {
-    const node = pageRefs.current[pageNum - 1];
-    if (!node) throw new Error(`Page ${pageNum} is not ready yet.`);
-    await waitForImagesLoaded(node);
-    // Allow a single frame so images and fonts settle cleanly
-    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
-    return await toJpeg(node, {
-      quality: 0.93,
-      pixelRatio: 2,
-      backgroundColor: '#ffffff',
-      width: A4_WIDTH,
-      height: A4_HEIGHT,
-      cacheBust: false,
-      style: {
-        margin: '0',
-        borderRadius: '0',
-        border: 'none',
-        boxShadow: 'none',
-        transform: 'none',
-      },
-    });
-  }, []);
+  // Capture a single exact A4 page element as an ultra-sharp, 300 DPI JPEG for social media & print
+  const capturePageJpeg = useCallback(
+    async (
+      pageNum: number,
+      targetPreset: JpgQualityPreset = activePreset
+    ): Promise<{ dataUrl: string; usedPreset: JpgQualityPreset }> => {
+      const node = pageRefs.current[pageNum - 1];
+      if (!node) throw new Error(`Page ${pageNum} is not ready yet.`);
+      await waitForImagesLoaded(node);
+      if (typeof document !== 'undefined' && document.fonts?.ready) {
+        await document.fonts.ready.catch(() => {});
+      }
+      // Allow two frames so fonts, gradients, and decoded images settle crisply
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+      );
+
+      // Step down automatically if a mobile browser rejects a very large canvas
+      const startIndex = PRESET_ORDER.indexOf(targetPreset.key);
+      const fallbackKeys = PRESET_ORDER.slice(0, startIndex + 1).reverse();
+
+      let lastError: unknown = null;
+      for (const key of fallbackKeys) {
+        const preset = JPG_QUALITY_PRESETS[key];
+        try {
+          const dataUrl = await toJpeg(node, {
+            quality: preset.quality,
+            jpegDpi: preset.dpi,
+            pixelRatio: preset.pixelRatio,
+            canvasWidth: A4_WIDTH * preset.pixelRatio,
+            canvasHeight: A4_HEIGHT * preset.pixelRatio,
+            skipAutoScale: true,
+            waitForFonts: true,
+            backgroundColor: '#ffffff',
+            width: A4_WIDTH,
+            height: A4_HEIGHT,
+            cacheBust: false,
+            style: {
+              margin: '0',
+              borderRadius: '0',
+              border: 'none',
+              boxShadow: 'none',
+              transform: 'none',
+            },
+          });
+          return { dataUrl, usedPreset: preset };
+        } catch (err) {
+          lastError = err;
+        }
+      }
+      throw lastError ?? new Error(`Could not capture Page ${pageNum}.`);
+    },
+    [activePreset]
+  );
 
   const handleDownloadSingleJpg = useCallback(
     async (pageNum: number) => {
       if (busy) return;
       setBusy(true);
       setExportError(null);
-      setExportStatus(`Saving Page ${pageNum} as JPG...`);
+      setExportStatus(`Rendering Page ${pageNum} in ${activePreset.shortLabel} (${activePreset.dimensions} px)…`);
       try {
-        const dataUrl = await capturePageJpeg(pageNum);
-        triggerDownload(dataUrl, `Educare-Prospectus-Page-${pageNum}.jpg`);
-        setExportStatus(`Saved Page ${pageNum} JPG successfully.`);
-        window.setTimeout(() => setExportStatus(null), 2200);
+        const { dataUrl, usedPreset } = await capturePageJpeg(pageNum, activePreset);
+        triggerDownload(dataUrl, `Educare-Prospectus-Page-${pageNum}-${usedPreset.fileTag}.jpg`);
+        setExportStatus(
+          `Saved Page ${pageNum} JPG (${usedPreset.dimensions} px · ${usedPreset.dpi} DPI).`
+        );
+        window.setTimeout(() => setExportStatus(null), 2800);
       } catch (err) {
         console.error('JPG export failed:', err);
-        setExportError('Could not generate JPG in this browser. Try opening in a full browser window or using Print.');
+        setExportError('Could not generate JPG in this browser. Try selecting "2× HD" or using Print.');
         setExportStatus(null);
       } finally {
         setBusy(false);
       }
     },
-    [busy, capturePageJpeg]
+    [busy, activePreset, capturePageJpeg]
   );
 
   const handleDownloadAllJpgs = useCallback(async () => {
@@ -235,36 +322,47 @@ export const SchoolProspectusModal: React.FC<SchoolProspectusModalProps> = ({
       // Ensure every page is mounted & visible in DOM before capture
       if (viewMode !== 'all') {
         setViewMode('all');
-        await new Promise<void>((resolve) => window.setTimeout(resolve, 180));
+        await new Promise<void>((resolve) => window.setTimeout(resolve, 200));
       }
+      let finalPreset = activePreset;
       for (let pageNum = 1; pageNum <= TOTAL_PAGES; pageNum++) {
-        setExportStatus(`Downloading JPG ${pageNum} of ${TOTAL_PAGES}...`);
-        const dataUrl = await capturePageJpeg(pageNum);
-        triggerDownload(dataUrl, `Educare-Prospectus-Page-${pageNum}.jpg`);
-        // Small gap so browsers do not throttle consecutive file downloads
-        await new Promise<void>((resolve) => window.setTimeout(resolve, 350));
+        setExportStatus(
+          `Saving ${activePreset.shortLabel} JPG ${pageNum} of ${TOTAL_PAGES} (${activePreset.dimensions} px)…`
+        );
+        const { dataUrl, usedPreset } = await capturePageJpeg(pageNum, activePreset);
+        finalPreset = usedPreset;
+        triggerDownload(dataUrl, `Educare-Prospectus-Page-${pageNum}-${usedPreset.fileTag}.jpg`);
+        // Short gap so browsers do not throttle high-resolution sequential downloads
+        await new Promise<void>((resolve) => window.setTimeout(resolve, 480));
       }
-      setExportStatus(`All ${TOTAL_PAGES} JPG pages downloaded!`);
-      window.setTimeout(() => setExportStatus(null), 3000);
+      setExportStatus(
+        `All ${TOTAL_PAGES} high-quality JPGs downloaded (${finalPreset.dimensions} px · ${finalPreset.dpi} DPI)!`
+      );
+      window.setTimeout(() => setExportStatus(null), 3500);
     } catch (err) {
       console.error('Batch JPG export failed:', err);
-      setExportError('Could not download all JPGs automatically. Use each page’s "Save JPG" button or Download PDF.');
+      setExportError('Could not download all JPGs automatically. Try "2× HD" or each page’s "Save JPG" button.');
       setExportStatus(null);
     } finally {
       if (prevMode !== 'all') setViewMode(prevMode);
       setBusy(false);
     }
-  }, [busy, viewMode, capturePageJpeg]);
+  }, [busy, viewMode, activePreset, capturePageJpeg]);
 
   const handleDownloadPdf = useCallback(async () => {
     if (busy) return;
     setBusy(true);
     setExportError(null);
     const prevMode = viewMode;
+    // Use crisp 3x Social HD (or 2x HD if selected) inside PDF for sharp zoom & clean size
+    const pdfPreset: JpgQualityPreset =
+      activePreset.key === 'hd'
+        ? { ...JPG_QUALITY_PRESETS.hd, quality: 0.94 }
+        : { ...JPG_QUALITY_PRESETS.social, quality: 0.95 };
     try {
       if (viewMode !== 'all') {
         setViewMode('all');
-        await new Promise<void>((resolve) => window.setTimeout(resolve, 180));
+        await new Promise<void>((resolve) => window.setTimeout(resolve, 200));
       }
       const pdf = new jsPDF({
         orientation: 'portrait',
@@ -274,24 +372,24 @@ export const SchoolProspectusModal: React.FC<SchoolProspectusModalProps> = ({
       });
 
       for (let pageNum = 1; pageNum <= TOTAL_PAGES; pageNum++) {
-        setExportStatus(`Building PDF… Page ${pageNum} of ${TOTAL_PAGES}`);
-        const dataUrl = await capturePageJpeg(pageNum);
+        setExportStatus(`Building crisp PDF… Page ${pageNum} of ${TOTAL_PAGES}`);
+        const { dataUrl } = await capturePageJpeg(pageNum, pdfPreset);
         if (pageNum > 1) pdf.addPage('a4', 'portrait');
-        pdf.addImage(dataUrl, 'JPEG', 0, 0, 210, 297, `page_${pageNum}`, 'FAST');
+        pdf.addImage(dataUrl, 'JPEG', 0, 0, 210, 297, `page_${pageNum}`, 'MEDIUM');
       }
 
       pdf.save('Educare-Kids-Grammar-School-Notak-Prospectus.pdf');
-      setExportStatus('Prospectus PDF (8 exact A4 pages) downloaded!');
+      setExportStatus('High-quality Prospectus PDF (8 A4 pages) downloaded!');
       window.setTimeout(() => setExportStatus(null), 3200);
     } catch (err) {
       console.error('PDF export failed:', err);
-      setExportError('Could not build PDF automatically. Please try "Open in Full Window" or use the Print button.');
+      setExportError('Could not build PDF automatically. Please try "2× HD" or use the Print button.');
       setExportStatus(null);
     } finally {
       if (prevMode !== 'all') setViewMode(prevMode);
       setBusy(false);
     }
-  }, [busy, viewMode, capturePageJpeg]);
+  }, [busy, viewMode, activePreset, capturePageJpeg]);
 
   const handlePrint = () => {
     setViewMode('all');
@@ -328,7 +426,7 @@ export const SchoolProspectusModal: React.FC<SchoolProspectusModalProps> = ({
           style={{ width: `${scaledWidth}px` }}
         >
           <span className="text-xs font-bold text-amber-300 truncate tabular-nums">
-            {PAGE_LABELS[pageNum - 1]} · A4
+            {PAGE_LABELS[pageNum - 1]} · {activePreset.dimensions} px ({activePreset.dpi} DPI)
           </span>
           <button
             type="button"
@@ -337,7 +435,7 @@ export const SchoolProspectusModal: React.FC<SchoolProspectusModalProps> = ({
             className="min-h-[30px] px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <FileImage className="w-3.5 h-3.5" />
-            <span>Save Page {pageNum} JPG</span>
+            <span>Save Page {pageNum} ({activePreset.shortLabel})</span>
           </button>
         </div>
 
@@ -397,6 +495,33 @@ export const SchoolProspectusModal: React.FC<SchoolProspectusModalProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
+          {/* JPG Quality Selector for Social Media & Print */}
+          <div
+            className="inline-flex bg-blue-900 border border-blue-700 rounded-xl p-0.5"
+            title="Select JPG export resolution"
+          >
+            {PRESET_ORDER.map((key) => {
+              const preset = JPG_QUALITY_PRESETS[key];
+              const isSelected = qualityKey === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  disabled={busy}
+                  onClick={() => setQualityKey(key)}
+                  title={`${preset.label} — ${preset.usage}`}
+                  className={`min-h-[34px] px-2 py-1 rounded-lg text-[11px] font-bold inline-flex items-center cursor-pointer whitespace-nowrap tabular-nums ${
+                    isSelected
+                      ? 'bg-emerald-500 text-white shadow-xs'
+                      : 'text-sky-100 hover:text-white'
+                  }`}
+                >
+                  {preset.shortLabel}
+                </button>
+              );
+            })}
+          </div>
+
           {/* View Toggle */}
           <div className="inline-flex bg-blue-900 border border-blue-700 rounded-xl p-0.5">
             <button
@@ -439,10 +564,11 @@ export const SchoolProspectusModal: React.FC<SchoolProspectusModalProps> = ({
             type="button"
             disabled={busy}
             onClick={handleDownloadAllJpgs}
+            title={`Download all 8 pages at ${activePreset.dimensions} px (${activePreset.dpi} DPI) for ${activePreset.usage}`}
             className="min-h-[36px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <FileImage className="w-3.5 h-3.5" />
-            <span>All 8 JPGs</span>
+            <span>All 8 JPGs ({activePreset.shortLabel})</span>
           </button>
 
           {/* Direct Print */}
