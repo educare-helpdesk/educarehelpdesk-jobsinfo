@@ -137,19 +137,20 @@ export default function App() {
         setIsMobileMenuOpen={setIsMobileMenuOpen}
       />
 
-      {/* Organized Quick Portal Navigation Bar (Grouped, Zero Horizontal Clipping) */}
+      {/* Organized Main Menu + Sub-Menus + Dedicated School System Portion */}
       <nav
         aria-label="Quick portal navigation bar"
         className="bg-white/95 border-b border-sky-200 no-print shadow-2xs"
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
-          {/* Category Filter Row */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3 space-y-3">
+          {/* Row 1: Main Help Desk Menu Tabs (Left) + Separate School System Portion (Right) */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+            {/* Educare Help Desk Main Menu Tabs */}
             <div className="flex items-center gap-1 bg-sky-50 border border-sky-200 rounded-xl p-1 overflow-x-auto scrollbar-none">
               <button
                 type="button"
                 onClick={() => setNavGroup('top')}
-                className={`min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   navGroup === 'top'
                     ? 'bg-white text-blue-900 shadow-2xs'
                     : 'text-slate-600 hover:text-blue-900'
@@ -157,7 +158,7 @@ export default function App() {
               >
                 Quick Access ({FEATURED_NAV_IDS.length})
               </button>
-              {MEGA_MENU_CATEGORIES.map((cat) => {
+              {MEGA_MENU_CATEGORIES.filter((c) => !c.isSeparateSection).map((cat) => {
                 const count = PORTAL_NAV_ITEMS.filter((i) => i.menuGroup === cat.key).length;
                 const active = navGroup === cat.key;
                 return (
@@ -165,7 +166,7 @@ export default function App() {
                     key={cat.key}
                     type="button"
                     onClick={() => setNavGroup(cat.key)}
-                    className={`min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    className={`min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       active
                         ? 'bg-white text-blue-900 shadow-2xs'
                         : 'text-slate-600 hover:text-blue-900'
@@ -178,7 +179,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setNavGroup('all')}
-                className={`min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   navGroup === 'all'
                     ? 'bg-blue-700 text-white shadow-2xs'
                     : 'text-blue-800 hover:bg-white'
@@ -187,40 +188,206 @@ export default function App() {
                 All ({PORTAL_NAV_ITEMS.length})
               </button>
             </div>
-          </div>
 
-          {/* Neat Wrapped Navigation Tabs (All Visible, Zero Cut-Off) */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            {visibleNavItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeTab === item.id;
-              return (
+            {/* Separate School System Portion with Main Title */}
+            <div className="flex flex-wrap items-center gap-2 bg-emerald-950 text-white px-3 py-1.5 rounded-xl border border-emerald-800 shrink-0">
+              <div className="flex items-center gap-1.5 pr-1">
+                <GraduationCap className="w-4 h-4 text-amber-300 shrink-0" />
+                <span className="text-xs font-extrabold font-serif text-amber-300 whitespace-nowrap">
+                  Educare Kids Grammar School System
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5">
                 <a
-                  key={item.id}
-                  href={buildPortalTabHref(item.id)}
+                  href={buildPortalTabHref('school-system')}
                   onClick={(e) => {
                     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
                       e.preventDefault();
-                      setActiveTab(item.id);
+                      setActiveTab('school-system');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }
                   }}
-                  className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors border cursor-pointer ${
-                    isActive
-                      ? 'bg-blue-700 bg-gradient-to-r from-blue-700 to-teal-600 text-white border-blue-800 shadow-xs'
-                      : 'bg-sky-50/70 hover:bg-amber-50 text-slate-800 hover:text-blue-900 border-sky-200 hover:border-amber-300'
+                  className={`min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    activeTab === 'school-system'
+                      ? 'bg-amber-400 text-slate-950'
+                      : 'bg-emerald-800 hover:bg-emerald-700 text-white'
                   }`}
                 >
-                  <Icon
-                    className={`w-3.5 h-3.5 shrink-0 ${
-                      isActive ? 'text-amber-300' : 'text-teal-700'
-                    }`}
-                  />
-                  <span>{item.shortLabel}</span>
+                  School Portal
                 </a>
-              );
-            })}
+                <a
+                  href={buildPortalTabHref('school-admission-form')}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                      e.preventDefault();
+                      setActiveTab('school-admission-form');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                  }}
+                  className={`min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    activeTab === 'school-admission-form'
+                      ? 'bg-amber-400 text-slate-950'
+                      : 'bg-white/10 hover:bg-white/20 text-emerald-100'
+                  }`}
+                >
+                  Admission Form
+                </a>
+              </div>
+            </div>
           </div>
+
+          {/* Row 2: Active Category Sub-Menus OR Full 28-Item Organized Directory */}
+          {navGroup === 'top' ? (
+            <div className="flex flex-wrap items-center gap-1.5">
+              {visibleNavItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeTab === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={buildPortalTabHref(item.id)}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                        e.preventDefault();
+                        setActiveTab(item.id);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }
+                    }}
+                    className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors border cursor-pointer ${
+                      isActive
+                        ? 'bg-blue-700 bg-gradient-to-r from-blue-700 to-teal-600 text-white border-blue-800 shadow-xs'
+                        : 'bg-sky-50/70 hover:bg-amber-50 text-slate-800 hover:text-blue-900 border-sky-200 hover:border-amber-300'
+                    }`}
+                  >
+                    <Icon
+                      className={`w-3.5 h-3.5 shrink-0 ${
+                        isActive ? 'text-amber-300' : 'text-teal-700'
+                      }`}
+                    />
+                    <span>{item.shortLabel}</span>
+                  </a>
+                );
+              })}
+            </div>
+          ) : navGroup === 'all' ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
+              {MEGA_MENU_CATEGORIES.map((cat) => {
+                const catItems = PORTAL_NAV_ITEMS.filter((i) => i.menuGroup === cat.key);
+                return (
+                  <div
+                    key={cat.key}
+                    className={`rounded-xl border p-3 space-y-2.5 ${
+                      cat.isSeparateSection
+                        ? 'bg-emerald-50 border-emerald-300'
+                        : 'bg-slate-50/80 border-slate-200'
+                    }`}
+                  >
+                    <div className="pb-1.5 border-b border-slate-200/80 flex items-center justify-between gap-2">
+                      <span
+                        className={`text-xs font-extrabold ${
+                          cat.isSeparateSection ? 'font-serif text-emerald-950' : cat.accentColor
+                        }`}
+                      >
+                        {cat.isSeparateSection ? cat.headline : cat.label}
+                      </span>
+                      <span className="text-[11px] font-mono text-slate-500 tabular-nums shrink-0">
+                        {catItems.length}
+                      </span>
+                    </div>
+                    <div className="space-y-2">
+                      {cat.subMenus.map((subName) => {
+                        const subItems = catItems.filter((i) => i.subMenu === subName);
+                        return (
+                          <div key={subName} className="space-y-1">
+                            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wide">
+                              {subName}
+                            </p>
+                            <div className="flex flex-wrap gap-1">
+                              {subItems.map((item) => {
+                                const Icon = item.icon;
+                                const isActive = activeTab === item.id;
+                                return (
+                                  <a
+                                    key={item.id}
+                                    href={buildPortalTabHref(item.id)}
+                                    onClick={(e) => {
+                                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                                        e.preventDefault();
+                                        setActiveTab(item.id);
+                                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                                      }
+                                    }}
+                                    className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 whitespace-nowrap border transition-colors cursor-pointer ${
+                                      isActive
+                                        ? 'bg-blue-700 text-white border-blue-800'
+                                        : 'bg-white hover:bg-sky-50 text-slate-800 border-slate-200 hover:border-sky-300'
+                                    }`}
+                                  >
+                                    <Icon className={`w-3 h-3 shrink-0 ${isActive ? 'text-amber-300' : 'text-teal-700'}`} />
+                                    <span>{item.shortLabel}</span>
+                                  </a>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            (() => {
+              const cat = MEGA_MENU_CATEGORIES.find((c) => c.key === navGroup);
+              if (!cat) return null;
+              return (
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-0.5">
+                  {cat.subMenus.map((subName) => {
+                    const subItems = PORTAL_NAV_ITEMS.filter(
+                      (i) => i.menuGroup === cat.key && i.subMenu === subName
+                    );
+                    return (
+                      <div key={subName} className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-[11px] font-extrabold text-slate-500 uppercase tracking-wide pr-1">
+                          {subName}:
+                        </span>
+                        {subItems.map((item) => {
+                          const Icon = item.icon;
+                          const isActive = activeTab === item.id;
+                          return (
+                            <a
+                              key={item.id}
+                              href={buildPortalTabHref(item.id)}
+                              onClick={(e) => {
+                                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                                  e.preventDefault();
+                                  setActiveTab(item.id);
+                                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                                }
+                              }}
+                              className={`min-h-[34px] px-3 py-1 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors border cursor-pointer ${
+                                isActive
+                                  ? 'bg-blue-700 bg-gradient-to-r from-blue-700 to-teal-600 text-white border-blue-800 shadow-xs'
+                                  : 'bg-sky-50/70 hover:bg-amber-50 text-slate-800 hover:text-blue-900 border-sky-200 hover:border-amber-300'
+                              }`}
+                            >
+                              <Icon
+                                className={`w-3.5 h-3.5 shrink-0 ${
+                                  isActive ? 'text-amber-300' : 'text-teal-700'
+                                }`}
+                              />
+                              <span>{item.shortLabel}</span>
+                            </a>
+                          );
+                        })}
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })()
+          )}
         </div>
       </nav>
 
