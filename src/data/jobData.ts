@@ -1634,13 +1634,13 @@ export const PUNJAB_GOV_NOTIFICATIONS: PunjabGovNotification[] = [
     dateIssued: 'Dec 2026 – Jan 2027',
     summary: 'Consolidated online registration notice covering PBCC 9th/11th late registration returns, AIOU Spring 2027 Phase I & II admissions calendar, and Part-Time Tutor / Resource Person e-registration.',
     keyDirectives: [
-      'AIOU Spring 2027 Admissions (Matric, FA, BA/ADP, BS, B.Ed, PGD, MS/M.Phil & Ph.D.) open Jan 1 – Mar 5, 2027 at oas.aiou.edu.pk.',
+      'AIOU Spring 2027 Admissions (Matric to PhD) open at fmbp.aiou.edu.pk — Fresh closing 08-02-2027; PhD/MPhil/MS & Continuing CMS (enrollment.aiou.edu.pk) closing 15-02-2027.',
       'AIOU Tutor & Workshop Resource Person e-registration remains open via tutor.aiou.edu.pk.',
       'PBCC Class 9th & 11th late registration returns and transfer/migration NOC applications are processed online on BISE portals.',
       'Verify linked 1Link / QR challans before cutoff dates to prevent triple fee penalties.'
     ],
     applicableTo: 'Fresh Applicants, Continuing AIOU Students, Private Board Candidates & Tutors',
-    downloadUrl: 'https://oas.aiou.edu.pk',
+    downloadUrl: 'https://fmbp.aiou.edu.pk',
     verified: true,
     tags: ['Online Registration', 'Admissions', 'Spring 2027', 'PBCC Registration', 'AIOU Tutor']
   },

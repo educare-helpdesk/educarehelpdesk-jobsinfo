@@ -250,25 +250,25 @@ const FALLBACK_AIOU_NEWS = [
   },
   {
     id: 'alert-aiou-exams-dec',
-    headline: 'AIOU Spring 2027 Admissions Open Jan 1 – Mar 5, 2027 (Matric to Ph.D.)',
+    headline: 'AIOU Spring 2027 Open — Fresh: 08-02-2027 · PhD/MPhil & CMS: 15-02-2027',
     category: 'Admission',
     tagText: 'AIOU SPRING 2027',
-    date: 'Jan 1 – Mar 5, 2027',
-    detail: 'Per AIOU Academic Calendar: Spring 2027 admissions open January 1, 2027 through March 5, 2027 for Matric (incl. ICT Group), FA/I.Com, BA/ADP, BS, B.Ed, PGD, MS/M.Phil & Ph.D. F2F tests/interviews: Mar 6–30, 2027.',
+    date: 'Closing 08 / 15 Feb 2027',
+    detail: 'Allama Iqbal Open University Spring 2027 admissions (Matric to PhD) are open! Fresh apply online at fmbp.aiou.edu.pk (Closing 08-02-2027; PhD/MPhil/MS 15-02-2027, Entry Tests 22–25 Feb at 09:00 AM). Continuing students enroll on CMS by 15-02-2027.',
     isUrgent: true,
     actionTab: 'aiou-hub',
-    linkUrl: 'https://oas.aiou.edu.pk'
+    linkUrl: 'https://fmbp.aiou.edu.pk'
   },
   {
     id: 'alert-results-gazette',
-    headline: 'AIOU Spring 2026 Results Declared — All Programs Rolling Out on CMS',
+    headline: 'AIOU Spring 2026 Results Live: BS, Matric/FA/Cert, PGD/MA-MSc & BA/AD',
     category: 'Result',
-    tagText: 'RESULTS LIVE',
-    date: 'Dec 30, 2026 – Jan 2027',
-    detail: 'Phase-wise Spring 2026 results for Matric, FA, BA/ADP, BS, B.Ed & PGD are rolling out on CMS (enrollment.aiou.edu.pk) and result.aiou.edu.pk. M.Phil/Ph.D. Autumn 2026 exams run Feb 10–22, 2027.',
+    tagText: '4 NOTICES LIVE',
+    date: 'Live on CMS Portal',
+    detail: 'All 4 official Urdu result notices confirm Spring 2026 results for BS, Matric/Intermediate/Certificate, PGD & MA/MSc, and BA/Associate Degree programs (ODL & Overseas) are uploaded on CMS (enrollment.aiou.edu.pk).',
     isUrgent: true,
     actionTab: 'aiou-hub',
-    linkUrl: 'https://result.aiou.edu.pk'
+    linkUrl: 'https://enrollment.aiou.edu.pk'
   },
   {
     id: 'alert-online-reg-2027',
@@ -405,16 +405,16 @@ const FALLBACK_ACADEMIC_UPDATES = [
     keyHighlights: [
       'PBCC / BISE Online Admission & Registration: Single & Double Fee closed; submit Matric 2027 forms under Triple Fee until January 11, 2027.',
       'AIOU Tutor Portal (tutor.aiou.edu.pk): Register as Course Tutor / Aaghi Workshop Resource Person using CNIC and PKR 1,000 1Link challan.',
-      'AIOU Spring 2027 Online Admissions (Matric to Ph.D.) open January 1 – March 5, 2027 on oas.aiou.edu.pk.',
+      'AIOU Spring 2027 Online Admissions (Matric to PhD): Fresh apply at fmbp.aiou.edu.pk by 08-02-2027 (PhD/MPhil & Continuing CMS by 15-02-2027).',
       'HEC ETC & University BS 4-Year Spring admission registrations active across public sector campuses.'
     ],
     actionLabel: 'Open AIOU & Board Registration',
-    actionUrl: 'https://oas.aiou.edu.pk',
+    actionUrl: 'https://fmbp.aiou.edu.pk',
     actionTab: 'academic-calendar',
     isUrgent: true,
     tags: ['Online Registration', 'PBCC', 'AIOU Tutor', 'Admissions', 'Spring 2027'],
     groundingSources: [
-      { title: 'AIOU Online Admission System (OAS)', uri: 'https://oas.aiou.edu.pk' },
+      { title: 'AIOU Fresh Admissions (FMBP)', uri: 'https://fmbp.aiou.edu.pk' },
       { title: 'AIOU Aaghi Tutor Registration', uri: 'https://tutor.aiou.edu.pk' }
     ]
   },
@@ -471,54 +471,54 @@ const FALLBACK_ACADEMIC_UPDATES = [
   },
   {
     id: 'acad-up-5',
-    title: 'AIOU Spring 2026 All-Program Results Declared (Matric, FA, BA/ADP, BS, B.Ed & PGD)',
+    title: 'AIOU Spring 2026 Results Declared (BS, Matric/FA/Cert, PGD/MA-MSc & BA/AD)',
     category: 'Results & Gazettes',
-    badge: 'RESULTS LIVE',
+    badge: '4 NOTICES LIVE',
     badgeType: 'verified',
-    publishedDate: 'Dec 30, 2026 – Jan 2027',
+    publishedDate: 'Live on CMS Portal',
     source: 'Controller of Examinations (AIOU Islamabad)',
-    summary: 'Allama Iqbal Open University has started staggered declaration of Spring 2026 semester results covering Matric, FA/I.Com, BA/ADP, BS, B.Ed, and PGD programs. Check marks sequentially on CMS (enrollment.aiou.edu.pk) or result.aiou.edu.pk.',
+    summary: 'Official Urdu result posters confirm Spring 2026 results for All BS Programs, All Matric/Intermediate/Certificate Programs, PGD & MA/MSc Programs, and BA & Associate Degree Programs (ODL & Overseas) have been uploaded to student CMS portals.',
     keyHighlights: [
-      'Log in to CMS → Academic Management → View Results to download provisional transcripts.',
-      'General public inquiry portal active at result.aiou.edu.pk.',
+      'Log in to CMS (enrollment.aiou.edu.pk) → Academic Management → View Results to download provisional transcripts.',
+      'All 4 official Urdu result announcement posters are viewable & downloadable inside the AIOU Hub.',
       'M.Phil/MS & Ph.D. Autumn 2026 final exams run Feb 10–22, 2027 (results expected Mar 5, 2027).',
-      'For uncredited assignment marks or DTS degree tracking, call Educare Help Desk at 03451291610.'
+      'AIOU Helpline: (051) 111 112 468 | Educare Help Desk: 03451291610.'
     ],
-    actionLabel: 'Open AIOU Results Hub',
-    actionUrl: 'https://result.aiou.edu.pk',
+    actionLabel: 'Open All 4 Result Posters',
+    actionUrl: 'https://enrollment.aiou.edu.pk',
     actionTab: 'aiou-hub',
     isUrgent: true,
-    tags: ['Result', 'Spring 2026', 'CMS Portal', 'All Programs', 'result.aiou.edu.pk'],
+    tags: ['Result', 'Spring 2026', 'CMS Portal', 'All Programs', 'Urdu Posters'],
     groundingSources: [
+      { title: 'AIOU CMS Portal', uri: 'https://enrollment.aiou.edu.pk' },
       { title: 'AIOU General Result Portal', uri: 'https://result.aiou.edu.pk' },
-      { title: 'AIOU Official Facebook Page', uri: 'https://web.facebook.com/AIOU.OfficialAccount' },
-      { title: 'AIOU Degree Tracking System', uri: 'https://dts.aiou.edu.pk' }
+      { title: 'AIOU Official Facebook Page', uri: 'https://web.facebook.com/AIOU.OfficialAccount' }
     ]
   },
   {
     id: 'acad-up-2',
-    title: 'AIOU Spring 2027 Admission Schedule Advertisement (Jan 1 – Mar 5, 2027)',
+    title: 'AIOU Spring 2027 Official Admission Advertisement (Fresh: 08-02-2027 · PhD/MPhil & CMS: 15-02-2027)',
     category: 'Admissions',
     badge: 'SPRING 2027 OPEN',
     badgeType: 'verified',
-    publishedDate: 'January 1, 2027',
-    source: 'AIOU Directorate of Admissions & Official Academic Calendar',
-    summary: 'AIOU Spring 2027 admissions open January 1, 2027 through March 5, 2027 across Matric (incl. new ICT Group), FA/I.Com, BA/ADP, BS 4-Year, B.Ed, PGD/Certificates, and MS/M.Phil/Ph.D. F2F entry tests & interviews run March 6–30, 2027 and semester starts April 1, 2027.',
+    publishedDate: 'Semester Spring 2027',
+    source: 'AIOU Director Admissions · adms@aiou.edu.pk · (051) 111 112 468',
+    summary: 'Allama Iqbal Open University invites applications from Matric to PhD level for Semester Spring 2027 (ODL, Face-to-Face & Overseas). Fresh students close 08-02-2027; PhD/MPhil/MS & Continuing Students close 15-02-2027. Entry tests: 22–25 Feb 2027 at 09:00 AM.',
     keyHighlights: [
-      'AIOU fee payments accepted via 1-Link, JazzCash, EasyPaisa, U-Paisa, ABL, MCB, FWBL, and UBL.',
-      'Fresh applicants apply on OAS (oas.aiou.edu.pk); continuing students enroll on CMS.',
-      'Verify any program-specific phase extensions on aiou.edu.pk or AIOU Official Facebook.',
-      'Educare Helpline (03451291610) guides prospectus selection, fee challans, and form filing.'
+      'Apply Online (Fresh Students): fmbp.aiou.edu.pk | Continuing Students (CMS): enrollment.aiou.edu.pk.',
+      'Fee deposit: ABL, MCB, Bank Alfalah, FWBL & NBP OR U-Paisa, EasyPaisa, JazzCash.',
+      'PhD & MPhil/MS Entry Tests (09:00 AM): 22 Feb Arabic & Islamic, 23 Feb Social Sciences, 24 Feb Sciences, 25 Feb Education.',
+      'Overseas Students: overseas@aiou.edu.pk | Ph: +92519572495.'
     ],
-    actionLabel: 'Open Admission Schedule',
-    actionUrl: 'https://oas.aiou.edu.pk',
+    actionLabel: 'Apply Online (Fresh)',
+    actionUrl: 'https://fmbp.aiou.edu.pk',
     actionTab: 'aiou-hub',
     isUrgent: true,
-    tags: ['Admissions 2027', 'Spring 2027', 'OAS Portal', 'Matric to PhD', 'Online Registration'],
+    tags: ['Admissions 2027', 'Spring 2027', 'fmbp.aiou.edu.pk', 'Matric to PhD', 'Entry Test'],
     groundingSources: [
-      { title: 'AIOU Online Admission System (OAS)', uri: 'https://oas.aiou.edu.pk' },
-      { title: 'AIOU Official Facebook Page', uri: 'https://web.facebook.com/AIOU.OfficialAccount' },
-      { title: 'AIOU Official Prospectus Download', uri: 'https://aiou.edu.pk' }
+      { title: 'AIOU Fresh Admissions (FMBP)', uri: 'https://fmbp.aiou.edu.pk' },
+      { title: 'AIOU Continuing Students (CMS)', uri: 'https://enrollment.aiou.edu.pk' },
+      { title: 'AIOU Official Website', uri: 'https://aiou.edu.pk' }
     ]
   },
   {

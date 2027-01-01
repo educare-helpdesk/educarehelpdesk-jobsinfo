@@ -56,23 +56,23 @@ export const AIOU_NEWS_ALERTS: AiouNewsAlert[] = [
     id: 'news-aiou-exams-dec',
     category: 'Admission',
     tagText: 'AIOU SPRING 2027 ADMISSION',
-    headline: 'AIOU Spring 2027 Admissions Open Jan 1 – Mar 5, 2027 (Matric to Ph.D.)',
-    detail: 'Per AIOU Academic Calendar: Fresh admissions open January 1, 2027 through March 5, 2027 across Matric (incl. ICT Group), FA/I.Com, BA/ADP, BS, B.Ed, PGD, MS/M.Phil & Ph.D. Apply online at OAS (oas.aiou.edu.pk). F2F entry tests/interviews run March 6–30, 2027.',
-    date: 'Jan 1 – Mar 5, 2027',
+    headline: 'AIOU Spring 2027 Open — Fresh: 08-02-2027 · PhD/MPhil & CMS: 15-02-2027',
+    detail: 'Allama Iqbal Open University Spring 2027 admissions (Matric to PhD) are open! Fresh apply online at fmbp.aiou.edu.pk (Closing 08-02-2027; PhD/MPhil/MS 15-02-2027, Entry Tests 22–25 Feb). Continuing students enroll on CMS (enrollment.aiou.edu.pk) by 15-02-2027.',
+    date: 'Closing 08 / 15 Feb 2027',
     isUrgent: true,
     actionTab: 'aiou-hub',
-    linkUrl: 'https://oas.aiou.edu.pk'
+    linkUrl: 'https://fmbp.aiou.edu.pk'
   },
   {
     id: 'news-results-gazette',
     category: 'Result',
-    tagText: 'ALL-PROGRAM RESULTS LIVE',
-    headline: 'AIOU Spring 2026 Results Declared (Matric, FA, BA/ADP, BS, B.Ed & PGD)',
-    detail: 'Phase-wise rollout of AIOU Spring 2026 semester results started December 30, 2026 through January 2027. Check marks on CMS (enrollment.aiou.edu.pk) or result.aiou.edu.pk. M.Phil/Ph.D. Autumn 2026 exams run Feb 10–22, 2027.',
-    date: 'Dec 30, 2026 – Jan 2027',
+    tagText: '4 RESULT NOTICES LIVE',
+    headline: 'AIOU Spring 2026 Results Live: BS, Matric/FA/Cert, PGD/MA-MSc & BA/AD',
+    detail: 'Official Urdu result posters confirm Spring 2026 results for All BS Programs, Matric/Intermediate/Certificate Programs, PGD & MA/MSc Programs, and BA/Associate Degree Programs (ODL & Overseas) are uploaded on CMS (enrollment.aiou.edu.pk).',
+    date: 'Live on CMS Portal',
     isUrgent: true,
     actionTab: 'aiou-hub',
-    linkUrl: 'https://result.aiou.edu.pk'
+    linkUrl: 'https://enrollment.aiou.edu.pk'
   },
   {
     id: 'news-online-registration-2027',
@@ -434,11 +434,18 @@ export const PORTAL_LINKS: PortalLink[] = [
     badge: 'Tutor Info'
   },
   {
-    title: 'AIOU Admission Online Portal',
-    description: 'Apply for new admissions (Matric, FA, BS, B.Ed, MPhil, PhD) and download provisional admission letter.',
+    title: 'AIOU Fresh Admissions (FMBP Portal)',
+    description: 'Official Spring 2027 online application portal for Fresh Students (Matric to PhD). Closing: 08-02-2027 (Fresh) / 15-02-2027 (PhD & MPhil).',
+    url: 'https://fmbp.aiou.edu.pk',
+    iconName: 'FileCheck2',
+    badge: 'Fresh Apply'
+  },
+  {
+    title: 'AIOU Admission Online Portal (OAS)',
+    description: 'Alternate online admission system reference and legacy prospectus guide.',
     url: 'https://oas.aiou.edu.pk',
     iconName: 'FileCheck2',
-    badge: 'New Admission'
+    badge: 'OAS Ref.'
   },
   {
     title: 'BISE Sargodha Official Portal',
@@ -449,7 +456,7 @@ export const PORTAL_LINKS: PortalLink[] = [
   },
   {
     title: 'AIOU General Result Portal',
-    description: 'Check newly announced Spring 2026 results for Matric, FA, BA/ADP, BS, B.Ed, and PGD programs directly.',
+    description: 'Check newly announced Spring 2026 results for BS, Matric/FA/Certificates, PGD/MA-MSc & BA/AD programs.',
     url: 'https://result.aiou.edu.pk',
     iconName: 'Award',
     badge: 'Results Live'
@@ -475,11 +482,11 @@ export const AIOU_FAQS: (FaqItem & { q?: string; a?: string })[] = [
     id: 'faq-1',
     category: 'Admissions',
     question: 'How do I apply for new admission at Allama Iqbal Open University (AIOU)?',
-    answer: 'Admissions open twice a year: Spring (Jan–March) and Autumn (July–Sept). You can apply online at the AIOU OAS portal (oas.aiou.edu.pk). Fill out your profile, select your desired program (Matric, FA, BA, BS, B.Ed, MPhil, PhD), upload clear attested documents, generate the fee challan, and pay at designated banks or via JazzCash/EasyPaisa/1Link. Educare Help Desk (03451291610) can assist you with the entire form filling process.',
-    tags: ['New Admission', 'OAS Portal', 'Challan', 'Registration'],
+    answer: 'Admissions open twice a year: Spring and Autumn. For Spring 2027, fresh students apply online at fmbp.aiou.edu.pk (Closing: 08-02-2027 for Matric to PGD, 15-02-2027 for PhD/MPhil/MS). Continuing students enroll courses on CMS (enrollment.aiou.edu.pk) by 15-02-2027. Pay fee at ABL, MCB, Bank Alfalah, FWBL, NBP or via U-Paisa, EasyPaisa, JazzCash.',
+    tags: ['New Admission', 'FMBP Portal', 'CMS', 'Challan', 'Registration'],
     helpfulCount: 242,
     q: 'How do I apply for new admission at Allama Iqbal Open University (AIOU)?',
-    a: 'Admissions open in Spring and Autumn. Apply online at OAS portal (oas.aiou.edu.pk). Fill profile, upload attested documents, generate fee challan, and pay via JazzCash/EasyPaisa/Bank.'
+    a: 'Fresh students apply online at fmbp.aiou.edu.pk (Closing 08-02-2027 fresh / 15-02-2027 PhD & MPhil). Continuing students enroll on CMS (enrollment.aiou.edu.pk) by 15-02-2027.'
   },
   {
     id: 'faq-2',

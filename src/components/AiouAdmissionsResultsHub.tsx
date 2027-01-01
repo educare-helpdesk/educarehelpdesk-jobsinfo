@@ -6,10 +6,18 @@ import {
   AIOU_OFFICIAL_NOTICES,
   AIOU_APPLY_STEPS,
   AIOU_RESULT_CHECK_STEPS,
+  AIOU_RESULT_POSTERS,
+  AIOU_ENTRY_TEST_SCHEDULE,
+  AIOU_ENTRY_TEST_VENUES,
+  AIOU_ADMISSION_POSTER_URL,
+  AIOU_FMBP_PORTAL_URL,
   AIOU_CMS_PORTAL_URL,
-  AIOU_OAS_PORTAL_URL,
   AIOU_RESULT_PORTAL_URL,
   AIOU_MAIN_URL,
+  AIOU_ADMS_EMAIL,
+  AIOU_HELPLINE,
+  AIOU_OVERSEAS_EMAIL,
+  AIOU_OVERSEAS_PHONE,
   AiouOfficialNotice,
 } from '../data/aiouAdmissionsResultsData';
 import {
@@ -35,9 +43,12 @@ import {
   Calendar,
   Award,
   BookOpen,
+  ZoomIn,
+  Download,
+  MapPin,
+  Mail,
+  Globe,
 } from 'lucide-react';
-import aiouAdmissionBannerImg from '../assets/images/aiou_spring_2027_admission_banner_1798775046738.jpg';
-import aiouResultsBannerImg from '../assets/images/aiou_results_notification_visual_1798775046680.jpg';
 
 interface AiouAdmissionsResultsHubProps {
   variant?: 'full' | 'home';
@@ -47,6 +58,15 @@ interface AiouAdmissionsResultsHubProps {
 
 type HubView = 'overview' | 'admissions' | 'results' | 'notices';
 type ResultFilter = 'all' | 'matric-fa' | 'ba-adp' | 'bs' | 'bed' | 'pgd-higher';
+
+interface ZoomedPosterState {
+  title: string;
+  subtitle: string;
+  imageUrl: string;
+  downloadName: string;
+  portalUrl: string;
+  portalLabel: string;
+}
 
 export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> = ({
   variant = 'full',
@@ -58,17 +78,21 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
   const [resultSearch, setResultSearch] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [selectedNotice, setSelectedNotice] = useState<AiouOfficialNotice | null>(null);
+  const [zoomedPoster, setZoomedPoster] = useState<ZoomedPosterState | null>(null);
   const [admBannerFailed, setAdmBannerFailed] = useState(false);
-  const [resBannerFailed, setResBannerFailed] = useState(false);
+  const [failedPosterIds, setFailedPosterIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
-    if (!selectedNotice) return;
+    if (!selectedNotice && !zoomedPoster) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedNotice(null);
+      if (e.key === 'Escape') {
+        setZoomedPoster(null);
+        setSelectedNotice(null);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedNotice]);
+  }, [selectedNotice, zoomedPoster]);
 
   const filteredResults = useMemo(() => {
     const q = resultSearch.trim().toLowerCase();
@@ -91,22 +115,27 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
   };
 
   const buildAdmissionShareText = () =>
-    `AIOU Spring 2027 Admissions Schedule (Allama Iqbal Open University)\n\n` +
-    `• Opening Date: ${AIOU_SPRING_2027_KEY_DATES.openingDate}\n` +
-    `• Closing Date: ${AIOU_SPRING_2027_KEY_DATES.closingDate} (verify program-wise extensions on aiou.edu.pk)\n` +
-    `• Programs: Matric (SSC), FA/I.Com, BA/ADP, BS 4-Year, B.Ed, PGD/Certificates, MS/M.Phil & Ph.D.\n` +
-    `• F2F Tests & Interviews: ${AIOU_SPRING_2027_KEY_DATES.f2fTestsWindow}\n` +
-    `• Semester Starts: ${AIOU_SPRING_2027_KEY_DATES.semesterStart}\n\n` +
-    `Apply Online: ${AIOU_OAS_PORTAL_URL}\nOfficial Facebook: ${AIOU_OFFICIAL_FACEBOOK_URL}\nHelp Desk: ${HELPDESK_PHONE} / ${HELPDESK_PHONE_ALT}`;
+    `Allama Iqbal Open University (AIOU) invites applications for admissions in various programs from Matric to PhD level for Semester Spring 2027.\nApply online and start your journey of learning, growth, and success with AIOU.\n\n` +
+    `• Matric, FA, AD, BS, BEd, PGD & Certificate Courses (Fresh): Closing 08-02-2027\n` +
+    `• PhD, MPhil / MS / MSc (Hons): Closing 15-02-2027\n` +
+    `• All Programmes (Continuing Students Enrollment): Closing 15-02-2027\n` +
+    `• PhD & MPhil/MS Entry Tests (09:00 AM): 22 Feb (Arabic & Islamic), 23 Feb (Social Sciences), 24 Feb (Sciences), 25 Feb (Education)\n\n` +
+    `Apply Online (Fresh Students): ${AIOU_FMBP_PORTAL_URL}\n` +
+    `Continuing Students (CMS): ${AIOU_CMS_PORTAL_URL}\n` +
+    `Official Website: ${AIOU_MAIN_URL}\n` +
+    `AIOU Helpline: ${AIOU_HELPLINE} | Email: ${AIOU_ADMS_EMAIL}\n` +
+    `Educare Help Desk: ${HELPDESK_PHONE} / ${HELPDESK_PHONE_ALT}`;
 
   const buildResultsShareText = () =>
-    `AIOU Spring 2026 Results Declared (Phase-Wise Rollout)\n\n` +
-    `• Programs: Matric, FA/I.Com, BA/ADP, BS, B.Ed & PGD\n` +
-    `• Window: Dec 30, 2026 – January 2027\n` +
-    `• Check Detailed Marks (CMS): ${AIOU_CMS_PORTAL_URL}\n` +
-    `• General Result Inquiry: ${AIOU_RESULT_PORTAL_URL}\n` +
-    `• Official Updates: ${AIOU_OFFICIAL_FACEBOOK_URL}\n\n` +
-    `Need help checking your result? Call/WhatsApp Educare Help Desk: ${HELPDESK_PHONE}`;
+    `AIOU Spring 2026 Results Declared (ODL & Overseas) — Uploaded on CMS\n\n` +
+    `• All BS Programs (ODL & Overseas)\n` +
+    `• All Matric, Intermediate & Certificate Programs (ODL & Overseas)\n` +
+    `• PGD & MA / MSc Programs (ODL & Overseas)\n` +
+    `• BA & Associate Degree Programs (Overseas & ODL)\n\n` +
+    `Check Detailed Marks (CMS): ${AIOU_CMS_PORTAL_URL}\n` +
+    `General Result Portal: ${AIOU_RESULT_PORTAL_URL}\n` +
+    `AIOU Helpline: ${AIOU_HELPLINE}\n` +
+    `Educare Help Desk: ${HELPDESK_PHONE}`;
 
   const buildNoticeShareText = (n: AiouOfficialNotice) =>
     `${n.title}\n${n.dateLabel} · ${n.reference}\n\n${n.summary}\n\n` +
@@ -118,8 +147,19 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
   };
 
   const whatsappHelpUrl = `https://wa.me/${HELPDESK_WHATSAPP}?text=${encodeURIComponent(
-    'Hello Educare Help Desk, I need help with AIOU Spring 2027 admission or checking my Spring 2026 result.'
+    'Hello Educare Help Desk, I need help with AIOU Spring 2027 admission (fmbp.aiou.edu.pk / CMS) or checking my Spring 2026 result.'
   )}`;
+
+  const openAdmissionPosterZoom = () => {
+    setZoomedPoster({
+      title: 'AIOU Official Admission Advertisement — Spring 2027',
+      subtitle: 'Fresh: 08-02-2027 · PhD/MPhil/MS & Continuing: 15-02-2027 · Entry Tests: 22–25 Feb 2027',
+      imageUrl: AIOU_ADMISSION_POSTER_URL,
+      downloadName: 'AIOU-Spring-2027-Admission-Advertisement.jpg',
+      portalUrl: AIOU_FMBP_PORTAL_URL,
+      portalLabel: 'Apply Online (Fresh)',
+    });
+  };
 
   return (
     <section
@@ -134,7 +174,7 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
             <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600">
               <span className="font-semibold text-emerald-900">Allama Iqbal Open University</span>
               <span aria-hidden="true">·</span>
-              <span>Updated Dec 31, 2026 – Jan 2027</span>
+              <span>Semester Spring 2027 Admissions &amp; Spring 2026 Results</span>
               <span aria-hidden="true">·</span>
               <a
                 href={AIOU_OFFICIAL_FACEBOOK_URL}
@@ -147,30 +187,30 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
               </a>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold font-serif text-slate-950 tracking-tight leading-tight">
-              AIOU Admissions Schedule, Results &amp; Official Notices
+              AIOU Admissions Spring 2027, Official Posters &amp; Results
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Easy one-click access to the Spring 2027 admission advertisement, newly announced Spring 2026 results for all programs, official notices, and step-by-step guides.
+              Apply online from Matric to PhD level, view or download the official Spring 2027 admission advertisement, and check all 4 declared Spring 2026 Urdu result announcements (ODL &amp; Overseas).
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <a
+              href={AIOU_FMBP_PORTAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[40px] px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+            >
+              <span>Apply Online (Fresh)</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
             <a
               href={AIOU_CMS_PORTAL_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="min-h-[40px] px-4 py-2 bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
             >
-              <span>Check Result (CMS)</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-            <a
-              href={AIOU_OAS_PORTAL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[40px] px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
-            >
-              <span>Apply Spring 2027</span>
+              <span>Continuing / Results (CMS)</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             {variant === 'home' && onNavigateTab && (
@@ -189,13 +229,33 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
           </div>
         </div>
 
+        {/* Exact Official Closing Dates Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">
+            <span className="text-[11px] font-semibold text-amber-900 block">Fresh (Matric, FA, AD, BS, BEd, PGD &amp; Cert.)</span>
+            <span className="text-base font-extrabold font-mono text-slate-950 tabular-nums">Closing: 08-02-2027</span>
+          </div>
+          <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3">
+            <span className="text-[11px] font-semibold text-emerald-900 block">PhD, MPhil / MS / MSc (Hons)</span>
+            <span className="text-base font-extrabold font-mono text-slate-950 tabular-nums">Closing: 15-02-2027</span>
+          </div>
+          <div className="bg-sky-50 border border-sky-200 rounded-xl px-4 py-3">
+            <span className="text-[11px] font-semibold text-sky-900 block">Continuing Students (All Programmes)</span>
+            <span className="text-base font-extrabold font-mono text-slate-950 tabular-nums">Closing: 15-02-2027</span>
+          </div>
+          <div className="bg-slate-100 border border-slate-200 rounded-xl px-4 py-3">
+            <span className="text-[11px] font-semibold text-slate-700 block">PhD &amp; MPhil/MS Entry Tests (09:00 AM)</span>
+            <span className="text-base font-extrabold font-mono text-slate-950 tabular-nums">22 – 25 Feb 2027</span>
+          </div>
+        </div>
+
         {/* Segmented Filter Navigation */}
         <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl overflow-x-auto scrollbar-none border-t border-slate-100">
           {(
             [
-              { id: 'overview', label: 'All Updates & Ads' },
-              { id: 'admissions', label: 'Spring 2027 Schedule' },
-              { id: 'results', label: 'All Program Results' },
+              { id: 'overview', label: 'Official Posters & Overview' },
+              { id: 'admissions', label: 'Spring 2027 Schedule & Tests' },
+              { id: 'results', label: 'All 4 Result Posters' },
               { id: 'notices', label: 'Notices & How-To Guide' },
             ] as { id: HubView; label: string }[]
           ).map((tab) => (
@@ -215,190 +275,344 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
         </div>
       </div>
 
-      {/* ===== TWO SIDE-BY-SIDE VISUAL ADVERTISEMENT & RESULT DISPLAY CARDS (Overview) ===== */}
-      {activeView === 'overview' && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-          {/* Card 1: Spring 2027 Admission Advertisement Display */}
-          <article className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
-            <div className="relative aspect-[16/9] bg-emerald-950 overflow-hidden">
-              {!admBannerFailed ? (
+      {/* ===== OFFICIAL SPRING 2027 ADMISSION ADVERTISEMENT POSTER (Overview & Admissions) ===== */}
+      {(activeView === 'overview' || activeView === 'admissions') && (
+        <article className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+          <div className="p-5 sm:p-6 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <p className="text-xs font-bold text-emerald-900">
+                Official Admission Advertisement · Semester Spring 2027
+              </p>
+              <h3 className="text-xl sm:text-2xl font-bold font-serif text-slate-950">
+                AIOU Spring 2027 Admission Poster (Matric to PhD)
+              </h3>
+              <p className="text-xs text-slate-600">
+                ODL, Face-to-Face &amp; Overseas Programs — tap the poster to zoom full screen or download for sharing.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0 no-print">
+              <a
+                href={AIOU_FMBP_PORTAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[38px] px-3.5 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold rounded-lg inline-flex items-center gap-1.5"
+              >
+                <span>Apply Fresh (FMBP)</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={AIOU_CMS_PORTAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[38px] px-3.5 py-1.5 bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg inline-flex items-center gap-1.5"
+              >
+                <span>Continuing (CMS)</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <button
+                type="button"
+                onClick={openAdmissionPosterZoom}
+                className="min-h-[38px] px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <ZoomIn className="w-3.5 h-3.5" />
+                <span>Zoom Full Poster</span>
+              </button>
+              <a
+                href={AIOU_ADMISSION_POSTER_URL}
+                download="AIOU-Spring-2027-Admission-Advertisement.jpg"
+                className="min-h-[38px] px-3.5 py-1.5 border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => handleCopyText('adm-ad', buildAdmissionShareText())}
+                className="min-h-[38px] px-3 py-1.5 border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                {copiedId === 'adm-ad' ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-700" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Copy Ad</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
+          <div className="bg-slate-100 p-3 sm:p-5">
+            {!admBannerFailed ? (
+              <button
+                type="button"
+                onClick={openAdmissionPosterZoom}
+                className="group relative block w-full max-w-5xl mx-auto rounded-xl overflow-hidden border border-slate-300 bg-white shadow-sm cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                aria-label="Zoom official AIOU Spring 2027 admission advertisement poster"
+              >
                 <img
-                  src={aiouAdmissionBannerImg}
-                  alt="University students walking across sunlit campus representing AIOU Spring 2027 Admissions"
+                  src={AIOU_ADMISSION_POSTER_URL}
+                  alt="Official Allama Iqbal Open University Admissions Spring 2027 advertisement poster showing all ODL, Face-to-Face, and Overseas programmes, closing dates 08-02-2027 and 15-02-2027, and entry test schedule 22-25 Feb 2027"
                   referrerPolicy="no-referrer"
                   onError={() => setAdmBannerFailed(true)}
-                  className="w-full h-full object-cover"
+                  className="w-full h-auto object-contain block"
                 />
-              ) : (
-                <div className="w-full h-full bg-emerald-950 flex items-center justify-center">
-                  <BookOpen className="w-14 h-14 text-amber-300" />
-                </div>
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/10" />
-              <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 text-white space-y-1.5">
-                <p className="text-xs font-medium text-amber-300">
-                  Official Admission Advertisement · Spring 2027
-                </p>
-                <h3 className="text-xl sm:text-2xl font-bold font-serif leading-snug">
-                  Admissions Open Jan 1 – Mar 5, 2027
-                </h3>
-                <p className="text-xs text-slate-200">
-                  Matric · FA / I.Com · BA / ADP · BS · B.Ed · PGD · MS / M.Phil &amp; Ph.D.
-                </p>
+                <span className="absolute bottom-3 right-3 px-3 py-1.5 bg-slate-950/85 text-white text-xs font-bold rounded-lg inline-flex items-center gap-1.5 opacity-95 group-hover:bg-emerald-900 transition-colors">
+                  <ZoomIn className="w-3.5 h-3.5" />
+                  <span>Tap to Zoom Full Size</span>
+                </span>
+              </button>
+            ) : (
+              <div className="w-full py-14 bg-emerald-950 rounded-xl flex flex-col items-center justify-center text-white gap-2">
+                <BookOpen className="w-12 h-12 text-amber-300" />
+                <p className="text-sm font-bold">AIOU Admissions Spring 2027</p>
+                <p className="text-xs text-emerald-200">Fresh: 08-02-2027 · PhD/MPhil &amp; Continuing: 15-02-2027</p>
               </div>
-            </div>
+            )}
+          </div>
 
-            <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
-              <div className="grid grid-cols-2 gap-4 text-xs border-b border-slate-100 pb-4">
-                <div>
-                  <span className="text-slate-500 block">Opening Date</span>
-                  <span className="font-bold text-slate-950 text-sm tabular-nums">
-                    {AIOU_SPRING_2027_KEY_DATES.openingDate}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-slate-500 block">Closing Date</span>
-                  <span className="font-bold text-slate-950 text-sm tabular-nums">
-                    {AIOU_SPRING_2027_KEY_DATES.closingDate}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-slate-500 block">F2F Tests &amp; Interviews</span>
-                  <span className="font-semibold text-slate-900 tabular-nums">
-                    {AIOU_SPRING_2027_KEY_DATES.f2fTestsWindow}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-slate-500 block">Semester Starts</span>
-                  <span className="font-semibold text-slate-900 tabular-nums">
-                    {AIOU_SPRING_2027_KEY_DATES.semesterStart}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <a
-                  href={AIOU_OAS_PORTAL_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[40px] px-4 py-2 bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <span>Apply Online (OAS)</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
+          {/* Official Portal & Contact Info Footer inside Poster Card */}
+          <div className="p-5 sm:px-6 bg-slate-50 border-t border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-700">
+            <div className="space-y-1">
+              <span className="font-bold text-slate-950 flex items-center gap-1.5">
+                <Globe className="w-3.5 h-3.5 text-emerald-800" />
+                <span>Direct Application Links</span>
+              </span>
+              <p>
+                Fresh Students:{' '}
+                <a href={AIOU_FMBP_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="text-emerald-900 font-semibold underline break-all">
+                  fmbp.aiou.edu.pk
                 </a>
-                <button
-                  type="button"
-                  onClick={() => setActiveView('admissions')}
-                  className="min-h-[40px] px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold rounded-lg transition-colors cursor-pointer"
-                >
-                  View Full Schedule
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleCopyText('adm-ad', buildAdmissionShareText())}
-                  className="min-h-[40px] px-3 py-2 border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-                >
-                  {copiedId === 'adm-ad' ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-700" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Copy Ad</span>
-                    </>
-                  )}
-                </button>
-              </div>
+              </p>
+              <p>
+                Continuing (CMS):{' '}
+                <a href={AIOU_CMS_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="text-emerald-900 font-semibold underline break-all">
+                  enrollment.aiou.edu.pk
+                </a>
+              </p>
             </div>
-          </article>
-
-          {/* Card 2: Newly Announced All-Program Results Display */}
-          <article className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
-            <div className="relative aspect-[16/9] bg-slate-900 overflow-hidden">
-              {!resBannerFailed ? (
-                <img
-                  src={aiouResultsBannerImg}
-                  alt="Students smiling while viewing semester exam results on a laptop in university library"
-                  referrerPolicy="no-referrer"
-                  onError={() => setResBannerFailed(true)}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full bg-slate-900 flex items-center justify-center">
-                  <Award className="w-14 h-14 text-amber-300" />
-                </div>
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/10" />
-              <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 text-white space-y-1.5">
-                <p className="text-xs font-medium text-emerald-300">
-                  Official Result Notification · Spring 2026
-                </p>
-                <h3 className="text-xl sm:text-2xl font-bold font-serif leading-snug">
-                  All-Program Results Rolling Out
-                </h3>
-                <p className="text-xs text-slate-200">
-                  Dec 30, 2026 – Jan 2027 · Check Matric, FA, BA/ADP, BS, B.Ed &amp; PGD on CMS
-                </p>
-              </div>
+            <div className="space-y-1">
+              <span className="font-bold text-slate-950 flex items-center gap-1.5">
+                <Mail className="w-3.5 h-3.5 text-emerald-800" />
+                <span>Director Admissions (National)</span>
+              </span>
+              <p>Email: <strong className="text-slate-900">{AIOU_ADMS_EMAIL}</strong></p>
+              <p>Helpline: <strong className="text-slate-900 tabular-nums">{AIOU_HELPLINE}</strong></p>
             </div>
+            <div className="space-y-1">
+              <span className="font-bold text-slate-950 flex items-center gap-1.5">
+                <Phone className="w-3.5 h-3.5 text-emerald-800" />
+                <span>Overseas / International Students</span>
+              </span>
+              <p>Email: <strong className="text-slate-900">{AIOU_OVERSEAS_EMAIL}</strong></p>
+              <p>Ph: <strong className="text-slate-900 tabular-nums">{AIOU_OVERSEAS_PHONE}</strong></p>
+            </div>
+          </div>
+        </article>
+      )}
 
-            <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
-              <ul className="divide-y divide-slate-100 text-xs">
-                {AIOU_RESULT_ANNOUNCEMENTS.slice(0, 4).map((item) => (
-                  <li key={item.id} className="py-2 flex items-center justify-between gap-3">
-                    <span className="font-semibold text-slate-900 truncate">{item.programTitle}</span>
-                    <span className="inline-flex items-center gap-1 text-emerald-800 font-semibold shrink-0 whitespace-nowrap">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>{item.statusLabel}</span>
+      {/* ===== OFFICIAL 4 SPRING 2026 RESULT ANNOUNCEMENT POSTERS GALLERY ===== */}
+      {(activeView === 'overview' || activeView === 'results') && (
+        <section className="bg-white border border-slate-200 rounded-2xl overflow-hidden" aria-label="Official Spring 2026 Result Announcement Posters">
+          <div className="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <p className="text-xs font-bold text-emerald-900">
+                Official Result Notifications (Urdu Posters) · Semester Spring 2026
+              </p>
+              <h3 className="text-xl sm:text-2xl font-bold font-serif text-slate-950">
+                All 4 Declared AIOU Result Announcements (ODL &amp; Overseas)
+              </h3>
+              <p className="text-xs text-slate-600">
+                All results below are uploaded to student CMS portals. Tap any poster to view full size, download, or open CMS.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <a
+                href={AIOU_CMS_PORTAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[38px] px-4 py-1.5 bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg inline-flex items-center gap-1.5"
+              >
+                <span>Open CMS Portal</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <button
+                type="button"
+                onClick={() => handleCopyText('res-posters-share', buildResultsShareText())}
+                className="min-h-[38px] px-3.5 py-1.5 border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                {copiedId === 'res-posters-share' ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-700" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Share Results Notice</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
+          <div className="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {AIOU_RESULT_POSTERS.map((poster) => (
+              <article
+                key={poster.id}
+                className="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden flex flex-col justify-between hover:border-emerald-400 transition-colors"
+              >
+                <div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setZoomedPoster({
+                        title: `${poster.title} — ${poster.semester} Result`,
+                        subtitle: poster.englishSummary,
+                        imageUrl: poster.imageUrl,
+                        downloadName: `AIOU-Spring-2026-Result-${poster.levelKey}.jpg`,
+                        portalUrl: poster.portalUrl,
+                        portalLabel: poster.portalLabel,
+                      })
+                    }
+                    className="group relative block w-full aspect-square bg-slate-900 overflow-hidden cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                    aria-label={`Zoom official result poster for ${poster.title}`}
+                  >
+                    {!failedPosterIds[poster.id] ? (
+                      <img
+                        src={poster.imageUrl}
+                        alt={poster.alt}
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setFailedPosterIds((prev) => ({ ...prev, [poster.id]: true }))
+                        }
+                        className="w-full h-full object-contain bg-slate-100"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center p-4 text-white text-center">
+                        <Award className="w-10 h-10 text-amber-300 mb-2" />
+                        <p className="text-xs font-bold">{poster.shortLabel}</p>
+                      </div>
+                    )}
+                    <span className="absolute bottom-2 right-2 px-2.5 py-1 bg-slate-950/85 text-white text-[11px] font-bold rounded-md inline-flex items-center gap-1 opacity-95 group-hover:bg-emerald-900 transition-colors">
+                      <ZoomIn className="w-3 h-3" />
+                      <span>Zoom</span>
                     </span>
-                  </li>
+                  </button>
+
+                  <div className="p-4 space-y-1.5">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      <span>{poster.semester} · Live on CMS</span>
+                    </span>
+                    <h4 className="text-sm font-bold text-slate-950 leading-snug">
+                      {poster.title}
+                    </h4>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {poster.englishSummary}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-4 pb-4 pt-1 flex flex-wrap items-center gap-2">
+                  <a
+                    href={poster.portalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 min-h-[36px] px-3 py-1.5 bg-emerald-900 hover:bg-emerald-800 text-white text-[11px] font-bold rounded-lg inline-flex items-center justify-center gap-1 whitespace-nowrap"
+                  >
+                    <span>Check on CMS</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                  <a
+                    href={poster.imageUrl}
+                    download={`AIOU-Spring-2026-Result-${poster.levelKey}.jpg`}
+                    aria-label={`Download ${poster.shortLabel} result poster`}
+                    className="min-h-[36px] px-2.5 py-1.5 border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-[11px] font-semibold rounded-lg inline-flex items-center gap-1"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* ===== PhD & MPhil/MS ENTRY TEST SCHEDULE TABLE (22-25 Feb 2027) ===== */}
+      {(activeView === 'admissions' || (activeView === 'overview' && variant === 'full')) && (
+        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+          <div className="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-1">
+              <p className="text-xs font-bold text-emerald-900">
+                PhD &amp; MPhil / MS Programmes · Official Entry Test Schedule
+              </p>
+              <h3 className="text-lg sm:text-xl font-bold font-serif text-slate-950">
+                Faculty-Wise Entry Test Dates (All Tests at 09:00 AM)
+              </h3>
+            </div>
+            <span className="text-xs font-mono font-bold text-slate-800 bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-lg shrink-0 self-start sm:self-center">
+              Apply by 15-02-2027
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="lg:col-span-6 overflow-x-auto border-b lg:border-b-0 lg:border-r border-slate-200">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs font-semibold">
+                    <th className="py-3 px-5">Faculty</th>
+                    <th className="py-3 px-4 whitespace-nowrap">Test Date</th>
+                    <th className="py-3 px-4 whitespace-nowrap">Time</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {AIOU_ENTRY_TEST_SCHEDULE.map((item) => (
+                    <tr key={item.faculty} className="hover:bg-slate-50/70">
+                      <td className="py-3.5 px-5 font-bold text-slate-950">{item.faculty}</td>
+                      <td className="py-3.5 px-4 font-mono font-bold text-rose-700 whitespace-nowrap tabular-nums">
+                        {item.testDate}
+                      </td>
+                      <td className="py-3.5 px-4 font-mono text-slate-700 whitespace-nowrap tabular-nums">
+                        {item.time}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="lg:col-span-6 p-5 bg-slate-50 space-y-2.5 text-xs text-slate-700">
+              <p className="font-bold text-slate-950 flex items-center gap-1.5">
+                <MapPin className="w-4 h-4 text-emerald-800 shrink-0" />
+                <span>Test Centres (Appear at any centre as per convenience)</span>
+              </p>
+              <ul className="space-y-1.5 leading-relaxed">
+                {AIOU_ENTRY_TEST_VENUES.map((venue) => (
+                  <li key={venue}>{venue}</li>
                 ))}
               </ul>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <a
-                  href={AIOU_CMS_PORTAL_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[40px] px-4 py-2 bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <span>Check on CMS</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-                <a
-                  href={AIOU_RESULT_PORTAL_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[40px] px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold rounded-lg inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <span>Result Portal</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setActiveView('results')}
-                  className="min-h-[40px] px-3 py-2 border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
-                >
-                  See All 7
-                </button>
-              </div>
+              <p className="text-[11px] text-slate-600 pt-1">
+                Only applicants who qualify the test are called for interview, after which merit is determined. BS programmes are open merit — no test or interview.
+              </p>
             </div>
-          </article>
+          </div>
         </div>
       )}
 
-      {/* ===== SPRING 2027 ADMISSION SCHEDULE ADVERTISEMENT TABLE ===== */}
+      {/* ===== SPRING 2027 ADMISSION SCHEDULE TABLE ===== */}
       {(activeView === 'admissions' || (activeView === 'overview' && variant === 'full')) && (
         <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
           <div className="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <p className="text-xs font-medium text-emerald-900">
-                Admission Schedule Advertisement · Spring 2027
+                Program-Wise Admission Schedule · Spring 2027
               </p>
               <h3 className="text-xl sm:text-2xl font-bold font-serif text-slate-950">
-                Program-Wise Spring 2027 Admission Calendar
+                Complete Spring 2027 Closing Dates &amp; Offerings
               </h3>
               <p className="text-xs text-slate-600">
                 {AIOU_SPRING_2027_KEY_DATES.sourceNote}
@@ -438,10 +652,9 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs font-semibold">
                   <th className="py-3.5 px-5">Program Level</th>
-                  <th className="py-3.5 px-4">Offered Tracks &amp; Groups</th>
-                  <th className="py-3.5 px-4 whitespace-nowrap">Opens</th>
-                  <th className="py-3.5 px-4 whitespace-nowrap">Closes (Standard)</th>
-                  <th className="py-3.5 px-5 whitespace-nowrap">Mode / Action</th>
+                  <th className="py-3.5 px-4">Offered Tracks &amp; Details</th>
+                  <th className="py-3.5 px-4 whitespace-nowrap">Closing Date</th>
+                  <th className="py-3.5 px-5 whitespace-nowrap">Portal</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -451,24 +664,21 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
                       <span className="font-bold text-slate-950 block">{row.programGroup}</span>
                       <span className="text-xs text-slate-500">{row.studyMode}</span>
                     </td>
-                    <td className="py-4 px-4 align-top text-slate-700 max-w-sm">
-                      <p className="font-medium text-slate-800">{row.programsIncluded}</p>
+                    <td className="py-4 px-4 align-top text-slate-700 max-w-md">
+                      <p className="font-medium text-slate-800 leading-relaxed">{row.programsIncluded}</p>
                       <p className="text-xs text-slate-500 mt-1">{row.note}</p>
                     </td>
-                    <td className="py-4 px-4 align-top font-mono text-xs font-semibold text-slate-900 whitespace-nowrap tabular-nums">
-                      {row.openingDate}
-                    </td>
-                    <td className="py-4 px-4 align-top font-mono text-xs font-semibold text-emerald-900 whitespace-nowrap tabular-nums">
+                    <td className="py-4 px-4 align-top font-mono text-xs font-bold text-emerald-900 whitespace-nowrap tabular-nums">
                       {row.closingDate}
                     </td>
                     <td className="py-4 px-5 align-top whitespace-nowrap">
                       <a
-                        href={AIOU_OAS_PORTAL_URL}
+                        href={row.applyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-xs font-bold text-emerald-900 hover:text-emerald-700 inline-flex items-center gap-1"
                       >
-                        <span>Apply OAS</span>
+                        <span>{row.applyLabel}</span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     </td>
@@ -482,15 +692,7 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
             <div className="flex items-start gap-2.5 max-w-2xl">
               <Calendar className="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" />
               <p>
-                <strong>Important Reminder:</strong> Always double-check late-fee extensions or program-specific closing dates on{' '}
-                <a href={AIOU_MAIN_URL} target="_blank" rel="noopener noreferrer" className="text-emerald-900 font-semibold underline">
-                  aiou.edu.pk
-                </a>{' '}
-                or{' '}
-                <a href={AIOU_OFFICIAL_FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="text-blue-800 font-semibold underline">
-                  AIOU Official Facebook
-                </a>
-                . Continuing students enroll through CMS, not OAS.
+                <strong>Fee Deposit Channels:</strong> Any branch of <strong>ABL, MCB, Bank Alfalah, FWBL &amp; NBP</strong> OR mobile wallets <strong>U-Paisa, EasyPaisa, JazzCash</strong>. Manual forms for Matric, Intermediate, ADA/ADC, BEd &amp; ATTC are also available at Regional Offices &amp; Sale Points.
               </p>
             </div>
             <div className="flex items-center gap-2 shrink-0">
@@ -508,7 +710,7 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
         </div>
       )}
 
-      {/* ===== NEWLY ANNOUNCED ALL-PROGRAM RESULTS BOARD ===== */}
+      {/* ===== NEWLY ANNOUNCED ALL-PROGRAM RESULTS DIRECTORY ===== */}
       {(activeView === 'results' || (activeView === 'overview' && variant === 'full')) && (
         <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
           <div className="p-5 sm:p-6 border-b border-slate-200 space-y-4">
@@ -518,10 +720,10 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
                   Spring 2026 &amp; Upcoming Exam Results · All Programs
                 </p>
                 <h3 className="text-xl sm:text-2xl font-bold font-serif text-slate-950">
-                  Newly Announced AIOU Results Directory
+                  Searchable AIOU Results Directory
                 </h3>
                 <p className="text-xs text-slate-600">
-                  Filter by your degree level or search any program to go straight to your official CMS or result inquiry page.
+                  Filter by degree level or search any program to open CMS, general result inquiry, or view its official Urdu notice poster.
                 </p>
               </div>
               <button
@@ -550,7 +752,7 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
                   type="text"
                   value={resultSearch}
                   onChange={(e) => setResultSearch(e.target.value)}
-                  placeholder="Search Matric, FA, BA, ADP, BS, B.Ed, PGD, MPhil..."
+                  placeholder="Search BS, Matric, FA, BA, ADP, PGD, MA, MSc, B.Ed, MPhil..."
                   aria-label="Search AIOU program results"
                   className="w-full pl-10 pr-8 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-700"
                 />
@@ -570,11 +772,11 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
                 {(
                   [
                     { key: 'all', label: 'All' },
-                    { key: 'matric-fa', label: 'Matric / FA' },
-                    { key: 'ba-adp', label: 'BA / ADP' },
                     { key: 'bs', label: 'BS' },
+                    { key: 'matric-fa', label: 'Matric / FA' },
+                    { key: 'ba-adp', label: 'BA / AD' },
+                    { key: 'pgd-higher', label: 'PGD / MA / MPhil' },
                     { key: 'bed', label: 'B.Ed' },
-                    { key: 'pgd-higher', label: 'PGD / MPhil' },
                   ] as { key: ResultFilter; label: string }[]
                 ).map((f) => (
                   <button
@@ -629,6 +831,25 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    {res.posterUrl && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setZoomedPoster({
+                            title: `${res.programTitle} — ${res.semester}`,
+                            subtitle: res.checkNote,
+                            imageUrl: res.posterUrl!,
+                            downloadName: `AIOU-${res.id}.jpg`,
+                            portalUrl: res.portalUrl,
+                            portalLabel: 'Check on CMS',
+                          })
+                        }
+                        className="min-h-[38px] px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-semibold rounded-lg inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                      >
+                        <ZoomIn className="w-3.5 h-3.5" />
+                        <span>View Poster</span>
+                      </button>
+                    )}
                     <a
                       href={res.portalUrl}
                       target="_blank"
@@ -774,10 +995,10 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
       <div className="bg-emerald-950 text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1 max-w-2xl">
           <h3 className="text-lg font-bold font-serif text-white">
-            Need Help Applying or Checking Your Result?
+            Need Help Applying on FMBP / CMS or Checking Your Result?
           </h3>
           <p className="text-xs sm:text-sm text-emerald-100">
-            Educare Help Desk helps with online forms, challan generation, CMS password recovery, result printouts, and LMS uploads.
+            Educare Help Desk assists with online admission forms, fee challans, CMS password recovery, result printouts, and LMS uploads.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -834,6 +1055,29 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
             </div>
 
             <div className="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm text-slate-700">
+              {selectedNotice.posterUrl && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setZoomedPoster({
+                      title: selectedNotice.title,
+                      subtitle: selectedNotice.dateLabel,
+                      imageUrl: selectedNotice.posterUrl!,
+                      downloadName: `${selectedNotice.id}.jpg`,
+                      portalUrl: selectedNotice.primaryUrl,
+                      portalLabel: selectedNotice.primaryLabel,
+                    })
+                  }
+                  className="block w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-100 cursor-zoom-in"
+                >
+                  <img
+                    src={selectedNotice.posterUrl}
+                    alt={selectedNotice.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full max-h-64 object-contain"
+                  />
+                </button>
+              )}
               <p className="leading-relaxed">{selectedNotice.summary}</p>
               <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
                 <h4 className="text-xs font-bold text-slate-950">Key Points for Students</h4>
@@ -897,6 +1141,66 @@ export const AiouAdmissionsResultsHub: React.FC<AiouAdmissionsResultsHubProps> =
                 </button>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* ===== FULL-SCREEN POSTER LIGHTBOX ZOOM MODAL ===== */}
+      {zoomedPoster && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={zoomedPoster.title}
+          className="fixed inset-0 z-[60] bg-slate-950/90 flex flex-col p-3 sm:p-5"
+          onClick={() => setZoomedPoster(null)}
+        >
+          <div
+            className="flex flex-wrap items-center justify-between gap-3 pb-3 text-white max-w-6xl w-full mx-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="min-w-0">
+              <h3 className="text-sm sm:text-base font-bold truncate">{zoomedPoster.title}</h3>
+              <p className="text-xs text-slate-300 truncate">{zoomedPoster.subtitle}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <a
+                href={zoomedPoster.portalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[38px] px-3.5 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold rounded-lg inline-flex items-center gap-1.5"
+              >
+                <span>{zoomedPoster.portalLabel}</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={zoomedPoster.imageUrl}
+                download={zoomedPoster.downloadName}
+                className="min-h-[38px] px-3.5 py-1.5 bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg inline-flex items-center gap-1.5"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download JPG</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => setZoomedPoster(null)}
+                aria-label="Close zoomed poster"
+                className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 text-white cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            className="flex-1 min-h-0 overflow-auto flex items-start justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={zoomedPoster.imageUrl}
+              alt={zoomedPoster.title}
+              referrerPolicy="no-referrer"
+              className="max-w-full w-auto h-auto rounded-xl bg-white shadow-2xl border border-slate-700"
+            />
           </div>
         </div>
       )}
