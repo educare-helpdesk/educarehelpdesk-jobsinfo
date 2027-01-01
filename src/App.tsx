@@ -25,6 +25,7 @@ import { FaqSection } from './components/FaqSection';
 import { StudyResources } from './components/StudyResources';
 import { AcademicUpdates } from './components/AcademicUpdates';
 import { AcademicCalendar } from './components/AcademicCalendar';
+import { AiouAdmissionsResultsHub } from './components/AiouAdmissionsResultsHub';
 import { FormsDownloadHub } from './components/FormsDownloadHub';
 import { TypingPortal } from './components/TypingPortal';
 import { SpokenEnglishPortal } from './components/SpokenEnglishPortal';
@@ -230,6 +231,14 @@ export default function App() {
             onSelectProgramForAi={handleSelectProgramForAi}
             onOpenInquiry={handleOpenInquiry}
             setActiveTab={setActiveTab}
+          />
+        )}
+
+        {activeTab === 'aiou-hub' && (
+          <AiouAdmissionsResultsHub
+            variant="full"
+            onNavigateTab={(tab) => setActiveTab(tab)}
+            onOpenInquiry={() => handleOpenInquiry()}
           />
         )}
 

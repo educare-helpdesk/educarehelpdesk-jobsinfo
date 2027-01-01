@@ -47,6 +47,7 @@ export type MegaMenuKey = 'admissions' | 'study-tools' | 'career' | 'portals';
 
 export const FEATURED_NAV_IDS = [
   'programs',
+  'aiou-hub',
   'school-system',
   'school-admission-form',
   'bise-sargodha',
@@ -78,6 +79,16 @@ export const PORTAL_NAV_ITEMS: PortalNavItem[] = [
     menuGroup: 'admissions',
     tag: 'All 9 Levels',
     desc: 'Browse degree catalogs, eligibility criteria & semester courses',
+  },
+  {
+    id: 'aiou-hub',
+    label: 'AIOU Admissions, Results & Notices',
+    shortLabel: 'AIOU Ads & Results',
+    icon: Newspaper,
+    iconBg: 'bg-emerald-800 text-amber-300',
+    menuGroup: 'admissions',
+    tag: 'Spring 2027',
+    desc: 'Spring 2027 admission advertisement, Spring 2026 all-program results & official notifications',
   },
   {
     id: 'school-admission-form',

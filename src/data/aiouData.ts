@@ -54,25 +54,25 @@ export const AIOU_NEWS_ALERTS: AiouNewsAlert[] = [
   },
   {
     id: 'news-aiou-exams-dec',
-    category: 'Exam',
-    tagText: 'EXAMS & ROLL NO SLIPS',
-    headline: 'AIOU Autumn 2026 Date Sheets & Roll No. Slips Live • Spring 2027 Admissions Jan 15',
-    detail: 'Download AIOU BA/AD, BS & B.Ed final exam Roll Number Slips on CMS (enrollment.aiou.edu.pk). Spring 2027 Phase I (Matric/FA/I.Com) online registration opens January 15, 2027 via OAS.',
-    date: 'December 2026',
+    category: 'Admission',
+    tagText: 'AIOU SPRING 2027 ADMISSION',
+    headline: 'AIOU Spring 2027 Admissions Open Jan 1 – Mar 5, 2027 (Matric to Ph.D.)',
+    detail: 'Per AIOU Academic Calendar: Fresh admissions open January 1, 2027 through March 5, 2027 across Matric (incl. ICT Group), FA/I.Com, BA/ADP, BS, B.Ed, PGD, MS/M.Phil & Ph.D. Apply online at OAS (oas.aiou.edu.pk). F2F entry tests/interviews run March 6–30, 2027.',
+    date: 'Jan 1 – Mar 5, 2027',
     isUrgent: true,
-    actionTab: 'exam-countdown',
-    linkUrl: 'https://enrollment.aiou.edu.pk'
+    actionTab: 'aiou-hub',
+    linkUrl: 'https://oas.aiou.edu.pk'
   },
   {
     id: 'news-results-gazette',
     category: 'Result',
-    tagText: 'RESULTS & RECHECKING',
-    headline: 'AIOU Spring Results & BISE 2nd Annual Verification / Rechecking Window Active',
-    detail: 'AIOU Semester Result Gazettes and provisional DMCs are updated on CMS. Punjab BISE 2nd Annual certificate verification, IBCC sealing, and paper rechecking applications are open online.',
-    date: 'December 2026',
-    isUrgent: false,
-    actionTab: 'bise-sargodha',
-    linkUrl: 'https://enrollment.aiou.edu.pk'
+    tagText: 'ALL-PROGRAM RESULTS LIVE',
+    headline: 'AIOU Spring 2026 Results Declared (Matric, FA, BA/ADP, BS, B.Ed & PGD)',
+    detail: 'Phase-wise rollout of AIOU Spring 2026 semester results started December 30, 2026 through January 2027. Check marks on CMS (enrollment.aiou.edu.pk) or result.aiou.edu.pk. M.Phil/Ph.D. Autumn 2026 exams run Feb 10–22, 2027.',
+    date: 'Dec 30, 2026 – Jan 2027',
+    isUrgent: true,
+    actionTab: 'aiou-hub',
+    linkUrl: 'https://result.aiou.edu.pk'
   },
   {
     id: 'news-online-registration-2027',
@@ -446,6 +446,13 @@ export const PORTAL_LINKS: PortalLink[] = [
     url: 'https://bisesargodha.edu.pk',
     iconName: 'Building',
     badge: 'Punjab Board'
+  },
+  {
+    title: 'AIOU General Result Portal',
+    description: 'Check newly announced Spring 2026 results for Matric, FA, BA/ADP, BS, B.Ed, and PGD programs directly.',
+    url: 'https://result.aiou.edu.pk',
+    iconName: 'Award',
+    badge: 'Results Live'
   },
   {
     title: 'Result Card & Degree Verification',

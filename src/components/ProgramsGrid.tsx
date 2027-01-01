@@ -23,6 +23,7 @@ import { StudentQuickStats } from './StudentQuickStats';
 import { WebsiteDescriptionCard } from './WebsiteDescriptionCard';
 import { QuickGuidanceForm } from './QuickGuidanceForm';
 import { VisualLearningGallery } from './VisualLearningGallery';
+import { AiouAdmissionsResultsHub } from './AiouAdmissionsResultsHub';
 
 interface ProgramsGridProps {
   onSelectProgramForAi: (level: ProgramLevel, code?: string) => void;
@@ -195,6 +196,13 @@ export const ProgramsGrid: React.FC<ProgramsGridProps> = ({
       <HeroSpotlightCarousel
         onSelectTab={setActiveTab}
         onOpenInquiry={(lvl) => onOpenInquiry(lvl)}
+      />
+
+      {/* 1b. Easy-Access AIOU Spring 2027 Admission Ad & All-Program Results Hub */}
+      <AiouAdmissionsResultsHub
+        variant="home"
+        onNavigateTab={setActiveTab}
+        onOpenInquiry={() => onOpenInquiry()}
       />
 
       {/* 2. AIOU Academic Programs Explorer with Filter & Sort Controls */}

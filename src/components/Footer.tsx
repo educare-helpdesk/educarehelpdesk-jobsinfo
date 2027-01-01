@@ -117,6 +117,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
             <li><button onClick={() => setActiveTab('bise-sargodha')} className="hover:text-amber-300 font-semibold text-amber-200 cursor-pointer">BISE Sargodha Portal (Matric/Inter)</button></li>
             <li><button onClick={() => setActiveTab('jobs')} className="hover:text-amber-300 font-semibold text-emerald-200 cursor-pointer">Punjab Jobs &amp; Govt Notifications</button></li>
             <li><button onClick={() => setActiveTab('exam-countdown')} className="hover:text-amber-300 cursor-pointer">Exam Countdown Timer</button></li>
+            <li><button onClick={() => { setActiveTab('aiou-hub'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-amber-300 font-bold text-emerald-300 cursor-pointer">AIOU Admissions, Results &amp; Notices</button></li>
             <li><button onClick={() => setActiveTab('programs')} className="hover:text-amber-300 cursor-pointer">AIOU Programs (Matric to PhD)</button></li>
             <li><button onClick={() => setActiveTab('portals')} className="hover:text-amber-300 cursor-pointer">CMS &amp; LMS Official Links</button></li>
             <li>
